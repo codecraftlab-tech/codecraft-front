@@ -15,5 +15,13 @@ export default defineConfig({
     globals: true,
     environment: "jsdom",
     setupFiles: "./vitest.setup.ts",
+    coverage: {
+      exclude: [
+        "src/styles",
+        "vite.config.ts",
+        "eslint.config.js",
+        "**/*.d.ts",
+      ],
+    },
   },
 });
