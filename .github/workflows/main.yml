@@ -1,0 +1,14 @@
+name: Teste GitHub Actions
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      - name: Exibir mensagem de teste
+        run: echo "GitHub Actions está funcionando!"
