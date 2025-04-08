@@ -3,8 +3,8 @@
   .font-mono {
     font-family: var(--font-mono);
   }
-  .font-sans {
-    font-family: var(--font-sans);
+  .font-inter {
+    font-family: var(--font-inter);
   }
 
   /* Colors */
@@ -87,7 +87,6 @@
     align-items: center;
     justify-content: center;
     padding: var(--btn-padding);
-    font-size: var(--btn-font-size);
     font-weight: var(--btn-font-weight);
     text-decoration: none;
     border: none;
@@ -116,5 +115,33 @@
   }
   .btn-gray-light:hover {
     filter: brightness(0.9);
+  }
+
+  /* Media Queries */
+  @media (min-width: 768px) {
+    .md\:text-heading-1 {
+      font-size: var(--font-size-heading-1);
+      line-height: var(--line-height-heading-1);
+    }
+    .md\:text-heading-2 {
+      font-size: var(--font-size-heading-2);
+      line-height: var(--line-height-heading-2);
+    }
+    .md\:text-heading-3 {
+      font-size: var(--font-size-heading-3);
+      line-height: var(--line-height-heading-3);
+    }
+    .md\:text-heading-4 {
+      font-size: var(--font-size-heading-4);
+      line-height: var(--line-height-heading-4);
+    }
+    .md\:text-heading-5 {
+      font-size: var(--font-size-heading-5);
+      line-height: var(--line-height-heading-5);
+    }
+    .md\:text-heading-6 {
+      font-size: var(--font-size-heading-6);
+      line-height: var(--line-height-heading-6);
+    }
   }
 }

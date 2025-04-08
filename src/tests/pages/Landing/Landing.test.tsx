@@ -1,13 +1,12 @@
 import { render, screen } from "@testing-library/react";
 import { describe, it, expect } from "vitest";
 import "@testing-library/jest-dom/vitest";
-import { Landing } from "@/pages/Landing";
+import { WelcomeBanner } from "@/components/Landing/WelcomeBanner";
 
 describe("Landing", () => {
-  it("Deve renderizar a página Landing", () => {
-    render(<Landing />);
+  it("Deve renderizar todos os componentes da página Landing", () => {
+    render(<WelcomeBanner />);
 
-    const landingElement = screen.getByText(/Landing Page/i);
-    expect(landingElement).toBeInTheDocument();
+    expect(screen.getByTestId("app-welcomebanner")).toBeInTheDocument();
   });
 });

@@ -1,7 +1,9 @@
+import { WelcomeBanner } from "@/components/Landing/WelcomeBanner/WelcomeBanner";
+
 export function Landing() {
   return (
-    <>
-      <h1>Landing Page</h1>
-    </>
+    <main data-testid="app-landing">
+      <WelcomeBanner />
+    </main>
   );
 }

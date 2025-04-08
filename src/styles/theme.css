@@ -1,7 +1,7 @@
 :root {
   /* Font Families */
   --font-mono: "JetBrains Mono", monospace;
-  --font-sans: "Inter", sans-serif;
+  --font-inter: "Inter", sans-serif;
 
   /* Colors */
   --color-blue: #1F64BF;
@@ -44,7 +44,6 @@
   /* Buttons */
   --btn-padding: 10px 48px;
   --btn-border-radius: 24px;
-  --btn-font-size: 16px;
   --btn-font-weight: 600;
   --btn-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
 }

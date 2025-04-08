@@ -12,8 +12,8 @@ describe("App", () => {
       </MemoryRouter>
     );
 
-    expect(screen.getByText(/Header/i)).toBeInTheDocument();
-    expect(screen.getByText(/Footer/i)).toBeInTheDocument();
-    expect(screen.getByText(/Landing/i)).toBeInTheDocument();
+    expect(screen.getByTestId("app-header")).toBeInTheDocument();
+    expect(screen.getByTestId("app-landing")).toBeInTheDocument();
+    expect(screen.getByTestId("app-footer")).toBeInTheDocument();
   });
 });
