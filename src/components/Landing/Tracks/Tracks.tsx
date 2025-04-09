@@ -2,7 +2,7 @@ import React from "react";
 import { Track } from "../../../interfaces/Track";
 
 import background from "@/assets/images/BG_DOBRA_3.jpg";
-import Divisor from "../../../assets/icons/DIVISOR_DOBRA3_PNG.png";
+import divisor from "../../../assets/icons/DIVISOR_DOBRA3_PNG.png";
 import algoritmos from "@/assets/icons/Algoritmos.png";
 import design from "@/assets/icons/Design.png";
 import html from "@/assets/icons/HTML.png";
@@ -40,7 +40,7 @@ export function Tracks(): React.JSX.Element {
       className="min-h-screen text-white pb-4"
     >
       <img
-        src={Divisor}
+        src={divisor}
         alt="Divisor de dobra"
         className="w-[230.81px] h-[58.5px] mx-auto block"
       />
