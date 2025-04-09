@@ -21,6 +21,7 @@ export default defineConfig({
         "vite.config.ts",
         "eslint.config.js",
         "**/*.d.ts",
+        "src/interfaces/**"
       ],
     },
   },

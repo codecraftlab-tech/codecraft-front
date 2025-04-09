@@ -2,7 +2,6 @@ import { Card } from "@/components/Landing/WhoIsItForCard/Card";
 import Profissional from "../../../assets/icons/Profissional_ICON.svg";
 import Estudante from "../../../assets/icons/Estudante_ICON.svg";
 import Empresa from "../../../assets/icons/Empresa_ICON.svg";
-import Divisor from "../../../assets/icons/DIVISOR_DOBRA3_PNG.png";
 
 export function WhoIsItFor() {
   return (
@@ -16,7 +15,7 @@ export function WhoIsItFor() {
           Para quem é o CodeCraft?
         </p>
 
-        <div className="flex flex-row justify-start w-full pl-[320px] gap-[31px]">
+        <div className="flex flex-col md:flex-row justify-start w-full pl-[320px] gap-[31px]">
           <Card withShadow>
             <div className="flex flex-col items-center justify-center h-full gap-4">
               <img
@@ -54,13 +53,6 @@ export function WhoIsItFor() {
           </Card>
         </div>
       </div>
-
-      {/* Divisor fora da seção, servindo como transição visual, obs: mudar essa parte do codigo para a proxima sessão pois foi feito corte dessa.*/}
-      <img
-        src={Divisor}
-        alt="Divisor de dobra"
-        className="w-[230.81px] h-[58.5px] mx-auto block"
-      />
     </>
   );
 }
