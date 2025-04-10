@@ -119,6 +119,7 @@
 
   /* Media Queries */
   @media (min-width: 768px) {
+    /* Font Sizes e Line Heights */
     .md\:text-heading-1 {
       font-size: var(--font-size-heading-1);
       line-height: var(--line-height-heading-1);
@@ -142,6 +143,36 @@
     .md\:text-heading-6 {
       font-size: var(--font-size-heading-6);
       line-height: var(--line-height-heading-6);
+    }
+    .md\:text-large {
+      font-size: var(--font-size-large);
+      line-height: var(--line-height-large);
+    }
+    .md\:text-medium {
+      font-size: var(--font-size-medium);
+      line-height: var(--line-height-medium);
+    }
+    .md\:text-normal {
+      font-size: var(--font-size-normal);
+      line-height: var(--line-height-normal);
+    }
+    .md\:text-small {
+      font-size: var(--font-size-small);
+      line-height: var(--line-height-small);
+    }
+
+    /* Text Align */
+    .md\:text-left {
+      text-align: left;
+    }
+    .md\:text-center {
+      text-align: center;
+    }
+    .md\:text-right {
+      text-align: right;
+    }
+    .md\:text-justify {
+      text-align: justify;
     }
   }
 }

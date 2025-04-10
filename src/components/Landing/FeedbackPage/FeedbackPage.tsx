@@ -9,7 +9,7 @@ export function FeedbackPage() {
     >
       <div className="flex flex-col items-center gap-16 pt-24">
         <p className="w-[864px] h-[63px] text-[48px] block text-center font-semibold text-black font-mono">
-          Feedback de Empresas Parceiras
+          Feedback e Empresas Parceiras
         </p>
 
         <div className="flex flex-nowrap gap-6 px-8 overflow-x-auto">
