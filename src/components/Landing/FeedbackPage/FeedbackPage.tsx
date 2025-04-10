@@ -6,8 +6,9 @@ export function FeedbackPage() {
     <section
       data-testid="app-tracks"
       className="min-h-screen text-white pb-4"
+      style={{ backgroundColor: "#F8F8F88F" }}
     >
-      <div className="flex flex-col items-center gap-16 pt-24">
+      <div className="flex flex-col items-center gap-36 pt-24">
         <p className="w-[864px] h-[63px] text-[48px] block text-center font-semibold text-black font-mono">
           Feedback e Empresas Parceiras
         </p>
