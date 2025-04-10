@@ -2,7 +2,7 @@ import INSTRUTOR_1 from "@/assets/images/INSTRUTOR_1.png";
 import INSTRUTOR_2 from "@/assets/images/INSTRUTOR_2.png";
 import INSTRUTOR_3 from "@/assets/images/INSTRUTOR_3.png";
 import CHECK from "@/assets/icons/CHECK.png";
-import { TutorCard } from "@/components/Tutorcard/TutorCard";
+import { TutorCard } from "../Tutorcard/TutorCard";
 
 export function BecomeTutor() {
   return (
