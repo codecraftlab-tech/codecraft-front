@@ -34,7 +34,7 @@ export function Footer() {
         </div>
 
         <div className="w-full lg:w-1/2 text-center md:text-left mt-10">
-          <p className="text-base font-bold mb-4">LINKS RÁPIDOS</p>
+          <p className="text-base font-bold mb-4">MAIS ACESSADOS</p>
           <ul className="text-sm space-y-2">
             {["Desenvolvimento", "HTML", "Java", "CSS"].map((item, i) => (
               <li key={i} className="group w-fit">
