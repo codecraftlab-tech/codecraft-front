@@ -1,0 +1,71 @@
+import mascote from "../../../assets/images/MASCOTE.png";
+import logo from "../../../assets/icons/Camaleão_Logo_SVG.svg";
+
+export function CallToAction() {
+  return (
+    <section
+      data-testid="app-calltoaction"
+      className="relative gradient-reverse py-30 md:py-25 mt-20"
+    >
+      <div className="absolute left-10 top-[-120px] md:top-[-250px] w-48 h-48 md:w-88 md:h-88">
+        <img
+          src={mascote}
+          alt="Imagem esquerda"
+          className="w-full h-full object-contain scale-x-[-1]"
+        />
+      </div>
+      <div className="absolute right-30 top-[-61px] md:top-[-144px] w-24 h-24 md:w-56 md:h-56">
+        <img
+          src={logo}
+          alt="Imagem direita"
+          className="w-full h-full object-contain"
+        />
+      </div>
+
+      <div className="container mx-auto text-white px-4">
+        <div className="flex flex-col md:flex-row justify-center gap-15 items-center text-center md:text-left">
+          <div className="max-w-[540px]">
+            <h2 className="text-3xl md:text-4xl font-bold font-mono mb-6">
+              Aprenda Programação de Forma Engajadora, Personalizada e Eficiente
+            </h2>
+            <div className="flex justify-center md:justify-start space-x-4">
+              <button className="btn-white cursor-pointer px-16 py-2 rounded-full font-mono font-bold text-medium md:text-large">
+                Comece agora
+              </button>
+              <button className="btn-gray-light cursor-pointer px-10 opacity-60 py-2 rounded-full font-mono font-bold text-medium md:text-large">
+                Contato
+              </button>
+            </div>
+          </div>
+
+          <div className="flex justify-center md:justify-start space-x-8">
+            <div className="text-left">
+              <p className="font-mono text-heading-4 md:text-heading-2 font-bold">
+                50+
+              </p>
+              <p className="text-normal md:text-medium font-inter font-semibold">
+                Trilhas de Aprendizado
+              </p>
+            </div>
+            <div className="text-left">
+              <p className="font-mono text-heading-4 md:text-heading-2 font-bold">
+                100+
+              </p>
+              <p className="text-normal md:text-medium font-inter font-semibold">
+                Tutores Especializados
+              </p>
+            </div>
+            <div className="text-left">
+              <p className="font-mono text-heading-4 md:text-heading-2 font-bold">
+                5000+
+              </p>
+              <p className="text-normal md:text-medium font-inter font-semibold">
+                Avaliações Positivas
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

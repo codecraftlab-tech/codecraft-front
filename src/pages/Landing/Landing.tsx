@@ -5,6 +5,7 @@ import { FeedbackPage } from "@/components/Landing/FeedbackPage/FeedbackPage";
 import { AboutUs } from "@/components/Landing/AboutUs";
 import { BecomeTutor } from "@/components/Landing/BecomeTutor/BecomeTutor";
 import { Faq } from "@/components/Landing/Faq";
+import { CallToAction } from "@/components/Landing/CallToAction";
 
 export function Landing() {
   return (
@@ -16,6 +17,7 @@ export function Landing() {
       <FeedbackPage />
       <BecomeTutor />
       <Faq />
+      <CallToAction />
     </main>
   );
 }

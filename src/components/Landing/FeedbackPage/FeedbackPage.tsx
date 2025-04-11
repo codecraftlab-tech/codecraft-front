@@ -5,7 +5,7 @@ export function FeedbackPage() {
   return (
     <section
       data-testid="app-feedbackpage"
-      className="min-h-screen text-white pb-4"
+      className="min-h-screen text-white pb-4 overflow-hidden"
       style={{ backgroundColor: "#F8F8F88F" }}
     >
       <div className="flex flex-col items-center gap-36 pt-24">
@@ -14,7 +14,8 @@ export function FeedbackPage() {
         </p>
 
         <div className="flex flex-nowrap gap-6 px-8 overflow-x-auto">
-          <FeedbackCard withShadow
+          <FeedbackCard
+            withShadow
             image={Profissional}
             name="Zeca"
             description="O CodeCraft revolucionou meu aprendizado! A gamificação me manteve engajado o tempo todo."
@@ -24,7 +25,8 @@ export function FeedbackPage() {
             name="Marcus Tavares"
             description="Encontrei no CodeCraft a possibilidade de capacitar aqueles que procuram emprego na minha plataforma!"
           />
-          <FeedbackCard withShadow
+          <FeedbackCard
+            withShadow
             image={Profissional}
             name="Maísa"
             description="Minha empresa encontrou no CodeCraft uma solução eficiente para treinar novos desenvolvedores"
@@ -34,7 +36,8 @@ export function FeedbackPage() {
             name="Gil"
             description="Nossos estagiários se beneficiaram muito com os conteúdos práticos!"
           />
-          <FeedbackCard withShadow
+          <FeedbackCard
+            withShadow
             image={Profissional}
             name="Rafael Costa"
             description="Didática excelente e muito conteúdo atualizado, parabéns à equipe!"
@@ -44,7 +47,8 @@ export function FeedbackPage() {
             name="Juliana Martins"
             description="O suporte da plataforma nos impressionou desde o início."
           />
-          <FeedbackCard withShadow
+          <FeedbackCard
+            withShadow
             image={Profissional}
             name="Eduardo Pereira"
             description="Recomendamos o CodeCraft para qualquer empresa que busca inovação."

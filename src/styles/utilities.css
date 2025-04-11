@@ -38,6 +38,12 @@
   .color-gray-light {
     color: var(--color-gray-light);
   }
+  .gradient {
+    background: var(--color-gradient);
+  }
+  .gradient-reverse {
+    background: var(--color-gradient-reverse);
+  }
 
   /* Font Sizes e Line Heights */
   .text-heading-1 {

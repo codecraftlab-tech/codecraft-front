@@ -8,6 +8,7 @@ import { AboutUs } from "@/components/Landing/AboutUs";
 import { FeedbackPage } from "@/components/Landing/FeedbackPage";
 import { Faq } from "@/components/Landing/Faq";
 import { BecomeTutor } from "@/components/Landing/BecomeTutor/BecomeTutor";
+import { CallToAction } from "@/components/Landing/CallToAction";
 
 describe("Landing", () => {
   it("Deve renderizar todos os componentes da página Landing", () => {
@@ -20,6 +21,7 @@ describe("Landing", () => {
         <FeedbackPage />
         <BecomeTutor />
         <Faq />
+        <CallToAction />
       </>
     );
 
@@ -30,5 +32,6 @@ describe("Landing", () => {
     expect(screen.getByTestId("app-feedbackpage")).toBeInTheDocument();
     expect(screen.getByTestId("app-becometutor")).toBeInTheDocument();
     expect(screen.getByTestId("app-faq")).toBeInTheDocument();
+    expect(screen.getByTestId("app-calltoaction")).toBeInTheDocument();
   });
 });

@@ -66,7 +66,7 @@ export function Tracks(): React.JSX.Element {
           </div>
         ))}
       </div>
-      <div className="flex justify-center pt-10 pb-20 font-mono">
+      <div className="flex justify-center pt-10 pb-20 font-mono text-heading-6">
         <button className="btn btn-gradient">Explorar Trilhas</button>
       </div>
     </section>
