@@ -7,7 +7,7 @@ import { TutorCard } from "../Tutorcard/TutorCard";
 export function BecomeTutor() {
   return (
     <section
-      data-testid="app-aboutus"
+      data-testid="app-becometutor"
       className="flex flex-col lg:flex-row items-center justify-center px-6 py-12 max-w-7xl mx-auto gap-8"
     >
       <div className="w-full lg:w-1/2 flex flex-col items-start gap-8">

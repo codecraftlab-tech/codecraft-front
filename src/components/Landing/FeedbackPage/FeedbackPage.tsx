@@ -4,7 +4,7 @@ import Profissional from "../../../assets/icons/Profissional_ICON.svg";
 export function FeedbackPage() {
   return (
     <section
-      data-testid="app-tracks"
+      data-testid="app-feedbackpage"
       className="min-h-screen text-white pb-4"
       style={{ backgroundColor: "#F8F8F88F" }}
     >

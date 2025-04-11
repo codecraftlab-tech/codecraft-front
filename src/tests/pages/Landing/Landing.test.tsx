@@ -5,6 +5,9 @@ import { WelcomeBanner } from "@/components/Landing/WelcomeBanner";
 import { WhoIsItFor } from "@/components/Landing/WhoIsItFor";
 import { Tracks } from "@/components/Landing/Tracks";
 import { AboutUs } from "@/components/Landing/AboutUs";
+import { FeedbackPage } from "@/components/Landing/FeedbackPage";
+import { Faq } from "@/components/Landing/Faq";
+import { BecomeTutor } from "@/components/Landing/BecomeTutor/BecomeTutor";
 
 describe("Landing", () => {
   it("Deve renderizar todos os componentes da página Landing", () => {
@@ -14,6 +17,9 @@ describe("Landing", () => {
         <WhoIsItFor />
         <Tracks />
         <AboutUs />
+        <FeedbackPage />
+        <BecomeTutor />
+        <Faq />
       </>
     );
 
@@ -21,5 +27,8 @@ describe("Landing", () => {
     expect(screen.getByTestId("app-whoisitfor")).toBeInTheDocument();
     expect(screen.getByTestId("app-tracks")).toBeInTheDocument();
     expect(screen.getByTestId("app-aboutus")).toBeInTheDocument();
+    expect(screen.getByTestId("app-feedbackpage")).toBeInTheDocument();
+    expect(screen.getByTestId("app-becometutor")).toBeInTheDocument();
+    expect(screen.getByTestId("app-faq")).toBeInTheDocument();
   });
 });
