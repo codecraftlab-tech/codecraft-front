@@ -1,5 +1,5 @@
 import { FeedbackCard } from "../Feedbackcard/FeedbackCard";
-import Estudante from "../../../assets/icons/Estudante_ICON.svg";
+import Profissional from "../../../assets/icons/Profissional_ICON.svg";
 
 export function FeedbackPage() {
   return (
@@ -15,37 +15,37 @@ export function FeedbackPage() {
 
         <div className="flex flex-nowrap gap-6 px-8 overflow-x-auto">
           <FeedbackCard withShadow
-            image={Estudante}
-            name="João da Silva"
-            description="O CodeCraft me ajudou a dominar programação de forma prática e eficiente!"
+            image={Profissional}
+            name="Zeca"
+            description="O CodeCraft revolucionou meu aprendizado! A gamificação me manteve engajado o tempo todo."
           />
           <FeedbackCard
-            image={Estudante}
-            name="Maria Souza"
-            description="Excelente ferramenta para treinar nossa equipe técnica com eficiência."
+            image={Profissional}
+            name="Marcus Tavares"
+            description="Encontrei no CodeCraft a possibilidade de capacitar aqueles que procuram emprego na minha plataforma!"
           />
           <FeedbackCard withShadow
-            image={Estudante}
-            name="Carlos Lima"
-            description="A plataforma do CodeCraft foi um divisor de águas no nosso aprendizado!"
+            image={Profissional}
+            name="Maísa"
+            description="Minha empresa encontrou no CodeCraft uma solução eficiente para treinar novos desenvolvedores"
           />
           <FeedbackCard
-            image={Estudante}
-            name="Fernanda Dias"
+            image={Profissional}
+            name="Gil"
             description="Nossos estagiários se beneficiaram muito com os conteúdos práticos!"
           />
           <FeedbackCard withShadow
-            image={Estudante}
+            image={Profissional}
             name="Rafael Costa"
             description="Didática excelente e muito conteúdo atualizado, parabéns à equipe!"
           />
           <FeedbackCard
-            image={Estudante}
+            image={Profissional}
             name="Juliana Martins"
             description="O suporte da plataforma nos impressionou desde o início."
           />
           <FeedbackCard withShadow
-            image={Estudante}
+            image={Profissional}
             name="Eduardo Pereira"
             description="Recomendamos o CodeCraft para qualquer empresa que busca inovação."
           />
