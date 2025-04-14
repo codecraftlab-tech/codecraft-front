@@ -44,7 +44,7 @@ export function Tracks(): React.JSX.Element {
     <section
       data-testid="app-tracks"
       style={{ backgroundImage: `url(${background})` }}
-      className="min-h-screen text-white pb-4"
+      className="min-h-screen text-white pb-17"
     >
       <img
         src={divisor}
