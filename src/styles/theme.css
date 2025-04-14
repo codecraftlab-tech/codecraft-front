@@ -4,18 +4,26 @@
   --font-inter: "Inter", sans-serif;
 
   /* Colors */
-  --color-blue: #1F64BF;
-  --color-blue-light: #8FCCFF;
-  --color-green: #39BFA7;
-  --color-green-light: #A6F659;
-  --color-orange: #F27B13;
-  --color-orange-light: #F6A420;
+  --color-blue: #1f64bf;
+  --color-blue-light: #8fccff;
+  --color-green: #39bfa7;
+  --color-green-light: #a6f659;
+  --color-orange: #f27b13;
+  --color-orange-light: #f6a420;
   --color-black: #121212;
   --color-white: #ffffff;
   --color-gray-dark: #505050;
-  --color-gray-light: #E1E1E1;
-  --color-gradient: linear-gradient(90deg, var(--color-blue), var(--color-green));
-  --color-gradient-reverse: linear-gradient(90deg, var(--color-green), var(--color-blue));
+  --color-gray-light: #e1e1e1;
+  --color-gradient: linear-gradient(
+    90deg,
+    var(--color-blue),
+    var(--color-green)
+  );
+  --color-gradient-reverse: linear-gradient(
+    90deg,
+    var(--color-green),
+    var(--color-blue)
+  );
 
   /* Font Sizes */
   --font-size-heading-1: 56px;
@@ -42,8 +50,8 @@
   --line-height-small: 19.6px;
 
   /* Buttons */
-  --btn-padding: 10px 48px;
-  --btn-border-radius: 24px;
-  --btn-font-weight: 600;
+  --btn-padding: 14px 73px;
+  --btn-border-radius: 9999px;
+  --btn-font-weight: 800;
   --btn-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
 }

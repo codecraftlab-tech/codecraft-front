@@ -1,5 +1,6 @@
 import mascote from "../../../assets/images/MASCOTE.png";
 import logo from "../../../assets/icons/Camaleão_Logo_SVG.svg";
+import { Button } from "@/components/common/Button";
 
 export function CallToAction() {
   return (
@@ -29,12 +30,22 @@ export function CallToAction() {
               Aprenda Programação de Forma Engajadora, Personalizada e Eficiente
             </h2>
             <div className="flex justify-center md:justify-start space-x-4">
-              <button className="btn-white cursor-pointer px-16 py-2 rounded-full font-mono font-bold text-medium md:text-large">
+              <Button
+                btn="btn"
+                btnType="btn-white"
+                font="font-mono"
+                text="text-large"
+              >
                 Comece agora
-              </button>
-              <button className="btn-gray-light cursor-pointer px-10 opacity-60 py-2 rounded-full font-mono font-bold text-medium md:text-large">
+              </Button>
+              <Button
+                btn="btn"
+                btnType="btn-gray-light"
+                font="font-mono"
+                text="text-large"
+              >
                 Contato
-              </button>
+              </Button>
             </div>
           </div>
 
