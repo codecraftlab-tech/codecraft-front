@@ -24,8 +24,7 @@ describe("Header", () => {
     expect(screen.getByText(/Seja um Tutor/i)).toBeInTheDocument();
   });
 
-  it("Deve renderizar o botão de login", () => {
-    const loginButton = screen.getByRole("button", { name: /Login/i });
-    expect(loginButton).toBeInTheDocument();
+  it("Deve renderizar o botão de login usando o componente Button", () => {
+    expect(screen.getByTestId("app-button")).toBeInTheDocument();
   });
 });

@@ -1,5 +1,5 @@
 import React from "react";
-import { Track } from "../../../interfaces/Track";
+import { TrackProps } from "../../../interfaces/TrackProps";
 
 import background from "@/assets/images/BG_DOBRA_3.jpg";
 import divisor from "../../../assets/icons/DIVISOR_DOBRA3_PNG.png";
@@ -13,21 +13,28 @@ import js from "@/assets/icons/JavaScript.png";
 import java from "@/assets/icons/Java.png";
 import games from "@/assets/icons/Jogos.png";
 import ia from "@/assets/icons/IA.png";
+import { Button } from "@/components/common/Button";
+import { TrackCard } from "../TrackCard";
 
-const tracks: Track[] = [
-  { nome: "Algoritmos", unidades: 7, cor: "bg-purple-100", icon: algoritmos },
-  { nome: "Design de UI/UX", unidades: 10, cor: "bg-green-100", icon: design },
-  { nome: "HTML", unidades: 8, cor: "bg-orange-100", icon: html },
-  { nome: "Banco de Dados", unidades: 9, cor: "bg-pink-100", icon: db },
-  { nome: "Móvel", unidades: 9, cor: "bg-red-100", icon: mobile },
-  { nome: "CSS", unidades: 6, cor: "bg-gray-100", icon: css },
-  { nome: "JavaScript", unidades: 8, cor: "bg-purple-100", icon: js },
-  { nome: "Java", unidades: 14, cor: "bg-white", icon: java },
-  { nome: "Jogos", unidades: 8, cor: "bg-orange-100", icon: games },
+const tracks: TrackProps[] = [
+  { name: "Algoritmos", quantity: 7, color: "bg-purple-100", icon: algoritmos },
   {
-    nome: "IA e Machine Learning",
-    unidades: 9,
-    cor: "bg-pink-100",
+    name: "Design de UI/UX",
+    quantity: 10,
+    color: "bg-green-100",
+    icon: design,
+  },
+  { name: "HTML", quantity: 8, color: "bg-orange-100", icon: html },
+  { name: "Banco de Dados", quantity: 9, color: "bg-pink-100", icon: db },
+  { name: "Móvel", quantity: 9, color: "bg-red-100", icon: mobile },
+  { name: "CSS", quantity: 6, color: "bg-gray-100", icon: css },
+  { name: "JavaScript", quantity: 8, color: "bg-purple-100", icon: js },
+  { name: "Java", quantity: 14, color: "bg-white", icon: java },
+  { name: "Jogos", quantity: 8, color: "bg-orange-100", icon: games },
+  {
+    name: "IA e Machine Learning",
+    quantity: 9,
+    color: "bg-pink-100",
     icon: ia,
   },
 ];
@@ -37,7 +44,7 @@ export function Tracks(): React.JSX.Element {
     <section
       data-testid="app-tracks"
       style={{ backgroundImage: `url(${background})` }}
-      className="min-h-screen text-white pb-4"
+      className="min-h-screen text-white pb-17"
     >
       <img
         src={divisor}
@@ -50,24 +57,18 @@ export function Tracks(): React.JSX.Element {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
         {tracks.map((track, index) => (
-          <div
-            key={index}
-            className={`rounded-xl px-12 py-6 ${track.cor} text-black font-inter shadow-lg flex items-center gap-4 hover:scale-105 transition-transform cursor-pointer`}
-          >
-            <img
-              src={track.icon}
-              alt={track.nome}
-              className="w-16 h-16 object-contain"
-            />
-            <div>
-              <h2 className="font-semibold text-normal pb-1">{track.nome}</h2>
-              <p className="text-small">{track.unidades} Unidades</p>
-            </div>
-          </div>
+          <TrackCard track={track} index={index} key={index} />
         ))}
       </div>
       <div className="flex justify-center pt-10 pb-20 font-mono text-heading-6">
-        <button className="btn btn-gradient">Explorar Trilhas</button>
+        <Button
+          btn="btn"
+          btnType="btn-gradient"
+          font="font-mono"
+          text="text-large"
+        >
+          Explorar Trilhas
+        </Button>
       </div>
     </section>
   );

@@ -1,5 +1,6 @@
 import mascote from "../../../assets/images/MASCOTE.png";
 import logo from "../../../assets/icons/Camaleão_Logo_SVG.svg";
+import { Button } from "@/components/common/Button";
 
 export function CallToAction() {
   return (
@@ -23,18 +24,31 @@ export function CallToAction() {
       </div>
 
       <div className="container mx-auto text-white px-4">
-        <div className="flex flex-col md:flex-row justify-center gap-15 items-center text-center md:text-left">
+        <div className="flex flex-col md:flex-row justify-center gap-25 items-center text-center md:text-left">
           <div className="max-w-[540px]">
-            <h2 className="text-3xl md:text-4xl font-bold font-mono mb-6">
+            <h2
+              style={{ lineHeight: "initial" }}
+              className="text-3xl md:text-4xl font-extrabold font-mono mb-6"
+            >
               Aprenda Programação de Forma Engajadora, Personalizada e Eficiente
             </h2>
             <div className="flex justify-center md:justify-start space-x-4">
-              <button className="btn-white cursor-pointer px-16 py-2 rounded-full font-mono font-bold text-medium md:text-large">
+              <Button
+                btn="btn"
+                btnType="btn-white"
+                font="font-mono"
+                text="text-large"
+              >
                 Comece agora
-              </button>
-              <button className="btn-gray-light cursor-pointer px-10 opacity-60 py-2 rounded-full font-mono font-bold text-medium md:text-large">
+              </Button>
+              <Button
+                btn="btn"
+                btnType="btn-gray-light"
+                font="font-mono"
+                text="text-large"
+              >
                 Contato
-              </button>
+              </Button>
             </div>
           </div>
 
@@ -43,7 +57,7 @@ export function CallToAction() {
               <p className="font-mono text-heading-4 md:text-heading-2 font-bold">
                 50+
               </p>
-              <p className="text-normal md:text-medium font-inter font-semibold">
+              <p className="text-normal font-inter font-semibold text-[#DEDEDE]">
                 Trilhas de Aprendizado
               </p>
             </div>
@@ -51,7 +65,7 @@ export function CallToAction() {
               <p className="font-mono text-heading-4 md:text-heading-2 font-bold">
                 100+
               </p>
-              <p className="text-normal md:text-medium font-inter font-semibold">
+              <p className="text-normal font-inter font-semibold text-[#DEDEDE]">
                 Tutores Especializados
               </p>
             </div>
@@ -59,7 +73,7 @@ export function CallToAction() {
               <p className="font-mono text-heading-4 md:text-heading-2 font-bold">
                 5000+
               </p>
-              <p className="text-normal md:text-medium font-inter font-semibold">
+              <p className="text-normal font-inter font-semibold text-[#DEDEDE]">
                 Avaliações Positivas
               </p>
             </div>
