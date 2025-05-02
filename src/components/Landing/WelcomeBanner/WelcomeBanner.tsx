@@ -3,7 +3,7 @@ import mascote from "../../../assets/images/MASCOTE.png";
 export function WelcomeBanner() {
   return (
     <>
-      <section data-testid="app-welcomebanner" className="flex justify-center items-center px-4 gap-20 py-15">
+      <section data-testid="app-welcomebanner" className="flex justify-center items-center px-4 gap-20 py-15 h-screen">
         <div className="flex flex-col gap-4 w-10/12 md:w-4/12">
           <h1 className="text-heading-3 md:text-heading-2 font-bold font-mono">
             Aprenda a Programar no Seu Ritmo com Trilhas Personalizadas
@@ -20,7 +20,7 @@ export function WelcomeBanner() {
         </div>
 
         <div className="hidden md:flex">
-          <img className="w-96" src={mascote} alt="Imagem do mascote" />
+          <img className="w-123" src={mascote} alt="Imagem do mascote" />
         </div>
       </section>
     </>

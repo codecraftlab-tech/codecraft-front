@@ -13,14 +13,14 @@ export function Footer() {
     <>
       <section
         data-testid="app-footer"
-        className="flex flex-col lg:flex-row items-center justify-center px-6 py-12 max-w-7xl mx-auto gap-18"
+        className="flex flex-col lg:flex-row items-center justify-center px-6 py-24 max-w-fit mx-auto gap-18"
       >
         <div className="w-full lg:w-1/2 flex flex-col items-center mt-14">
           <div className="flex items-center gap-4 mr-28 mb-4">
             <img src={camaleaoLogo} alt="Logo CodeCraft" />
           </div>
 
-          <p className="mb-4 font-inter text-sm whitespace-nowrap">
+          <p className="mb-4 --font-inter text-[#8C94A3] whitespace-nowrap">
             A maior plataforma adaptativa para ensino de programação!
           </p>
 
@@ -34,11 +34,11 @@ export function Footer() {
         </div>
 
         <div className="w-full lg:w-1/2 text-center md:text-left mt-10">
-          <p className="text-base font-bold mb-4">MAIS ACESSADOS</p>
+          <p className="text-base font-bold --font-mono mb-4">MAIS ACESSADOS</p>
           <ul className="text-sm space-y-2">
             {["Desenvolvimento", "HTML", "Java", "CSS"].map((item, i) => (
               <li key={i} className="group w-fit">
-                <Link to="#" className="relative inline-block text-gray-800">
+                <Link to="#" className="relative inline-block text-[#8C94A3]">
                   {item}
                   <span className="absolute left-0 bottom-0 h-0.5 w-0 bg-[var(--color-blue-light)] transition-all duration-500 group-hover:w-full"></span>
                 </Link>
@@ -48,11 +48,11 @@ export function Footer() {
         </div>
 
         <div className="w-full lg:w-1/2 text-center md:text-left mt-10">
-          <p className="text-base font-bold mb-4">LINKS RÁPIDOS</p>
+          <p className="text-base font-bold --font-mono mb-4">LINKS RÁPIDOS</p>
           <ul className="text-sm space-y-2">
             {["Sobre", "Torne-se instrutor", "Contato", "Carreira"].map((item, i) => (
               <li key={i} className="group w-fit">
-                <Link to="#" className="relative inline-block text-gray-800">
+                <Link to="#" className="relative inline-block text-[#8C94A3]">
                   {item}
                   <span className="absolute left-0 bottom-0 h-0.5 w-0 bg-[var(--color-blue-light)] transition-all duration-500 group-hover:w-full"></span>
                 </Link>
@@ -62,11 +62,11 @@ export function Footer() {
         </div>
 
         <div className="w-full lg:w-1/2 text-center md:text-left mt-10">
-          <p className="text-base font-bold mb-4">APOIAR</p>
+          <p className="text-base font-bold --font-mono mb-4">APOIAR</p>
           <ul className="text-sm space-y-2">
             {["Central de ajuda", "Perguntas frequentes", "Termos e condições", "Política de privacidade"].map((item, i) => (
               <li key={i} className="group w-fit">
-                <Link to="#" className="relative inline-block text-gray-800">
+                <Link to="#" className="relative inline-block text-[#8C94A3]">
                   {item}
                   <span className="absolute left-0 bottom-0 h-0.5 w-0 bg-[var(--color-blue-light)] transition-all duration-500 group-hover:w-full"></span>
                 </Link>
@@ -76,7 +76,7 @@ export function Footer() {
         </div>
 
         <div className="w-full lg:w-1/2 text-center md:text-left mt-10">
-          <p className="text-base font-bold mb-4">BAIXE NOSSOS APLICATIVOS</p>
+          <p className="text-base font-bold --font-mono mb-4">BAIXE NOSSOS APLICATIVOS</p>
           <div className="flex flex-col items-center md:items-start gap-4">
             <img
               src={appstoreImg}
@@ -87,7 +87,6 @@ export function Footer() {
               src={playstoreImg}
               alt="Play Store"
               style={{ width: '183px', height: '58px' }}
-              className="rounded-[18px]"
             />
           </div>
         </div>
