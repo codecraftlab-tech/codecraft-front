@@ -10,7 +10,7 @@ export function Header() {
         className="flex justify-between pl-8 pr-4 border-b border-gray-200 shadow-sm"
       >
         <div>
-          <Link to="#">
+          <Link to="/">
             <img src={logo} alt="CodeCraft Logo" className="w-64" />
           </Link>
         </div>
@@ -41,16 +41,15 @@ export function Header() {
         </div>
 
         <div className="flex items-center">
-          <Link to="#">
-            <Button
-              btn="btn"
-              btnType="btn-gradient"
-              font="font-mono"
-              text="text-large"
-            >
-              Login
-            </Button>
-          </Link>
+          <Button
+            btn="btn"
+            btnType="btn-gradient"
+            font="font-mono"
+            text="text-large"
+            url="/login"
+          >
+            Login
+          </Button>
         </div>
       </header>
     </>

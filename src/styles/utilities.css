@@ -123,6 +123,14 @@
   .btn-gray-light:hover {
     filter: brightness(0.9);
   }
+  .btn-gradient-border {
+    color: var(--color-black);
+    border-radius: 16px;
+    padding: 2px;
+  }
+  .btn-gradient-border:hover {
+    filter: brightness(1.1);
+  }
 
   /* Media Queries */
   @media (min-width: 768px) {

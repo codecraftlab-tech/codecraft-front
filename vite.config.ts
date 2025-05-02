@@ -21,7 +21,8 @@ export default defineConfig({
         "vite.config.ts",
         "eslint.config.js",
         "**/*.d.ts",
-        "src/interfaces/**"
+        "src/interfaces/**",
+        "src/components/common/ParticlesBackground/**",
       ],
     },
   },
