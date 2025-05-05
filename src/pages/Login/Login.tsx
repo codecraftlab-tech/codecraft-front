@@ -105,7 +105,7 @@ export function Login() {
               onChange={handleChange}
             />
             <div className="text-left mb-8">
-              <Link to="/">
+              <Link to="/ForgotPasswordEmail">
                 <p className="text-sm text-gray-400 underline font-inter hover:text-blue-600">
                   Esqueci minha senha
                 </p>

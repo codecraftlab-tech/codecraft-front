@@ -7,9 +7,7 @@ export function ResetPassword() {
   return (
     <>
       <Header />
-      <ForgotPassword />
       <ForgotPasswordEmail />
-      <NewPassword />
     </>
   );
 }
