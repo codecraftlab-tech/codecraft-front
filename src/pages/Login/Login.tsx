@@ -123,7 +123,7 @@ export function Login() {
             </Button>
             <p className="mt-8 font-inter text-center text-sm text-gray-400">
               Ainda não tem uma conta?{" "}
-              <Link to={"/"}>
+              <Link to={"/signup"}>
                 <span className="text-blue-600 font-semibold underline">
                   Cadastre-se
                 </span>

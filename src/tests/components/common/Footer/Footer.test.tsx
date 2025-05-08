@@ -1,17 +1,19 @@
-import { render, screen } from "@testing-library/react";
-import { describe, it, expect } from "vitest";
+import { render, screen, fireEvent } from "@testing-library/react";
+import { describe, it, expect, beforeEach } from "vitest";
 import "@testing-library/jest-dom/vitest";
 import { Footer } from "@/components/common/Footer";
 import { MemoryRouter } from "react-router-dom";
 
 describe("Footer", () => {
-  it("Deve renderizar o componente Footer com elementos principais", () => {
+  beforeEach(() => {
     render(
       <MemoryRouter>
         <Footer />
       </MemoryRouter>
     );
+  });
 
+  it("Deve renderizar o componente Footer com elementos principais", () => {
     const footerText = screen.getByText(
       /A maior plataforma adaptativa para ensino de programação!/i
     );
@@ -24,42 +26,49 @@ describe("Footer", () => {
       "Twitter",
       "YouTube",
     ];
-    socialIcons.forEach((iconAlt) => {
-      const icon = screen.getByAltText(iconAlt);
-      expect(icon).toBeInTheDocument();
+    socialIcons.forEach((icon) => {
+      const iconElement = screen.getByAltText(`Ícone do ${icon}`);
+      expect(iconElement).toBeInTheDocument();
     });
 
-    const quickLinks = ["Sobre", "Torne-se instrutor", "Contato", "Carreira"];
-    quickLinks.forEach((linkText) => {
-      const link = screen.getByText(linkText);
-      expect(link).toBeInTheDocument();
-    });
-
-    const popularLinks = ["Desenvolvimento", "HTML", "Java", "CSS"];
-    popularLinks.forEach((linkText) => {
-      const link = screen.getByText(linkText);
-      expect(link).toBeInTheDocument();
-    });
-
-    const supportLinks = [
+    const allLinks = [
+      "Desenvolvimento",
+      "HTML",
+      "Java",
+      "CSS",
+      "Sobre",
+      "Torne-se instrutor",
+      "Contato",
+      "Carreira",
       "Central de ajuda",
       "Perguntas frequentes",
       "Termos e condições",
       "Política de privacidade",
     ];
-    supportLinks.forEach((linkText) => {
+    allLinks.forEach((linkText) => {
       const link = screen.getByText(linkText);
       expect(link).toBeInTheDocument();
     });
 
-    const appStoreImage = screen.getByAltText("App Store");
-    const playStoreImage = screen.getByAltText("Play Store");
-    expect(appStoreImage).toBeInTheDocument();
-    expect(playStoreImage).toBeInTheDocument();
+    expect(screen.getByAltText("App Store")).toBeInTheDocument();
+    expect(screen.getByAltText("Play Store")).toBeInTheDocument();
+    expect(
+      screen.getByText(/© 2024 - CodeCraft. Todos os direitos reservados/i)
+    ).toBeInTheDocument();
+  });
 
-    const copyright = screen.getByText(
-      /© 2024 - CodeCraft. Todos os direitos reservados/i
-    );
-    expect(copyright).toBeInTheDocument();
+  it("Deve alterar o ícone ao passar o mouse (hover) em uma rede social", () => {
+    const facebookIcon = screen.getByAltText("Ícone do Facebook");
+    const defaultSrc = facebookIcon.getAttribute("src");
+
+    fireEvent.mouseEnter(facebookIcon);
+    const hoverSrc = facebookIcon.getAttribute("src");
+
+    expect(hoverSrc).not.toBe(defaultSrc);
+
+    fireEvent.mouseLeave(facebookIcon);
+    const afterLeaveSrc = facebookIcon.getAttribute("src");
+
+    expect(afterLeaveSrc).toBe(defaultSrc);
   });
 });

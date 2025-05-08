@@ -5,7 +5,7 @@ import { WelcomeBanner } from "@/components/Landing/WelcomeBanner";
 import { WhoIsItFor } from "@/components/Landing/WhoIsItFor";
 import { Tracks } from "@/components/Landing/Tracks";
 import { AboutUs } from "@/components/Landing/AboutUs";
-import { FeedbackPage } from "@/components/Landing/FeedbackPage";
+import { FeedBack } from "@/components/Landing/FeedBack";
 import { Faq } from "@/components/Landing/Faq";
 import { BecomeTutor } from "@/components/Landing/BecomeTutor/BecomeTutor";
 import { CallToAction } from "@/components/Landing/CallToAction";
@@ -18,7 +18,7 @@ describe("Landing", () => {
         <WhoIsItFor />
         <Tracks />
         <AboutUs />
-        <FeedbackPage />
+        <FeedBack />
         <BecomeTutor />
         <Faq />
         <CallToAction />
@@ -29,7 +29,7 @@ describe("Landing", () => {
     expect(screen.getByTestId("app-whoisitfor")).toBeInTheDocument();
     expect(screen.getByTestId("app-tracks")).toBeInTheDocument();
     expect(screen.getByTestId("app-aboutus")).toBeInTheDocument();
-    expect(screen.getByTestId("app-feedbackpage")).toBeInTheDocument();
+    expect(screen.getByTestId("app-feedback")).toBeInTheDocument();
     expect(screen.getByTestId("app-becometutor")).toBeInTheDocument();
     expect(screen.getByTestId("app-faq")).toBeInTheDocument();
     expect(screen.getByTestId("app-calltoaction")).toBeInTheDocument();

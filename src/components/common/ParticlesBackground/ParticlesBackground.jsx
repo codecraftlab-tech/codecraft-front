@@ -22,6 +22,10 @@ export function ParticlesBackground({ id }) {
         color: {
           value: "#0A1128", // Cor de fundo
         },
+        image: "url('/src/assets/images/particles-bg.jpg')", // Imagem de fundo
+        position: "center",
+        repeat: "no-repeat",
+        size: "cover",
       },
       fpsLimit: 120,
       interactivity: {
@@ -64,7 +68,7 @@ export function ParticlesBackground({ id }) {
           },
         },
         color: {
-          value: "#1E2F97", // Cor das partículas
+          value: "#4A6FB1", // Cor das partículas
         },
         shape: {
           type: "circle",
@@ -99,7 +103,7 @@ export function ParticlesBackground({ id }) {
         links: {
           enable: true,
           distance: 150,
-          color: "#1E2F97", // Cor dos links
+          color: "#4A6FB1", // Cor dos links
           opacity: 0.4,
           width: 1,
         },

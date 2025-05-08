@@ -1,1 +1,1 @@
-export { FeedbackCard } from "./FeedbackCard";
+export { FeedBackCard } from "./FeedBackCard";
