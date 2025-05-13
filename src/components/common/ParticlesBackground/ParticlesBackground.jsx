@@ -1,6 +1,7 @@
 import Particles, { initParticlesEngine } from "@tsparticles/react";
 import { useEffect, useMemo, useState } from "react";
 import { loadSlim } from "@tsparticles/slim";
+import bgImage from "@/assets/images/particles-bg.jpg";
 
 export function ParticlesBackground({ id }) {
   const [init, setInit] = useState(false);
@@ -22,7 +23,7 @@ export function ParticlesBackground({ id }) {
         color: {
           value: "#0A1128", // Cor de fundo
         },
-        image: "url('/src/assets/images/particles-bg.jpg')", // Imagem de fundo
+        image: `url(${bgImage})`, // Imagem de fundo
         position: "center",
         repeat: "no-repeat",
         size: "cover",
