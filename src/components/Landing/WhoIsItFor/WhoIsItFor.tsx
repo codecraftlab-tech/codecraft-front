@@ -7,8 +7,8 @@ const cardData = [
   {
     withShadow: true,
     image: Estudante,
-    width: "w-[60px]",
-    height: "h-[66px]",
+    width: "w-[80px]",
+    height: "h-[80px]",
     text: "Estudantes iniciantes que querem aprender programação de forma prática",
   },
   {

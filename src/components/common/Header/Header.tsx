@@ -7,7 +7,7 @@ export function Header() {
     <>
       <header
         data-testid="app-header"
-        className="flex justify-between pl-8 pr-4 border-b border-gray-200 shadow-sm"
+        className="flex justify-between pl-8 pr-4 border-b border-gray-200 shadow-lg"
       >
         <div>
           <Link to="/">

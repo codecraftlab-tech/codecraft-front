@@ -11,6 +11,12 @@ import { ParticlesBackground } from "@/components/common/ParticlesBackground/Par
 import { Link } from "react-router-dom";
 import { api } from "@/services/api";
 import { AuthContext } from "@/contexts/AuthContext";
+import bgImage from "@/assets/images/Login_BG_BLUR.png";
+
+const TypedParticlesBackground = ParticlesBackground as React.ComponentType<{
+  id: string;
+  backgroundImage?: string;
+}>;
 
 export function Login() {
   const [showPassword, setShowPassword] = useState(false);
@@ -51,9 +57,9 @@ export function Login() {
       <div>
         <Toaster />
       </div>
-      <ParticlesBackground id="particles" />
+      <TypedParticlesBackground id="particles" backgroundImage={bgImage} />
       <div
-        className="hidden md:flex md:w-3/5 text-white flex-row items-center justify-center px-10 py-12 gap-4"
+        className="hidden md:flex md:w-3/5 text-white flex-row items-center justify-center px-10 py-12 gap-15"
         style={{ zIndex: 0 }}
       >
         <div>
@@ -65,7 +71,7 @@ export function Login() {
             e apoio da comunidade CodeCraft.
           </p>
         </div>
-        <div>
+        <div className="-mr-30">
           <img className="w-126" src={mascote} alt="mascote camaleão" />
         </div>
       </div>

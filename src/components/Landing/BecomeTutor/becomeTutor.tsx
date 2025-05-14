@@ -1,4 +1,4 @@
-import tutores from "@/assets/images/tutores.png";
+import tutores from "@/assets/images/IMG_TUTORES.png";
 import CHECK from "@/assets/icons/CHECK.png";
 import { Button } from "@/components/common/Button";
 

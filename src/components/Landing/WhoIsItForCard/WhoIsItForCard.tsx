@@ -10,7 +10,7 @@ export function WhoIsItForCard({
 }: WhoIsItForCardProps) {
   return (
     <div
-      className={`flex flex-col items-center justify-center h-full gap-4 py-10 px-15 bg-[#F5F7FA] w-[417px] rounded-[25px] 
+      className={`flex flex-col items-center justify-items-start h-full gap-4 py-10 px-15 bg-[#F5F7FA] w-[417px] rounded-[25px] 
       ${withShadow ? "shadow-[0_12px_32px_#1D20261A]" : ""} 
       ${className}`}
     >

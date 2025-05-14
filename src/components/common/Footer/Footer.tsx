@@ -126,10 +126,10 @@ export function Footer() {
               key={sectionIndex}
               className="w-full lg:w-1/2 text-center md:text-left mt-10"
             >
-              <p className="text-base font-bold font-inter mb-4">
+              <p className="text-base font-medium font-inter mb-4">
                 {section.title}
               </p>
-              <ul className="text-sm space-y-2 font-inter">
+              <ul className="text-md space-y-2 font-inter">
                 {section.links.map((link, i) => (
                   <li key={i} className="group w-fit">
                     <Link
@@ -168,7 +168,7 @@ export function Footer() {
           </div>
         </div>
       </section>
-      <section className="bg-[#030A14] px-6 py-12 max-w-full mx-auto flex justify-center items-center">
+      <section className="bg-[#030A14] px-6 py-8 max-w-full mx-auto flex justify-center items-center">
         <p className="text-[#8C93A3] text-sm font-inter text-center">
           © 2024 - CodeCraft. Todos os direitos reservados
         </p>

@@ -97,7 +97,6 @@
     text-decoration: none;
     border: none;
     border-radius: var(--btn-border-radius);
-    box-shadow: var(--btn-shadow);
     cursor: pointer;
     transition: all 0.3s ease-in-out;
   }
