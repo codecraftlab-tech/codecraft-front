@@ -5,8 +5,8 @@ import { SimpleLayout } from "./components/layouts/Simple/SimpleLayout";
 import { MainLayout } from "./components/layouts/Main/MainLayout";
 import { Signup } from "./pages/SignUp/SignUp";
 import { AuthContextComponent } from "./contexts/AuthContext";
+import { AutenticationFactor } from "./pages/AutenticationFactor/AutenticationFactor";
 import { ForgotPasswordEmail } from "./components/common/ForgotPassword/ForgotPasswordEmail";
-import { ForgotPassword} from "./components/common/ForgotPassword/ForgotPassword";
 import { NewPassword } from "./components/common/ForgotPassword/NewPassword";
 
 function App() {
@@ -26,13 +26,13 @@ function App() {
           <Route path="/signup" element={<SimpleLayout />}>
             <Route index element={<Signup />} />
           </Route>
+          <Route path="/AutenticationFactor" element={<SimpleLayout />}>
+            <Route index element={<AutenticationFactor />} />
+          </Route>
           <Route path="/ForgotPasswordEmail" element={<SimpleLayout />}>
             <Route index element={<ForgotPasswordEmail />} />
           </Route>
-          <Route path="/forgotpassword" element={<SimpleLayout />}>
-            <Route index element={<ForgotPassword />} />
-          </Route>
-          <Route path="/newpassword" element={<SimpleLayout />}>
+          <Route path="/Newpassword" element={<SimpleLayout />}>
             <Route index element={<NewPassword />} />
           </Route>
         </Routes>

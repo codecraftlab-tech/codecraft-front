@@ -1,7 +1,9 @@
 import { useState } from "react";
-import { FiEye, FiEyeOff } from "react-icons/fi";
+import { FaEye, FaEyeSlash } from "react-icons/fa";
 import logo from "@/assets/icons/Camaleão_Logo_SVG.svg";
 import { Header } from "@/components/common/Header";
+import { Link } from "react-router-dom";
+import toast, { Toaster } from "react-hot-toast";
 
 export function NewPassword() {
   const [input1, setInput1] = useState("");
@@ -45,6 +47,16 @@ export function NewPassword() {
   };
 
   const handleSubmit = () => {
+    if (input1 !== input2) {
+      toast.error("As senhas não coincidem");
+      return;
+    }
+
+    if (!Object.values(validations).every(Boolean)) {
+      toast.error("A senha não atende aos requisitos");
+      return;
+    }
+
     console.log("Submit", input1, input2);
   };
 
@@ -53,42 +65,45 @@ export function NewPassword() {
 
   return (
     <>
+      <Toaster position="top-center" reverseOrder={false} />
       <Header />
-      <section className="flex justify-center items-center w-screen h-screen">
+      <section className="flex justify-center items-center w-full min-h-screen overflow-hidden"> {/* Alteração aqui com overflow-hidden */}
         <div
-          className="bg-[#F5F7FA] shadow-lg rounded-[25px] w-[613px] h-[682px] p-6 flex flex-col justify-center items-center"
+          className="bg-[#F5F7FA] shadow-lg rounded-[25px] w-[613px] h-[583px] p-6 flex flex-col justify-center items-center"
           style={{ boxShadow: "#1D20261A 0px 8px 32px" }}
         >
-          <img
-            src={logo}
-            alt="Imagem do Card"
-            className="w-[139px] h-[129px] object-contain"
-          />
+          <div className="flex flex-row items-start gap-4 mb-4">
+            <img
+              src={logo}
+              alt="Imagem do Card"
+              className="w-[125px] h-[120px] object-contain"
+            />
 
-          <p
-            className="text-[20px] text-center text-black font-bold"
-            style={{ width: "228px", height: "26px" }}
-          >
-            Esqueceu sua senha?
-          </p>
-
-          <div className="text-[14px] text-[#353535] mt-4">
-            <p style={{ width: "395px", height: "24px" }}>Sua senha deve conter:</p>
-            <p style={{ width: "395px", color: validations.length ? "green" : "inherit" }}>
-              * Mínimo de 8 caracteres
-            </p>
-            <p style={{ width: "395px", color: validations.uppercase ? "green" : "inherit" }}>
-              * Pelo menos uma letra maiúscula
-            </p>
-            <p style={{ width: "395px", color: validations.lowercase ? "green" : "inherit" }}>
-              * Pelo menos uma letra minúscula
-            </p>
-            <p style={{ width: "395px", color: validations.number ? "green" : "inherit" }}>
-              * Pelo menos um número
-            </p>
-            <p style={{ width: "395px", color: validations.specialChar ? "green" : "inherit" }}>
-              * Pelo menos um caractere especial (ex: ! @ # $ %)
-            </p>
+            <div className="text-[14px] text-[#353535] font-inter">
+              <p className="text-[20px] text-black font-bold mb-2 font-mono">
+                Redefinição de Senha
+              </p>
+              <p className="mb-1">Sua senha deve conter:</p>
+              <p style={{ color: validations.length ? "green" : "inherit" }}>
+                * Mínimo de 8 caracteres
+              </p>
+              <p style={{ color: validations.uppercase ? "green" : "inherit" }}>
+                * Pelo menos uma letra maiúscula
+              </p>
+              <p style={{ color: validations.lowercase ? "green" : "inherit" }}>
+                * Pelo menos uma letra minúscula
+              </p>
+              <p style={{ color: validations.number ? "green" : "inherit" }}>
+                * Pelo menos um número
+              </p>
+              <p
+                style={{
+                  color: validations.specialChar ? "green" : "inherit",
+                }}
+              >
+                * Pelo menos um caractere especial (ex: ! @ # $ %)
+              </p>
+            </div>
           </div>
 
           <div className="relative w-[515px]">
@@ -97,13 +112,14 @@ export function NewPassword() {
               placeholder="Digite sua nova senha"
               value={input1}
               onChange={handleInputChange1}
-              className="w-[515px] h-[73px] mt-4 p-4 border-[1px] border-gray-300 rounded-[16px] focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-[515px] h-[73px] mt-2 p-4 border-[1px] border-gray-300 rounded-[16px] focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
             <span
               onClick={() => setShowPassword1(!showPassword1)}
-              className="absolute right-4 top-[55%] transform -translate-y-1/2 cursor-pointer"
+              className="absolute right-4 top-[60%] transform -translate-y-1/2 cursor-pointer"
+              style={{ color: "#797979" }}
             >
-              {showPassword1 ? <FiEyeOff size={24} /> : <FiEye size={24} />}
+              {showPassword1 ? <FaEyeSlash size={22} /> : <FaEye size={22} />}
             </span>
           </div>
 
@@ -117,29 +133,41 @@ export function NewPassword() {
             />
             <span
               onClick={() => setShowPassword2(!showPassword2)}
-              className="absolute right-4 top-[55%] transform -translate-y-1/2 cursor-pointer"
+              className="absolute right-4 top-[60%] transform -translate-y-1/2 cursor-pointer"
+              style={{ color: "#797979" }}
             >
-              {showPassword2 ? <FiEyeOff size={24} /> : <FiEye size={24} />}
+              {showPassword2 ? <FaEyeSlash size={22} /> : <FaEye size={22} />}
             </span>
           </div>
 
-          <button
-            onClick={handleSubmit}
-            disabled={!isFormValid}
-            className={`btn btn-gradient font-mono text-large w-[361px] h-[55px] mt-4 ${
-              !isFormValid ? "bg-gray-400 cursor-not-allowed" : ""
-            }`}
+          <Link
+            to={isFormValid ? "/Autenticationfactor" : "#"}
+            onClick={(e) => {
+              if (!isFormValid) {
+                e.preventDefault();
+                handleSubmit();
+              }
+            }}
+            className="w-full flex justify-center"
           >
-            Redefinir senha
-          </button>
+            <button
+              disabled={!isFormValid}
+              className={`btn btn-gradient font-mono text-large w-[361px] h-[55px] mt-8 ${
+                !isFormValid ? "bg-gray-400 cursor-not-allowed" : ""
+              }`}
+            >
+              Redefinir senha
+            </button>
+          </Link>
 
           <div className="flex justify-center w-full mt-4">
-            <p
-              className="text-center font-bold text-[16px] text-[#1F64BF] underline mb-4"
+            <Link
+              to="/login"
+              className="text-center font-bold text-[16px] text-[#1F64BF] underline mb-2"
               style={{ width: "118px", height: "19px" }}
             >
               Voltar ao login
-            </p>
+            </Link>
           </div>
         </div>
       </section>

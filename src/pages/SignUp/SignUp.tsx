@@ -10,6 +10,12 @@ import gitHubIcon from "@/assets/icons/GIT-ICON.png";
 import { ParticlesBackground } from "@/components/common/ParticlesBackground/ParticlesBackground.jsx";
 import { Link } from "react-router-dom";
 import { api } from "@/services/api";
+import bgImage from "@/assets/images/CADASTRO_BG_BLUR.png";
+
+const TypedParticlesBackground = ParticlesBackground as React.ComponentType<{
+  id: string;
+  backgroundImage?: string;
+}>;
 
 export function Signup() {
   const [showPassword, setShowPassword] = useState(false);
@@ -63,7 +69,7 @@ export function Signup() {
       <div>
         <Toaster />
       </div>
-      <ParticlesBackground id="particles" />
+      <TypedParticlesBackground id="particles" backgroundImage={bgImage} />
       <div
         className="hidden md:flex md:w-3/5 text-white flex-row items-center justify-center px-10 py-12 gap-0"
         style={{ zIndex: 0 }}

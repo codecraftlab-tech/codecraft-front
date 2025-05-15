@@ -8,9 +8,9 @@ export function Faq() {
   ];
 
   return (
-    <section className="mt-10" data-testid="app-faq">
+    <section className="mt-20" data-testid="app-faq">
       <div className="flex flex-col items-center px-4 py-12">
-        <h2 className="text-heading-3 md:text-heading-2 font-mono font-bold mb-10 text-center">
+        <h2 className="text-heading-3 md:text-heading-2 font-mono font-extrabold mb-10 text-center">
           Perguntas Frequentes
         </h2>
         <div className="w-full max-w-xl space-y-4">

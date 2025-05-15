@@ -1,8 +1,9 @@
 import Particles, { initParticlesEngine } from "@tsparticles/react";
 import { useEffect, useMemo, useState } from "react";
 import { loadSlim } from "@tsparticles/slim";
+import bgImage from "@/assets/images/particles-bg.jpg";
 
-export function ParticlesBackground({ id }) {
+export function ParticlesBackground({ id, backgroundImage }) {
   const [init, setInit] = useState(false);
   useEffect(() => {
     initParticlesEngine(async (engine) => {
@@ -22,6 +23,10 @@ export function ParticlesBackground({ id }) {
         color: {
           value: "#0A1128", // Cor de fundo
         },
+        image: backgroundImage ? `url(${backgroundImage})` : `url(${bgImage})`, // Imagem de fundo
+        position: "center",
+        repeat: "no-repeat",
+        size: "cover",
       },
       fpsLimit: 120,
       interactivity: {
@@ -64,7 +69,7 @@ export function ParticlesBackground({ id }) {
           },
         },
         color: {
-          value: "#1E2F97", // Cor das partículas
+          value: "#4A6FB1", // Cor das partículas
         },
         shape: {
           type: "circle",
@@ -99,7 +104,7 @@ export function ParticlesBackground({ id }) {
         links: {
           enable: true,
           distance: 150,
-          color: "#1E2F97", // Cor dos links
+          color: "#4A6FB1", // Cor dos links
           opacity: 0.4,
           width: 1,
         },
