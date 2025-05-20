@@ -111,7 +111,7 @@ export function Footer() {
                 <img
                   src={hovered === index ? icon.hoverSrc : icon.defaultSrc}
                   alt={icon.alt}
-                  className="w-10 cursor-pointer"
+                  className="w-12 cursor-pointer"
                   onMouseEnter={() => setHovered(index)}
                   onMouseLeave={() => setHovered(null)}
                 />
