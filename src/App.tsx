@@ -32,7 +32,7 @@ function App() {
           <Route path="/ForgotPasswordEmail" element={<SimpleLayout />}>
             <Route index element={<ForgotPasswordEmail />} />
           </Route>
-          <Route path="/Newpassword" element={<SimpleLayout />}>
+          <Route path="/NewPassword" element={<SimpleLayout />}>
             <Route index element={<NewPassword />} />
           </Route>
         </Routes>
