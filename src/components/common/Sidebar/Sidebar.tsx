@@ -34,7 +34,7 @@ const Sidebar = () => {
       <div
         style={{
           width: "107px",
-          height: "1080px",
+          height: "100vh",
           background: "linear-gradient(to top, var(--color-green), var(--color-blue))",
           clipPath:
             "polygon(0 0, calc(100% - 30px) 0, 100% 40px, 100% calc(100% - 40px), calc(100% - 30px) 100%, 0 100%)",
