@@ -4,6 +4,8 @@ import { Button } from "@/components/common/Button";
 import Sidebar from "@/components/common/Sidebar/Sidebar";
 import bgImage from "@/assets/images/particles-bg.jpg";
 import dashCamaleao from "@/assets/images/camaleao-dash.png";
+import { DailyLogin } from "@/components/common/DailyLogin";
+import { DailyMissions } from "@/components/common/DailyMissions";
 
 export function Dashboard() {
   return (
@@ -64,10 +66,13 @@ export function Dashboard() {
             <CardPlaceholder width="w-full" height="h-28" />
           </div>
           <div>
-            <CardPlaceholder width="w-full" height="h-130" />
+            <h2 className="text-xl font-mono font-bold mb-4 text-white">
+              Missão diária
+            </h2>
+            <DailyMissions />
           </div>
           <div className="flex flex-col gap-4">
-            <CardPlaceholder width="w-full" height="h-36" />
+            <DailyLogin />
             <CardPlaceholder width="w-full" height="h-36" />
             <CardPlaceholder width="w-full" height="h-36" />
           </div>
