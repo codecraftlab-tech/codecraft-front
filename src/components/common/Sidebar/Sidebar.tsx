@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
 import UserIcon from "@/assets/icons/UserIcon.png";
 import DashIcon from "@/assets/icons/DashIcon.png";
@@ -15,9 +15,33 @@ const Sidebar = () => {
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const [userName] = useState("Omar");
 
+  const sidebarRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+
   const handleIconClick = (menu: string) => {
     setActiveMenu(activeMenu === menu ? null : menu);
   };
+
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (
+        panelRef.current &&
+        !panelRef.current.contains(event.target as Node) &&
+        sidebarRef.current &&
+        !sidebarRef.current.contains(event.target as Node)
+      ) {
+        setActiveMenu(null);
+      }
+    }
+
+    if (activeMenu) {
+      document.addEventListener("mousedown", handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [activeMenu]);
 
   const menuItems = [
     { key: "user", icon: UserIcon, alt: "User Icon" },
@@ -31,8 +55,25 @@ const Sidebar = () => {
 
   return (
     <div style={{ display: "flex", position: "relative" }}>
+      {/* CAMADA BASE PARA BORDA FAKE */}
+      {activeMenu && (
+        <div
+          style={{
+            position: "absolute",
+            width: "107px",
+            height: "100vh",
+            backgroundColor: "white",
+            zIndex: 0,
+            bottom: 0,
+          }}
+        />
+      )}
+
+      {/* SIDEBAR PRINCIPAL */}
       <div
+        ref={sidebarRef}
         style={{
+          position: "relative",
           width: "107px",
           height: "100vh",
           background: "linear-gradient(to top, var(--color-green), var(--color-blue))",
@@ -44,6 +85,7 @@ const Sidebar = () => {
           alignItems: "center",
           justifyContent: "flex-start",
           gap: "24px",
+          zIndex: 1,
         }}
       >
         {menuItems.map((item) => (
@@ -61,13 +103,7 @@ const Sidebar = () => {
           />
         ))}
 
-        <div
-          style={{
-            marginTop: "auto",
-            paddingTop: "24px",
-            paddingBottom: "40px",
-          }}
-        >
+        <div style={{ marginTop: "auto", paddingTop: "24px", paddingBottom: "40px" }}>
           <Link to="/login">
             <img
               src={LogoutIcon}
@@ -83,11 +119,14 @@ const Sidebar = () => {
         </div>
       </div>
 
+      {/* SUBMENU LATERAL */}
       {activeMenu && (
         <div
+          ref={panelRef}
           style={{
-            width: "374.5px",
-            height: "1080px",
+            width: "355px",
+            height: "100vh", // atualizada
+            overflowY: "auto", // adicionada
             backgroundColor: "white",
             position: "absolute",
             left: "107px",
@@ -103,14 +142,23 @@ const Sidebar = () => {
               "polygon(0 0, calc(100% - 40px) 0, 100% 80px, 100% calc(100% - 80px), calc(100% - 40px) 100%, 0 100%)",
           }}
         >
+          {/* FILL lateral para o recorte do clipPath */}
+          <div
+            style={{
+              position: "absolute",
+              left: "-30px",
+              top: "0",
+              width: "30px",
+              height: "100%",
+              backgroundColor: "white",
+              zIndex: -1,
+            }}
+          />
+
           <img
             src={LogoPNG}
             alt="Logo"
-            style={{
-              width: "224px",
-              height: "83.51px",
-              marginBottom: "30px",
-            }}
+            style={{ width: "224px", height: "83.51px", marginBottom: "30px" }}
           />
 
           <div
@@ -125,20 +173,14 @@ const Sidebar = () => {
             {userName}
           </div>
 
-          <div className="font-mono" style={{ fontSize: "20px", marginBottom: "36px" }}>Dashboard</div>
-          <div className="font-mono" style={{ fontSize: "20px", marginBottom: "36px" }}>Trilhas</div>
-          <div className="font-mono" style={{ fontSize: "20px", marginBottom: "36px" }}>Fórum</div>
-          <div className="font-mono" style={{ fontSize: "20px", marginBottom: "36px" }}>Bate-Papo</div>
-          <div className="font-mono" style={{ fontSize: "20px", marginBottom: "36px" }}>Calendário</div>
-          <div className="font-mono" style={{ fontSize: "20px", marginBottom: "36px" }}>Materiais</div>
+          <div className="font-mono" style={{ fontSize: "20px", marginBottom: "36px", fontWeight: "bold" }}>Dashboard</div>
+          <div className="font-mono" style={{ fontSize: "20px", marginBottom: "36px", fontWeight: "bold" }}>Trilhas</div>
+          <div className="font-mono" style={{ fontSize: "20px", marginBottom: "36px", fontWeight: "bold" }}>Fórum</div>
+          <div className="font-mono" style={{ fontSize: "20px", marginBottom: "36px", fontWeight: "bold" }}>Bate-Papo</div>
+          <div className="font-mono" style={{ fontSize: "20px", marginBottom: "36px", fontWeight: "bold" }}>Calendário</div>
+          <div className="font-mono" style={{ fontSize: "20px", marginBottom: "36px", fontWeight: "bold" }}>Materiais</div>
 
-          <div
-            style={{
-              marginTop: "auto",
-              paddingTop: "40px",
-              width: "100%",
-            }}
-          >
+          <div style={{ marginTop: "auto", paddingTop: "40px", width: "100%" }}>
             <Link to="/login">
               <Button
                 btn="btn"
