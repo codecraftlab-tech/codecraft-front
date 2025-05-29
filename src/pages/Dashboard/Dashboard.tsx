@@ -4,6 +4,7 @@ import { Button } from "@/components/common/Button";
 import Sidebar from "@/components/common/Sidebar/Sidebar";
 import bgImage from "@/assets/images/particles-bg.jpg";
 import dashCamaleao from "@/assets/images/camaleao-dash.png";
+import { VerticalProgressBar } from "@/components/common/VerticalProgressBar/VerticalProgressBar";
 
 export function Dashboard() {
   return (
@@ -55,14 +56,17 @@ export function Dashboard() {
               />
             </div>
           </div>
+
           <div>
             <CardPlaceholder width="w-full" height="h-64" />
           </div>
+
           <div className="flex flex-col gap-4">
-            <CardPlaceholder width="w-full" height="h-64" />
+            <VerticalProgressBar courseName="React" progress={70}  />
             <CardPlaceholder width="w-full" height="h-28" />
             <CardPlaceholder width="w-full" height="h-28" />
           </div>
+
           <div>
             <CardPlaceholder width="w-full" height="h-130" />
           </div>
