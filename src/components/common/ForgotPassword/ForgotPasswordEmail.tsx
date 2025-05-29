@@ -14,7 +14,7 @@ export function ForgotPasswordEmail() {
     <>
       <Header />
 
-      <section className="flex justify-center items-center w-full min-h-screen overflow-hidden"> {/* Alteração aqui com overflow-hidden */}
+      <section className="flex justify-center items-center w-full min-h-screen overflow-hidden"> 
         <div
           className="bg-[#F5F7FA] shadow-lg rounded-[25px] w-[613px] h-[488px] p-6 flex flex-col justify-center items-center"
           style={{ boxShadow: "#1D20261A 0px 8px 32px" }}

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom"; // ✅ IMPORTAÇÃO DO LINK
+import { Link } from "react-router-dom";
 import logo from "@/assets/icons/Camaleão_Logo_SVG.svg";
 import { Header } from "@/components/common/Header";
 
@@ -18,7 +18,6 @@ export function ForgotPassword() {
           className="bg-[#F5F7FA] shadow-lg rounded-[25px] w-[613px] h-[358px] p-6 flex justify-between items-center"
           style={{ boxShadow: "#1D20261A 0px 8px 32px" }}
         >
-          {/* Imagem à esquerda */}
           <div className="flex-shrink-0 h-full">
             <img
               src={logo}
@@ -27,7 +26,6 @@ export function ForgotPassword() {
             />
           </div>
 
-          {/* Conteúdo à direita */}
           <div className="flex flex-col justify-center items-start gap-4">
             <p
               className="text-[20px] text-black font-bold --font-mono"
@@ -51,7 +49,6 @@ export function ForgotPassword() {
               className="w-[361px] h-[73px] mt-4 p-4 border-[1px] border-gray-300 rounded-[16px] focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
 
-            {/* ✅ Botão com Link para /newpassword */}
             <Link to="/newpassword" className="w-full flex justify-center">
               <button
                 onClick={handleSubmit}
@@ -61,7 +58,6 @@ export function ForgotPassword() {
               </button>
             </Link>
 
-            {/* ✅ Texto com Link para /login */}
             <div className="flex justify-center w-full mt-4">
               <Link to="/login">
                 <p

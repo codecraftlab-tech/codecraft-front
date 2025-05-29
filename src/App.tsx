@@ -8,6 +8,7 @@ import { AuthContextComponent } from "./contexts/AuthContext";
 import { AutenticationFactor } from "./pages/AutenticationFactor/AutenticationFactor";
 import { ForgotPasswordEmail } from "./components/common/ForgotPassword/ForgotPasswordEmail";
 import { NewPassword } from "./components/common/ForgotPassword/NewPassword";
+import { Dashboard } from "./pages/Dashboard";
 
 function App() {
   return (
@@ -32,8 +33,11 @@ function App() {
           <Route path="/ForgotPasswordEmail" element={<SimpleLayout />}>
             <Route index element={<ForgotPasswordEmail />} />
           </Route>
-          <Route path="/Newpassword" element={<SimpleLayout />}>
+          <Route path="/NewPassword" element={<SimpleLayout />}>
             <Route index element={<NewPassword />} />
+          </Route>
+          <Route path="/dashboard" element={<SimpleLayout />}>
+            <Route index element={<Dashboard />} />
           </Route>
         </Routes>
       </AuthContextComponent>
