@@ -4,7 +4,7 @@ interface SearchBarProps {
   placeholder?: string;
 }
 
-export function SearchBar({ placeholder = "Search..." }: SearchBarProps) {
+export function SearchBar({ placeholder = "" }: SearchBarProps) {
   return (
     <div className="flex items-center gap-4 w-full">
       <div className="relative flex-1 max-w-xl">

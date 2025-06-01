@@ -8,7 +8,6 @@ import { VerticalProgressBar } from "@/components/common/VerticalProgressBar/Ver
 import { DailyLogin } from "@/components/common/DailyLogin";
 import { DailyMissions } from "@/components/common/DailyMissions";
 
-
 export function Dashboard() {
   return (
     <div
@@ -28,7 +27,7 @@ export function Dashboard() {
           </div>
         </header>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-15">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-15 mb-4">
           <div className="w-full md:col-span-2 lg:col-span-2 rounded-lg bg-white flex">
             <div className="flex flex-col items-left justify-center p-8 gap-4 w-2/3">
               <h1 className="text-heading-2 font-extrabold font-mono">
@@ -65,21 +64,30 @@ export function Dashboard() {
           </div>
 
           <div className="flex flex-col gap-4">
-            <VerticalProgressBar courseName="React" progress={70}  />
-            <CardPlaceholder width="w-full" height="h-28" />
-            <CardPlaceholder width="w-full" height="h-28" />
+            <h2 className="text-xl font-mono font-bold text-white">
+              Desempenho nas Trilhas
+            </h2>
+            <VerticalProgressBar courseName="React" progress={70} />
+            <h2 className="text-xl font-mono font-bold mt-4 text-white">
+              Tutores
+            </h2>
+            <CardPlaceholder width="w-full" height="h-20" />
+            <CardPlaceholder width="w-full" height="h-20" />
           </div>
 
           <div>
-            <h2 className="text-xl font-mono font-bold mb-4 text-white">
+            <h2 className="text-xl font-mono font-bold mb-2 text-white">
               Missão diária
             </h2>
             <DailyMissions />
           </div>
           <div className="flex flex-col gap-4">
             <DailyLogin />
-            <CardPlaceholder width="w-full" height="h-36" />
-            <CardPlaceholder width="w-full" height="h-36" />
+            <h2 className="text-xl font-mono font-bold mt-4 text-white">
+              Próximos Eventos
+            </h2>
+            <CardPlaceholder width="w-full" height="h-40" />
+            <CardPlaceholder width="w-full" height="h-40" />
           </div>
         </div>
       </div>

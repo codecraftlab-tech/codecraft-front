@@ -97,7 +97,9 @@ export function Signup() {
       >
         <div className="w-full max-w-lg">
           <div className="flex items-center justify-center mb-6">
-            <img src={logo} alt="Logo CodeCraft" className="w-56" />
+            <Link to="/">
+              <img src={logo} alt="Logo CodeCraft" className="w-56" />
+            </Link>
           </div>
           <h1 className="text-heading-4 font-bold mb-12 text-center font-mono">
             Cadastre-se Gratuitamente!

@@ -74,7 +74,7 @@ const Sidebar = () => {
         ref={sidebarRef}
         style={{
           position: "relative",
-          width: "107px",
+          width: "100px",
           height: "100vh",
           background: "linear-gradient(to top, var(--color-green), var(--color-blue))",
           clipPath:
@@ -85,7 +85,7 @@ const Sidebar = () => {
           alignItems: "center",
           justifyContent: "flex-start",
           gap: "24px",
-          zIndex: 1,
+          zIndex: 10,
         }}
       >
         {menuItems.map((item) => (
@@ -120,11 +120,10 @@ const Sidebar = () => {
       </div>
 
       {/* SUBMENU LATERAL */}
-      {activeMenu && (
         <div
           ref={panelRef}
           style={{
-            width: "355px",
+            width: "330px",
             height: "100vh", // atualizada
             overflowY: "auto", // adicionada
             backgroundColor: "white",
@@ -137,9 +136,13 @@ const Sidebar = () => {
             flexDirection: "column",
             alignItems: "flex-start",
             color: "#333",
-            zIndex: 1000,
+            zIndex: 1,
             clipPath:
               "polygon(0 0, calc(100% - 40px) 0, 100% 80px, 100% calc(100% - 80px), calc(100% - 40px) 100%, 0 100%)",
+              transition: "transform 0.3s ease, opacity 0.3s ease",
+              transform: activeMenu ? "translateX(0)" : "translateX(-100%)",
+              opacity: activeMenu ? 1 : 0,
+              pointerEvents: activeMenu ? "auto" : "none",
           }}
         >
           {/* FILL lateral para o recorte do clipPath */}
@@ -155,11 +158,13 @@ const Sidebar = () => {
             }}
           />
 
-          <img
-            src={LogoPNG}
-            alt="Logo"
-            style={{ width: "224px", height: "83.51px", marginBottom: "30px" }}
-          />
+          <Link to="/">
+            <img
+              src={LogoPNG}
+              alt="Logo"
+              style={{ width: "224px", height: "83.51px", marginBottom: "30px" }}
+            />
+          </Link>
 
           <div
             className="font-mono"
@@ -195,7 +200,6 @@ const Sidebar = () => {
             </Link>
           </div>
         </div>
-      )}
     </div>
   );
 };

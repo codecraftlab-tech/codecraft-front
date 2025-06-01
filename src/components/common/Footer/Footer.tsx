@@ -155,14 +155,14 @@ export function Footer() {
               <img
                 src={appstoreImg}
                 alt="App Store"
-                style={{ width: "167px", height: "58px" }}
+                style={{ width: "167px" }}
               />
             </a>
             <a href="#" target="_blank" rel="noopener noreferrer">
               <img
                 src={playstoreImg}
                 alt="Play Store"
-                style={{ width: "183px", height: "58px" }}
+                style={{ width: "183px" }}
               />
             </a>
           </div>

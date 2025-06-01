@@ -13,7 +13,7 @@
   --color-black: #121212;
   --color-white: #ffffff;
   --color-gray-dark: #505050;
-  --color-gray-light: #e1e1e1;
+  --color-gray-light: rgba(255, 255, 255, 0.5);
   --color-gradient: linear-gradient(
     90deg,
     var(--color-blue),
