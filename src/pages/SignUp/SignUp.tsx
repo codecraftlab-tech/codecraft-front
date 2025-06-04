@@ -24,7 +24,7 @@ export function Signup() {
   const [form, setForm] = useState({
     email: "",
     password: "",
-    confirmPassword: "",
+    passwordConfirmation: "",
   });
 
   function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
@@ -41,13 +41,13 @@ export function Signup() {
       return;
     }
 
-    if (form.password !== form.confirmPassword) {
+    if (form.password !== form.passwordConfirmation) {
       toast.error("As senhas não coincidem!");
       return;
     }
 
     const strongPasswordRegex =
-      /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*#?&^])[A-Za-z\d@$!%*#?&^]{8,}$/;
+      /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()\-_=+{};:,<.>]).{8,}$/;
     if (!form.password.match(strongPasswordRegex)) {
       toast.error(
         "A senha deve conter ao menos 8 caracteres, incluindo letra maiúscula, minúscula, número e símbolo."
@@ -56,7 +56,7 @@ export function Signup() {
     }
 
     try {
-      await api.post("/user/signup", form);
+      await api.post("/api/users/register", form);
       navigate("/login");
     } catch (error) {
       console.log(error);
@@ -133,8 +133,8 @@ export function Signup() {
               onTogglePassword={() =>
                 setShowConfirmPassword(!showConfirmPassword)
               }
-              name="confirmPassword"
-              value={form.confirmPassword}
+              name="passwordConfirmation"
+              value={form.passwordConfirmation}
               onChange={handleChange}
             />
             <Button
