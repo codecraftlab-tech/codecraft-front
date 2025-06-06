@@ -7,6 +7,7 @@ import dashCamaleao from "@/assets/images/camaleao-dash.png";
 import { VerticalProgressBar } from "@/components/common/VerticalProgressBar/VerticalProgressBar";
 import { DailyLogin } from "@/components/common/DailyLogin";
 import { DailyMissions } from "@/components/common/DailyMissions";
+import coroaPremium from "@/assets/icons/CoroaPremium2.png";
 
 export function Dashboard() {
   return (
@@ -68,9 +69,14 @@ export function Dashboard() {
               Desempenho nas Trilhas
             </h2>
             <VerticalProgressBar courseName="React" progress={70} />
-            <h2 className="text-xl font-mono font-bold mt-4 text-white">
-              Tutores
-            </h2>
+            <div className="flex gap-3 mt-4">
+              <h2 className="text-xl font-mono font-bold text-white">
+                Tutores
+              </h2>
+              <div className='flex items-center'>
+                <img src={coroaPremium} alt="ícone de coroa" className='w-fit h-fit' />
+              </div>
+            </div>
             <CardPlaceholder width="w-full" height="h-20" />
             <CardPlaceholder width="w-full" height="h-20" />
           </div>

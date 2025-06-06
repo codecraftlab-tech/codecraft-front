@@ -1,4 +1,6 @@
-import { FiSearch, FiBell, FiMail } from "react-icons/fi";
+import { FiSearch } from "react-icons/fi";
+import messageIcon from "@/assets/icons/Mensagens-Icon.svg";
+import notificationIcon from "@/assets/icons/Notificacoes-Icon.svg";
 
 interface SearchBarProps {
   placeholder?: string;
@@ -21,16 +23,16 @@ export function SearchBar({ placeholder = "" }: SearchBarProps) {
 
       <div className="flex items-center gap-1">
         <button
-          className="p-2 text-gray-100 hover:text-gray-900 hover:bg-gray-100 rounded-full cursor-pointer"
+          className="p-2 text-gray-100 hover:scale-125 rounded-full cursor-pointer"
           aria-label="Messages"
         >
-          <FiMail className="h-5 w-5" />
+          <img src={messageIcon} alt=" ícone de mensagem" />
         </button>
         <button
-          className="p-2 text-gray-100 hover:text-gray-900 hover:bg-gray-100 rounded-full cursor-pointer"
+          className="p-2 text-gray-100 hover:scale-125 rounded-full cursor-pointer"
           aria-label="Notifications"
         >
-          <FiBell className="h-5 w-5" />
+          <img src={notificationIcon} alt="ícone de notificação" />
         </button>
       </div>
     </div>
