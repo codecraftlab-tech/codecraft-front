@@ -1,4 +1,4 @@
-import groupPhoto from "@/assets/images/equipe-codecraft.png"; // ajuste para o nome real da imagem
+import groupPhoto from "@/assets/images/equipe-codecraft.png";
 import leftArrow from "@/assets/icons/PASSA-ESQUERDA.svg";
 import rightArrow from "@/assets/icons/PASSA-DIREITA.svg";
 

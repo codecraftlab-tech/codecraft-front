@@ -1,65 +1,58 @@
-import React from "react";
-import { describe, it, expect, beforeEach } from "vitest";
-import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import { describe, it, vi, expect, beforeEach, afterEach } from "vitest";
+import { render } from "@testing-library/react";
 import { AuthContextComponent, AuthContext } from "@/contexts/AuthContext";
 import { LoggedInUser } from "@/interfaces/LoggedInUser";
 
-const mockUser: LoggedInUser = {
-  token: "123",
-  user: { id: "1", name: "John Doe", email: "john.doe@example.com" },
-};
+describe("AuthContextComponent", () => {
+  let receivedUser: LoggedInUser | null;
 
-describe("AuthContext", () => {
-  const MockComponent = () => {
-    const { loggedInUser, setLoggedInUser } = React.useContext(AuthContext);
-    return (
-      <div>
-        <button onClick={() => setLoggedInUser(mockUser)}>Login</button>
-        <button onClick={() => setLoggedInUser(null)}>Logout</button>
-        <div>{loggedInUser ? loggedInUser.token : "Not logged in"}</div>
-      </div>
-    );
-  };
-
-  beforeEach(() => {
+  function renderWithConsumer() {
     render(
       <AuthContextComponent>
-        <MockComponent />
+        <AuthContext.Consumer>
+          {({ loggedInUser }) => {
+            receivedUser = loggedInUser;
+            return null;
+          }}
+        </AuthContext.Consumer>
       </AuthContextComponent>
     );
+  }
+
+  beforeEach(() => {
+    localStorage.clear();
+    receivedUser = null;
   });
 
-  it("Deve exibir 'Not logged in' inicialmente", () => {
-    expect(screen.getByText("Not logged in")).toBeInTheDocument();
+  afterEach(() => {
+    vi.restoreAllMocks();
   });
 
-  it("Deve permitir login ao clicar no botão de login", async () => {
-    const loginButton = screen.getByText("Login");
-    fireEvent.click(loginButton);
-
-    await waitFor(() => {
-      expect(screen.getByText("123")).toBeInTheDocument();
-    });
+  it("Deve iniciar com loggedInUser como null se não houver dados no localStorage", () => {
+    renderWithConsumer();
+    expect(receivedUser).toBe(null);
   });
 
-  it("Deve permitir logout ao clicar no botão de logout", async () => {
-    const loginButton = screen.getByText("Login");
-    fireEvent.click(loginButton);
+  it("Deve setar o loggedInUser corretamente se localStorage tiver dados válidos", () => {
+    const mockUser: LoggedInUser = {
+      token: "abc123",
+      user: {
+        id: "1",
+        email: "joao@email.com",
+      },
+    };
+    localStorage.setItem("loggedInUser", JSON.stringify(mockUser));
 
-    const logoutButton = screen.getByText("Logout");
-    fireEvent.click(logoutButton);
-
-    await waitFor(() => {
-      expect(screen.getByText("Not logged in")).toBeInTheDocument();
-    });
+    renderWithConsumer();
+    expect(receivedUser).toEqual(mockUser);
   });
 
-  // it("Deve verificar que o login persiste no localStorage", async () => {
-  //   const loginButton = screen.getByText("Login");
-  //   fireEvent.click(loginButton);
+  it("Deve setar loggedInUser como null se localStorage tiver JSON inválido", () => {
+    const consoleWarn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    localStorage.setItem("loggedInUser", "{ inválido json");
 
-  //   await waitFor(() => {
-  //     expect(localStorage.getItem("loggedInUser")).not.toBeNull();
-  //   });
-  // });
+    renderWithConsumer();
+    expect(receivedUser).toBe(null);
+    expect(consoleWarn).toHaveBeenCalledWith("Erro ao fazer parse do usuário armazenado.");
+  });
 });

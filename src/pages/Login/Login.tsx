@@ -23,7 +23,7 @@ export function Login() {
   const navigate = useNavigate();
   const { setLoggedInUser } = useContext(AuthContext);
   const [form, setForm] = useState({
-    email: "",
+    usernameOrEmail: "",
     password: "",
   });
 
@@ -36,16 +36,16 @@ export function Login() {
     e.preventDefault();
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    if (!form.email.match(emailRegex)) {
+    if (!form.usernameOrEmail.match(emailRegex)) {
       toast.error("Formato de e-mail inválido");
       return;
     }
 
     try {
-      const response = await api.post("/user/login", form);
+      const response = await api.post("/api/auth/login", form);
       setLoggedInUser({ ...response.data });
       localStorage.setItem("loggedInUser", JSON.stringify(response.data));
-      navigate("/user");
+      navigate("/dashboard");
     } catch (error) {
       console.log(error);
       toast.error("E-mail ou senha incorreto!");
@@ -85,7 +85,9 @@ export function Login() {
       >
         <div className="w-full max-w-lg">
           <div className="flex items-center justify-center mb-6">
-            <img src={logo} alt="Logo CodeCraft" className="w-56" />
+            <Link to="/">
+              <img src={logo} alt="Logo CodeCraft" className="w-56" />
+            </Link>
           </div>
           <h1 className="text-heading-4 font-bold mb-12 text-center font-mono">
             Bem-vindo(a) de volta!
@@ -95,9 +97,9 @@ export function Login() {
               label="E-mail"
               type="email"
               placeholder="Digite seu email"
-              name="email"
+              name="usernameOrEmail"
               onChange={handleChange}
-              value={form.email}
+              value={form.usernameOrEmail}
             />
             <InputField
               label="Senha"

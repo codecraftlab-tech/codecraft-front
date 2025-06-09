@@ -48,18 +48,18 @@ const missions: Mission[] = [
 
 export function DailyMissions() {
   return (
-    <div className="bg-[#1A1D2E] text-white p-4 rounded-md w-3/4 border-2 mx-auto border-blue-500">
+    <div className="bg-[#1A1D2E] text-white p-4 rounded-md border-2 border-blue-500">
       {missions.map((mission, index) => {
         const progress = (mission.current / mission.total) * 100;
         return (
           <div
             key={index}
-            className="mb-4 border-b border-gray-700 pb-4 last:border-none last:pb-0"
+            className="mb-2 border-b border-gray-700 pb-2 last:border-none last:pb-0"
           >
             <div className="flex items-center justify-between">
               <img src={mission.icon} alt="Ícone missão" className="w-20" />
               <div className="flex-1 relative">
-                <div className="w-full bg-gray-500 h-6 rounded-full overflow-hidden relative">
+                <div className="w-full bg-gray-300 h-6 rounded-full overflow-hidden relative">
                   <div
                     className="h-full bg-gradient-to-r from-blue-500 to-cyan-400 rounded-full"
                     style={{ width: `${progress}%` }}

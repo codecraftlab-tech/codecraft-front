@@ -1,4 +1,3 @@
-// src/services/api.ts
 import { LoggedInUser } from "@/interfaces/LoggedInUser";
 import axios, { InternalAxiosRequestConfig } from "axios";
 
@@ -9,9 +8,7 @@ const api = axios.create({
 api.interceptors.request.use((config: InternalAxiosRequestConfig) => {
   try {
     const loggedInUserJSON = localStorage.getItem("loggedInUser");
-    const parsedLoggedInUser: LoggedInUser = JSON.parse(
-      loggedInUserJSON || '""'
-    );
+    const parsedLoggedInUser: LoggedInUser = JSON.parse(loggedInUserJSON || '""');
 
     if (parsedLoggedInUser?.token) {
       config.headers.set("Authorization", `Bearer ${parsedLoggedInUser.token}`);

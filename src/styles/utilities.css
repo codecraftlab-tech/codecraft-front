@@ -117,10 +117,9 @@
   .btn-gray-light {
     color: var(--color-black);
     background: var(--color-gray-light);
-    opacity: 50%;
   }
   .btn-gray-light:hover {
-    filter: brightness(0.9);
+    filter: brightness(0.8);
   }
   .btn-gradient-border {
     color: var(--color-black);

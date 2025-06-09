@@ -52,6 +52,7 @@ export function Faq() {
               </button>
 
               <div
+                data-testid={`resposta-${index}`}
                 className={`overflow-hidden transition-all duration-300 ${
                   aberta === index
                     ? "max-h-40 opacity-100 mt-2"
