@@ -8,6 +8,7 @@ import { AutenticationFactor } from "./pages/AutenticationFactor/AutenticationFa
 import { ForgotPasswordEmail } from "./components/common/ForgotPassword/ForgotPasswordEmail";
 import { NewPassword } from "./components/common/ForgotPassword/NewPassword";
 import { Dashboard } from "./pages/Dashboard";
+import { Profile } from './pages/Profile';
 
 function App() {
   return (
@@ -36,6 +37,9 @@ function App() {
         </Route>
         <Route path="/dashboard" element={<SimpleLayout />}>
           <Route index element={<Dashboard />} />
+        </Route>
+        <Route path="/profile" element={<SimpleLayout />}>
+          <Route index element={<Profile />} />
         </Route>
       </Routes>
     </>

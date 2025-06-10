@@ -1,12 +1,12 @@
-import { CardPlaceholder } from "@/components/common/CardPlaceholder";
+import { CardPlaceholder } from "@/components/common/Dashboard/CardPlaceholder";
 import { SearchBar } from "@/components/common/SearchBar";
 import { Button } from "@/components/common/Button";
 import Sidebar from "@/components/common/Sidebar/Sidebar";
 import bgImage from "@/assets/images/particles-bg.jpg";
 import dashCamaleao from "@/assets/images/camaleao-dash.png";
 import { VerticalProgressBar } from "@/components/common/VerticalProgressBar/VerticalProgressBar";
-import { DailyLogin } from "@/components/common/DailyLogin";
-import { DailyMissions } from "@/components/common/DailyMissions";
+import { DailyLogin } from "@/components/common/Dashboard/DailyLogin";
+import { DailyMissions } from "@/components/common/Dashboard/DailyMissions";
 import coroaPremium from "@/assets/icons/CoroaPremium2.png";
 
 export function Dashboard() {
