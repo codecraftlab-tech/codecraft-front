@@ -32,14 +32,14 @@ const section: Section[] = [
 
 export function Achievement() {
   return (
-    <div className="flex flex-col gap-6 rounded-xl text-white">
+    <div className="flex flex-col gap-5 rounded-xl text-white">
       {section.map((section) => (
-        <div key={section.title} className="border border-blue-500 rounded-xl py-4 px-10 bg-[#1a1f2e] shadow-lg">
+        <div key={section.title} className="border border-blue-500 rounded-xl py-4 px-10 bg-[#30333E] shadow-lg">
           <h2 className="text-heading-6 font-mono font-bold mb-4 pt-4">{section.title}</h2>
-          <div className="flex flex-wrap items-center gap-8">
+          <div className="flex flex-wrap items-center gap-10">
             {section.items.map((icon, idx) => (
               <div key={idx}>
-                <img src={icon} alt="ícone" className="w-28 h-28" />
+                <img src={icon} alt="ícone" className="w-32 h-32" />
               </div>
             ))}
           </div>

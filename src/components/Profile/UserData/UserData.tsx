@@ -39,7 +39,7 @@ export function UserData() {
           </Button>
         </div>
 
-        <div className="bg-gray-100 p-6 rounded-lg text-heading-6 font-mono space-y-2 mb-10">
+        <div className="bg-gray-100 p-6 rounded-lg text-heading-6 font-mono space-y-2 mt-6">
           <div className="flex gap-47 border-b border-gray-200 py-2">
             <span className="font-bold">E-mail</span>
             <span className="text-gray-600">matheusomar@email.com</span>

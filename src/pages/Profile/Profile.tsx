@@ -5,37 +5,43 @@ import configIcon from "@/assets/icons/Config-Icon.png";
 import conquistasIcon from "@/assets/icons/Conquista-Icon.png";
 import { SearchBar } from "@/components/common/SearchBar";
 import { useState } from "react";
-import { Achievement } from "@/components/common/Profile/Achievements";
-import { UserData } from "@/components/common/Profile/UserData";
+import { Achievement } from "@/components/Profile/Achievements";
+import { UserData } from "@/components/Profile/UserData";
+import { Certificates } from "@/components/Profile/Certificates";
+import { Config } from "@/components/Profile/Config";
 
 export function Profile() {
   type ActiveTab = "conquistas" | "certificados" | "config" | null;
   type TabItem = {
-  id: "conquistas" | "certificados" | "config";
-  icon: string;
-  alt: string;
-  imgClass: string;
-};
+    id: "conquistas" | "certificados" | "config";
+    icon: string;
+    alt: string;
+    title: string;
+    imgClass: string;
+  };
 
-  const [activeTab, setActiveTab] = useState<ActiveTab>(null);
-  
+  const [activeTab, setActiveTab] = useState<ActiveTab>("conquistas");
+
   const tabs: TabItem[] = [
     {
       id: "conquistas",
       icon: conquistasIcon,
       alt: "Ícone de conquistas",
+      title: "Conquistas",
       imgClass: "w-8",
     },
     {
       id: "certificados",
       icon: certificadoImg,
       alt: "Ícone de certificado",
+      title: "Trilhas Concluídas",
       imgClass: "w-7",
     },
     {
       id: "config",
       icon: configIcon,
       alt: "Ícone de configuração",
+      title: "Configurações",
       imgClass: "w-8",
     },
   ];
@@ -45,9 +51,9 @@ export function Profile() {
       case "conquistas":
         return <Achievement />;
       case "certificados":
-        return;
+        return <Certificates />;
       case "config":
-        return;
+        return <Config />;
       default:
         return <Achievement />;
     }
@@ -71,20 +77,20 @@ export function Profile() {
           </div>
         </header>
 
-        <div className="max-h-screen p-6 grid grid-cols-2 gap-10">
+        <div className="max-h-screen grid grid-cols-2 gap-10">
           <UserData />
 
           <div className="flex-1 just">
             <div className="flex justify-between items-center mb-6">
               <div>
-                <h2 className="text-heading-3 font-mono font-bold text-white">Conquistas</h2>
+                <h2 className="text-heading-3 font-mono font-bold text-white">{tabs.find((tab) => tab.id === (activeTab ?? "conquistas"))?.title}</h2>
                 <a className="text-[#F27B13] underline font-inter text-md font-bold" href="#">
                   Ver todas
                 </a>
               </div>
               <div className="flex items-center gap-3">
                 {tabs.map(({ id, icon, alt, imgClass }) => (
-                  <button key={id} onClick={() => setActiveTab(id)} className="w-14 h-14 cursor-pointer bg-gradient-to-r from-[#39BFA7] to-[#F27B13] rounded-full flex items-center justify-center transition-all duration-300 hover:border-3 border-transparent hover:border-white hover:scale-105">
+                  <button key={id} onClick={() => setActiveTab(id)} className={`w-14 h-14 cursor-pointer bg-gradient-to-r from-[#39BFA7] to-[#F27B13] rounded-full flex items-center justify-center transition-all duration-300 ${activeTab === id ? "ring-4 ring-white" : "ring-0"}`}>
                     <img src={icon} alt={alt} className={`${imgClass} cursor-pointer`} />
                   </button>
                 ))}

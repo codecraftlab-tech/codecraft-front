@@ -6,8 +6,8 @@ import { AboutUs } from "@/components/Landing/AboutUs";
 import { BecomeTutor } from "@/components/Landing/BecomeTutor";
 import { Faq } from "@/components/Landing/Faq";
 import { CallToAction } from "@/components/Landing/CallToAction";
-import { FramerMotion } from "@/components/common/FramerMotion/FramerMotion";
-import { ScrollUp } from "@/components/common/ScrollUp/ScrollUp";
+import { FramerMotion } from "@/components/Landing/FramerMotion/FramerMotion";
+import { ScrollUp } from "@/components/Landing/ScrollUp/ScrollUp";
 
 export function Landing() {
   return (

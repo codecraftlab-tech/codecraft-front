@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import userEvent from "@testing-library/user-event";
-import { ScrollUp } from "@/components/common/ScrollUp";
+import { ScrollUp } from "@/components/Landing/ScrollUp";
 import { act } from "react-dom/test-utils";
 
 describe("ScrollUp", () => {
