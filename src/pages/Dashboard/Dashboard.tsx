@@ -2,7 +2,7 @@ import { CardPlaceholder } from "@/components/Dashboard/CardPlaceholder";
 import { SearchBar } from "@/components/common/SearchBar";
 import Sidebar from "@/components/common/Sidebar/Sidebar";
 import bgImage from "@/assets/images/particles-bg.jpg";
-import { VerticalProgressBar } from "@/components/common/VerticalProgressBar/VerticalProgressBar";
+import { VerticalProgressBar } from "@/components/Dashboard/VerticalProgressBar/VerticalProgressBar";
 import { DailyLogin } from "@/components/Dashboard/DailyLogin";
 import { DailyMissions } from "@/components/Dashboard/DailyMissions";
 import coroaPremium from "@/assets/icons/CoroaPremium2.png";

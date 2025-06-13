@@ -8,21 +8,25 @@ import ChatIcon from "@/assets/icons/ChatIcon.png";
 import CalendarIcon from "@/assets/icons/CalendarIcon.png";
 import MaterialsIcon from "@/assets/icons/MaterialsIcon.png";
 import LogoPNG from "@/assets/Icons/Logo_PNG.png";
-import LogoutIcon from "@/assets/icons/LogoutIcon.svg";
+import LogoutIcon from "@/assets/icons/LogoutIcon.png";
 import { Button } from "@/components/common/Button";
+import { useLocation } from "react-router-dom";
 
 const Sidebar = () => {
-  const [activeMenu, setActiveMenu] = useState<string | null>(null);
+  const location = useLocation();
+  const isDashboard = location.pathname.startsWith("/dashboard");
+  const [activeMenu, setActiveMenu] = useState<string | null>(isDashboard ? "dashboard" : null);
   const [userName] = useState("Omar");
-
   const sidebarRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
   const handleIconClick = (menu: string) => {
+    if (isDashboard) return;
     setActiveMenu(activeMenu === menu ? null : menu);
   };
 
   useEffect(() => {
+    if (isDashboard) return;
     function handleClickOutside(event: MouseEvent) {
       if (
         panelRef.current &&
