@@ -20,8 +20,8 @@ const certificates: Certificate[] = [
 export function Certificates() {
   return (
     <div className="flex flex-col gap-6 px-7 py-9 bg-[#30333E] rounded-xl border border-blue-600">
-      {certificates.map((cert, idx) => (
-        <div key={idx} className="flex items-center justify-between bg-white rounded-xl p-6 w-full">
+      {certificates.map((cert) => (
+        <div key={cert.title} className="flex items-center justify-between bg-white rounded-xl p-6 w-full">
           <div className="flex items-center gap-4">
             <img src={cert.icon} alt={`${cert.title} icon`} className="w-22 h-22" />
             <div className="flex flex-col gap-2">

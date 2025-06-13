@@ -1,4 +1,4 @@
-import { Button } from "../../common/Button";
+import { Button } from "@/components/common/Button";
 
 export function Config() {
   return (
@@ -28,8 +28,8 @@ export function Config() {
           </div>
           <div className="flex flex-col text-center">
             <div>
-              <label className="font-mono text-xl font-bold">Data de nascimento</label>
-              <input type="date" className="border border-gray-300 rounded-full px-4 py-2 text-md text-gray-700 w-2/4 font-inter" />
+              <label htmlFor="birthdate" className="font-mono text-xl font-bold">Data de nascimento</label>
+              <input id="birthdate" type="date" className="border border-gray-300 rounded-full px-4 py-2 text-md text-gray-700 w-2/4 font-inter" />
             </div>
           </div>
         </div>
