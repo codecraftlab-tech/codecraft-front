@@ -8,7 +8,7 @@ import ChatIcon from "@/assets/icons/ChatIcon.png";
 import CalendarIcon from "@/assets/icons/CalendarIcon.png";
 import MaterialsIcon from "@/assets/icons/MaterialsIcon.png";
 import LogoPNG from "@/assets/Icons/Logo_PNG.png";
-import LogoutIcon from "@/assets/icons/LogoutIcon.png";
+import LogoutIcon from "@/assets/icons/LogoutIcon.svg";
 import { Button } from "@/components/common/Button";
 
 const Sidebar = () => {
@@ -55,7 +55,6 @@ const Sidebar = () => {
 
   return (
     <div style={{ display: "flex", position: "relative" }}>
-      {/* CAMADA BASE PARA BORDA FAKE */}
       {activeMenu && (
         <div
           style={{
@@ -69,12 +68,11 @@ const Sidebar = () => {
         />
       )}
 
-      {/* SIDEBAR PRINCIPAL */}
       <div
         ref={sidebarRef}
         style={{
           position: "relative",
-          width: "100px",
+          width: "107px",
           height: "100vh",
           background: "linear-gradient(to top, var(--color-green), var(--color-blue))",
           clipPath:
@@ -85,7 +83,7 @@ const Sidebar = () => {
           alignItems: "center",
           justifyContent: "flex-start",
           gap: "24px",
-          zIndex: 10,
+          zIndex: 1,
         }}
       >
         {menuItems.map((item) => (
@@ -119,13 +117,13 @@ const Sidebar = () => {
         </div>
       </div>
 
-      {/* SUBMENU LATERAL */}
+      {activeMenu && (
         <div
           ref={panelRef}
           style={{
-            width: "330px",
-            height: "100vh", // atualizada
-            overflowY: "auto", // adicionada
+            width: "355px",
+            height: "100vh",
+            overflowY: "auto", 
             backgroundColor: "white",
             position: "absolute",
             left: "107px",
@@ -136,16 +134,11 @@ const Sidebar = () => {
             flexDirection: "column",
             alignItems: "flex-start",
             color: "#333",
-            zIndex: 1,
+            zIndex: 1000,
             clipPath:
               "polygon(0 0, calc(100% - 40px) 0, 100% 80px, 100% calc(100% - 80px), calc(100% - 40px) 100%, 0 100%)",
-              transition: "transform 0.3s ease, opacity 0.3s ease",
-              transform: activeMenu ? "translateX(0)" : "translateX(-100%)",
-              opacity: activeMenu ? 1 : 0,
-              pointerEvents: activeMenu ? "auto" : "none",
           }}
         >
-          {/* FILL lateral para o recorte do clipPath */}
           <div
             style={{
               position: "absolute",
@@ -158,18 +151,17 @@ const Sidebar = () => {
             }}
           />
 
-          <Link to="/">
-            <img
-              src={LogoPNG}
-              alt="Logo"
-              style={{ width: "224px", height: "83.51px", marginBottom: "30px" }}
-            />
-          </Link>
+          <img
+            src={LogoPNG}
+            alt="Logo"
+            style={{ width: "224px", height: "83.51px", marginBottom: "30px" }}
+          />
 
           <div
             className="font-mono"
             style={{
-              marginBottom: "30px",
+              marginTop: "10px",
+              marginBottom: "32px",
               fontSize: "20px",
               fontWeight: "bold",
               color: "#333",
@@ -178,10 +170,10 @@ const Sidebar = () => {
             {userName}
           </div>
 
-          <div className="font-mono" style={{ fontSize: "20px", marginBottom: "36px", fontWeight: "bold" }}>Dashboard</div>
-          <div className="font-mono" style={{ fontSize: "20px", marginBottom: "36px", fontWeight: "bold" }}>Trilhas</div>
-          <div className="font-mono" style={{ fontSize: "20px", marginBottom: "36px", fontWeight: "bold" }}>Fórum</div>
-          <div className="font-mono" style={{ fontSize: "20px", marginBottom: "36px", fontWeight: "bold" }}>Bate-Papo</div>
+          <div className="font-mono" style={{ fontSize: "20px", marginBottom: "30px", fontWeight: "bold" }}>Dashboard</div>
+          <div className="font-mono" style={{ fontSize: "20px", marginBottom: "40px", fontWeight: "bold" }}>Trilhas</div>
+          <div className="font-mono" style={{ fontSize: "20px", marginBottom: "40px", fontWeight: "bold" }}>Fórum</div>
+          <div className="font-mono" style={{ fontSize: "20px", marginBottom: "40px", fontWeight: "bold" }}>Bate-Papo</div>
           <div className="font-mono" style={{ fontSize: "20px", marginBottom: "36px", fontWeight: "bold" }}>Calendário</div>
           <div className="font-mono" style={{ fontSize: "20px", marginBottom: "36px", fontWeight: "bold" }}>Materiais</div>
 
@@ -200,6 +192,7 @@ const Sidebar = () => {
             </Link>
           </div>
         </div>
+      )}
     </div>
   );
 };
