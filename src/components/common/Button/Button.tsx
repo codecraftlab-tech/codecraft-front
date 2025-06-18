@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ButtonProps } from "../../../interfaces/ButtonProps";
+import { ButtonProps } from "@/interfaces/ButtonProps";
 
 export function Button({
   btn,
@@ -12,6 +12,7 @@ export function Button({
   gradientBorder,
   url,
   type = "button",
+  onClick,
 }: ButtonProps & { type?: "button" | "submit" | "reset" }) {
   const buttonContent = (
     <button
@@ -19,6 +20,7 @@ export function Button({
       data-testid="app-button"
       className={`${btn} ${btnType} ${font} ${text}`}
       style={style}
+      onClick={onClick}
     >
       <span
         className={`${
