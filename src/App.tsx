@@ -4,11 +4,11 @@ import { Login } from "./pages/Login";
 import { SimpleLayout } from "./layouts/Simple/SimpleLayout";
 import { MainLayout } from "./layouts/Main/MainLayout";
 import { Signup } from "./pages/SignUp/SignUp";
-import { AutenticationFactor } from "./pages/AutenticationFactor/AutenticationFactor";
-import { ForgotPasswordEmail } from "./components/common/ForgotPassword/ForgotPasswordEmail";
-import { NewPassword } from "./components/common/ForgotPassword/NewPassword";
+import { AuthenticationFactor } from "./pages/AuthenticationFactor/AuthenticationFactor";
 import { Dashboard } from "./pages/Dashboard";
 import { Profile } from "./pages/Profile";
+import { ForgotPassword } from "./pages/ForgotPassword";
+import { ResetPassword } from "./pages/ResetPassword";
 
 function App() {
   return (
@@ -26,14 +26,14 @@ function App() {
         <Route path="/signup" element={<SimpleLayout />}>
           <Route index element={<Signup />} />
         </Route>
-        <Route path="/AutenticationFactor" element={<SimpleLayout />}>
-          <Route index element={<AutenticationFactor />} />
+        <Route path="/verify-code" element={<SimpleLayout />}>
+          <Route index element={<AuthenticationFactor />} />
         </Route>
-        <Route path="/ForgotPasswordEmail" element={<SimpleLayout />}>
-          <Route index element={<ForgotPasswordEmail />} />
+        <Route path="/forgot-password" element={<SimpleLayout />}>
+          <Route index element={<ForgotPassword />} />
         </Route>
-        <Route path="/NewPassword" element={<SimpleLayout />}>
-          <Route index element={<NewPassword />} />
+        <Route path="/reset-password" element={<SimpleLayout />}>
+          <Route index element={<ResetPassword />} />
         </Route>
         <Route path="/dashboard" element={<SimpleLayout />}>
           <Route index element={<Dashboard />} />

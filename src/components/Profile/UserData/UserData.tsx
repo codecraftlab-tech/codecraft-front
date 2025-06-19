@@ -1,8 +1,14 @@
 import { Button } from "@/components/common/Button";
 import codeCoin from "@/assets/icons/code-coin.png";
 import avatar from "@/assets/icons/UserIcon.png";
+import { User } from '@/interfaces/User';
 
-export function UserData() {
+interface UserDataProps {
+  user: User | null;
+}
+
+export function UserData({ user }: UserDataProps) {
+  console.log("prop user:", user);
   return (
     <>
       <div className="bg-white rounded-lg p-6 w-full">

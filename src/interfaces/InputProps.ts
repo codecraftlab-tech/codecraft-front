@@ -11,4 +11,6 @@ export interface InputProps {
   showPassword?: boolean;
   onTogglePassword?: () => void;
   inputRef?: React.Ref<HTMLInputElement>;
+  className?: string;
+  toggleIconTop?: string;
 }

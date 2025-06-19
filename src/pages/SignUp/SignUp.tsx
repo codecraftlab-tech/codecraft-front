@@ -49,7 +49,7 @@ export function Signup() {
   async function onSubmit(data: SignupFormData) {
     try {
       await api.post("/api/users/register", data);
-      navigate("/AutenticationFactor");
+      navigate("/verify-code");
     } catch (error) {
       console.error(error);
       toast.error("Erro ao cadastrar! Tente novamente.");

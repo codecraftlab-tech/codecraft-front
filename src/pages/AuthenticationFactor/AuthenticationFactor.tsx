@@ -9,7 +9,7 @@ import { api } from "@/services/api";
 import toast from "react-hot-toast";
 import { CodeAuth } from "@/interfaces/CodeAuth";
 import { AuthContext } from "@/contexts/AuthContext";
-import { LoggedInUser } from '@/interfaces/LoggedInUser';
+import { LoggedInUser } from "@/interfaces/LoggedInUser";
 
 const schema = yup.object({
   code: yup
@@ -18,7 +18,7 @@ const schema = yup.object({
     .matches(/^\d{6}$/, "O código deve ter 6 dígitos numéricos"),
 });
 
-export function AutenticationFactor() {
+export function AuthenticationFactor() {
   const [isButtonDisabled, setIsButtonDisabled] = useState(false);
   const [countdown, setCountdown] = useState(0);
   const [trustedDevice, setTrustedDevice] = useState(false);
@@ -63,14 +63,14 @@ export function AutenticationFactor() {
       const response = await api.post<LoggedInUser>("/api/auth/verify-code", {
         code: data.code,
       });
-      const loggedUser = response.data;
 
-      if (!loggedUser?.token || !loggedUser?.user) {
-        throw new Error("Resposta da API não contém os dados esperados.");
+      if (!response.data?.token) {
+        toast.error("Token ausente. Por favor, tente novamente.");
+        throw new Error("Token ausente.");
       }
 
-      setLoggedInUser(loggedUser); 
-      localStorage.setItem("loggedInUser", JSON.stringify(loggedUser));
+      setLoggedInUser(response.data);
+      localStorage.setItem("loggedInUser", JSON.stringify(response.data));
       navigate("/profile");
     } catch (error) {
       console.error(error);
@@ -107,7 +107,6 @@ export function AutenticationFactor() {
           <div className="flex flex-col justify-center items-center gap-4 w-full">
             <p className="text-[20px] text-center text-black -font-mono font-bold">Autenticação de dois fatores</p>
             <p className="text-[14px] text-[#353535] text-center -font-inter mt-2 w-[443px] h-[34px]">Insira o código de 6 dígitos enviado para seu e-mail cadastrado.</p>
-
             <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col justify-center gap-2 mt-2">
               <div className="flex gap-2">
                 {codeDigits.map((digit, index) => (

@@ -1,5 +1,5 @@
 // Login.tsx
-import { useContext, useState } from "react";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
@@ -13,7 +13,6 @@ import googleIcon from "@/assets/icons/google-1.png";
 import gitHubIcon from "@/assets/icons/GIT-ICON.png";
 import { ParticlesBackground } from "@/components/common/ParticlesBackground/ParticlesBackground.jsx";
 import { api } from "@/services/api";
-import { AuthContext } from "@/contexts/AuthContext";
 import bgImage from "@/assets/images/Login_BG_BLUR.png";
 import { LoginFormData } from "@/interfaces/LoginFormData";
 
@@ -30,7 +29,6 @@ const schema = yup.object({
 export function Login() {
   const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
-  const { setLoggedInUser } = useContext(AuthContext);
 
   const {
     register,
@@ -42,10 +40,8 @@ export function Login() {
 
   async function onSubmit(data: LoginFormData) {
     try {
-      const response = await api.post("/api/auth/login", data);
-      setLoggedInUser({ ...response.data });
-      localStorage.setItem("loggedInUser", JSON.stringify(response.data));
-      navigate("/AutenticationFactor");
+      await api.post("/api/auth/login", data);
+      navigate("/verify-code");
     } catch (error) {
       console.error(error);
       toast.error("E-mail ou senha incorreto!");
@@ -78,11 +74,11 @@ export function Login() {
             </Link>
           </div>
           <h1 className="text-heading-4 font-bold mb-12 text-center font-mono">Bem-vindo(a) de volta!</h1>
-          <form onSubmit={handleSubmit(onSubmit)} className="max-w-sm mx-auto relative" noValidate>
+          <form onSubmit={handleSubmit(onSubmit)} className="max-w-sm mx-auto" noValidate>
             <InputField label="E-mail" type="email" placeholder="Digite seu email" {...register("usernameOrEmail")} error={!!errors.usernameOrEmail} errorMessage={errors.usernameOrEmail?.message} />
             <InputField label="Senha" type={showPassword ? "text" : "password"} placeholder="Digite sua senha" showToggle showPassword={showPassword} onTogglePassword={() => setShowPassword(!showPassword)} {...register("password")} error={!!errors.password} errorMessage={errors.password?.message} />
             <div className="text-left mb-8">
-              <Link to="/ForgotPasswordEmail">
+              <Link to="/forgot-password">
                 <p className="text-sm text-gray-400 underline font-inter hover:text-blue-600">Esqueci minha senha</p>
               </Link>
             </div>
