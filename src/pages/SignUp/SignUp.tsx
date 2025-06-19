@@ -49,8 +49,7 @@ export function Signup() {
   async function onSubmit(data: SignupFormData) {
     try {
       await api.post("/api/users/register", data);
-      toast.success("Cadastro realizado com sucesso!");
-      navigate("/login");
+      navigate("/AutenticationFactor");
     } catch (error) {
       console.error(error);
       toast.error("Erro ao cadastrar! Tente novamente.");

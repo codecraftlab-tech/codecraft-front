@@ -45,7 +45,7 @@ export function Login() {
       const response = await api.post("/api/auth/login", data);
       setLoggedInUser({ ...response.data });
       localStorage.setItem("loggedInUser", JSON.stringify(response.data));
-      navigate("/dashboard");
+      navigate("/AutenticationFactor");
     } catch (error) {
       console.error(error);
       toast.error("E-mail ou senha incorreto!");
