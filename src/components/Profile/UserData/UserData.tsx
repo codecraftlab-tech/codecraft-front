@@ -8,7 +8,6 @@ interface UserDataProps {
 }
 
 export function UserData({ user }: UserDataProps) {
-  console.log("prop user:", user);
   return (
     <>
       <div className="bg-white rounded-lg p-6 w-full">

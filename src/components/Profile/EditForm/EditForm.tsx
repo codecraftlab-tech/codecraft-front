@@ -13,7 +13,7 @@ interface EditFormProps {
 }
 
 const schema = yup.object().shape({
-  nome: yup
+  name: yup
     .string()
     .required("Nome é obrigatório")
     .min(2, "Nome deve ter pelo menos 2 caracteres")
@@ -23,7 +23,7 @@ const schema = yup.object().shape({
       return words.length >= 2;
     }),
   email: yup.string().required("Email é obrigatório").email("Email inválido"),
-  dataNascimento: yup
+  dateOfBirth: yup
     .string()
     .required("Data de nascimento é obrigatória")
     .test("valida-data", "Data inválida", (value) => {
@@ -40,11 +40,20 @@ const schema = yup.object().shape({
     .string()
     .required("CPF é obrigatório")
     .matches(/^\d{3}\.\d{3}\.\d{3}\-\d{2}$/, "CPF deve estar no formato 999.999.999-99"),
+  phoneNumber: yup
+    .string()
+    .required("Telefone é obrigatório")
+    .matches(/^\(?\d{2}\)?[\s-]?\d{4,5}[\s-]?\d{4}$/, "Telefone inválido"),
+  username: yup
+    .string()
+    .required("Nome de usuário é obrigatório")
+    .min(3, "Usuário deve ter pelo menos 3 caracteres")
+    .max(20, "Usuário deve ter no máximo 20 caracteres")
+    .matches(/^[a-zA-Z0-9_]+$/, "Apenas letras, números e _ são permitidos"),
 });
 
 export function EditForm({ onClose }: EditFormProps) {
   const modalRef = useRef<HTMLDivElement>(null);
-
   const {
     register,
     handleSubmit,
@@ -64,14 +73,16 @@ export function EditForm({ onClose }: EditFormProps) {
   }, [onClose]);
 
   async function onSubmit(data: EditFormData) {
-    console.log("Dados do formulário:", data);
+    const payload = {
+      name: data.name,
+      email: data.email,
+      cpf: data.cpf.replace(/\D/g, ""),
+      phoneNumber: data.phoneNumber,
+      dateOfBirth: new Date(data.dateOfBirth).toISOString(),
+      username: data.username,
+    };
     try {
-      // await api.put("/api/usuario", data, {
-      //   headers: {
-      //     "Content-Type": "application/json",
-      //   },
-      // });
-
+      await api.patch("/api/update/data", payload);
       onClose();
     } catch (error: any) {
       toast.error("Erro inesperado");
@@ -83,16 +94,18 @@ export function EditForm({ onClose }: EditFormProps) {
       <div>
         <Toaster />
       </div>
-      <div ref={modalRef} className="bg-white rounded-xl p-8 w-full max-w-lg shadow-lg">
+      <div ref={modalRef} className="bg-white rounded-xl py-8 px-16 w-full max-w-2xl shadow-lg">
         <h2 id="editFormTitle" className="text-2xl font-bold mb-6 font-mono">
           Editar Dados
         </h2>
-        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4" noValidate>
-          <InputField label="Nome" type="text" placeholder="Digite seu nome" {...register("nome")} error={!!errors.nome} errorMessage={errors.nome?.message} />
+        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-1" noValidate>
+          <InputField label="Nome" type="text" placeholder="Digite seu nome" {...register("name")} error={!!errors.name} errorMessage={errors.name?.message} />
+          <InputField label="Nome de Usuário" type="text" placeholder="Digite seu nome de usuário" {...register("username")} error={!!errors.username} errorMessage={errors.username?.message} />
           <InputField label="Email" type="email" placeholder="Digite seu email" {...register("email")} error={!!errors.email} errorMessage={errors.email?.message} />
-          <InputField label="Data de Nascimento" type="date" placeholder="Data de nascimento" {...register("dataNascimento")} error={!!errors.dataNascimento} errorMessage={errors.dataNascimento?.message} />
+          <InputField label="Telefone" type="text" placeholder="Digite seu telefone" {...register("phoneNumber")} error={!!errors.phoneNumber} errorMessage={errors.phoneNumber?.message} />
           <InputField label="CPF" type="text" placeholder="Digite seu CPF" {...register("cpf")} error={!!errors.cpf} errorMessage={errors.cpf?.message} />
-          <div className="flex justify-end gap-4 mt-6">
+          <InputField label="Data de Nascimento" type="date" placeholder="Data de nascimento" {...register("dateOfBirth")} error={!!errors.dateOfBirth} errorMessage={errors.dateOfBirth?.message} />
+          <div className="flex justify-center gap-4 mt-3">
             <Button type="button" btn="btn" btnType="btn-dark" font="font-mono" text="text-base" onClick={onClose}>
               Cancelar
             </Button>

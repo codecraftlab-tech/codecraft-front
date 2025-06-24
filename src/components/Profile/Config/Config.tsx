@@ -10,7 +10,7 @@ export function Config() {
   }
 
   return (
-    <div className="flex flex-col gap-5 p-7 bg-[#30333E] rounded-xl border border-blue-600 text-black">
+    <div className="flex flex-col gap-7 p-7 bg-[#30333E] rounded-xl border border-blue-600 text-black">
       {isModalOpen && <EditForm onClose={handleCloseModal} />}
 
       <div className="bg-white rounded-xl p-6 flex flex-col gap-4">

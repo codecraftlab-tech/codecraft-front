@@ -1,6 +1,8 @@
 export interface EditFormData {
-  nome: string;
+  name: string;
   email: string;
-  dataNascimento: string;
+  dateOfBirth: string;
   cpf: string;
+  phoneNumber: string;
+  username: string;
 }

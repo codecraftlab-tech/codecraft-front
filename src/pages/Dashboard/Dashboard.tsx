@@ -1,6 +1,6 @@
 import { CardPlaceholder } from "@/components/Dashboard/CardPlaceholder";
 import { SearchBar } from "@/components/common/SearchBar";
-import Sidebar from "@/components/common/Sidebar/Sidebar";
+import { Sidebar } from "@/components/common/Sidebar/Sidebar";
 import bgImage from "@/assets/images/particles-bg.jpg";
 import { VerticalProgressBar } from "@/components/Dashboard/VerticalProgressBar/VerticalProgressBar";
 import { DailyLogin } from "@/components/Dashboard/DailyLogin";
@@ -56,7 +56,7 @@ export function Dashboard() {
           <div className="flex flex-col gap-4 mt-16">
             <DailyLogin />
             <h2 className="text-xl font-mono font-bold mt-4 text-white">Próximos Eventos</h2>
-            <div className='flex flex-col gap-7'>
+            <div className="flex flex-col gap-7">
               <CardPlaceholder width="w-full" height="h-34" />
               <CardPlaceholder width="w-full" height="h-34" />
             </div>
