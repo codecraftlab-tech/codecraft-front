@@ -1,51 +1,39 @@
-// Login.tsx
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
-import * as yup from "yup";
+import { loginSchema } from "@/schemas/loginSchema";
 import mascote from "@/assets/images/MASCOTE.png";
 import logo from "@/assets/icons/LOGO_PNG.png";
 import { InputField } from "@/components/common/InputField";
 import { Button } from "@/components/common/Button";
-import toast, { Toaster } from "react-hot-toast";
-import { useNavigate, Link } from "react-router-dom";
+import { Toaster } from "react-hot-toast";
+import { Link } from "react-router-dom";
 import googleIcon from "@/assets/icons/google-1.png";
 import gitHubIcon from "@/assets/icons/GIT-ICON.png";
 import { ParticlesBackground } from "@/components/common/ParticlesBackground/ParticlesBackground.jsx";
-import { api } from "@/services/api";
 import bgImage from "@/assets/images/Login_BG_BLUR.png";
 import { LoginFormData } from "@/interfaces/LoginFormData";
+import { useLogin } from "@/hooks/useLogin";
 
 const TypedParticlesBackground = ParticlesBackground as React.ComponentType<{
   id: string;
   backgroundImage?: string;
 }>;
 
-const schema = yup.object({
-  usernameOrEmail: yup.string().required("E-mail é obrigatório").email("Formato de e-mail inválido"),
-  password: yup.string().required("Senha é obrigatória"),
-});
-
 export function Login() {
   const [showPassword, setShowPassword] = useState(false);
-  const navigate = useNavigate();
+  const { login, isLoading } = useLogin();
 
   const {
     register,
     handleSubmit,
-    formState: { errors, isSubmitting },
+    formState: { errors },
   } = useForm<LoginFormData>({
-    resolver: yupResolver(schema),
+    resolver: yupResolver(loginSchema),
   });
 
   async function onSubmit(data: LoginFormData) {
-    try {
-      await api.post("/api/auth/login", data);
-      navigate("/verify-code");
-    } catch (error) {
-      console.error(error);
-      toast.error("E-mail ou senha incorreto!");
-    }
+    await login(data);
   }
 
   return (
@@ -82,7 +70,7 @@ export function Login() {
                 <p className="text-sm text-gray-400 underline font-inter hover:text-blue-600">Esqueci minha senha</p>
               </Link>
             </div>
-            <Button btn="btn" btnType="btn-gradient" font="font-mono" text="text-large" style={{ width: "100%" }} type="submit" disabled={isSubmitting}>
+            <Button btn="btn" btnType="btn-gradient" font="font-mono" text="text-large" style={{ width: "100%" }} type="submit" disabled={isLoading}>
               Entrar
             </Button>
             <p className="mt-8 font-inter text-center text-sm text-gray-400">

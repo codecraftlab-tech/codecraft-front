@@ -1,38 +1,16 @@
-import { useContext, useState } from "react";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Header } from "@/components/common/Header";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import logo from "@/assets/icons/Camaleão_Logo_SVG.svg";
 import { yupResolver } from "@hookform/resolvers/yup";
-import * as yup from "yup";
-import toast, { Toaster } from "react-hot-toast";
+import { Toaster } from "react-hot-toast";
 import { InputField } from "@/components/common/InputField";
-import { AuthContext } from "@/contexts/AuthContext";
-import { api } from "@/services/api";
-
-const schema = yup
-  .object({
-    newPassword: yup
-      .string()
-      .required("Senha obrigatória")
-      .min(8, "Mínimo 8 caracteres")
-      .matches(/[A-Z]/, "1 letra maiúscula")
-      .matches(/[a-z]/, "1 letra minúscula")
-      .matches(/\d/, "1 número")
-      .matches(/[!@#$%^&*(),.?":{}|<>]/, "1 caractere especial"),
-    confirmPassword: yup
-      .string()
-      .oneOf([yup.ref("newPassword")], "As senhas não coincidem")
-      .required("Confirme a senha"),
-  })
-  .required();
-
-type ResetFormData = yup.InferType<typeof schema>;
+import { resetPasswordSchema, ResetFormData } from "@/schemas/resetPasswordSchema";
+import { useResetPassword } from "@/hooks/useResetPassword";
 
 export function ResetPassword() {
-  const { loggedInUser } = useContext(AuthContext);
-  const token = loggedInUser?.token || JSON.parse(localStorage.getItem("loggedInUser") || "{}")?.token;
-  const navigate = useNavigate();
+  const { resetPassword, isLoading } = useResetPassword();
   const [showPassword1, setShowPassword1] = useState(false);
   const [showPassword2, setShowPassword2] = useState(false);
   const {
@@ -41,7 +19,7 @@ export function ResetPassword() {
     formState: { errors },
     watch,
   } = useForm<ResetFormData>({
-    resolver: yupResolver(schema),
+    resolver: yupResolver(resetPasswordSchema),
   });
 
   const passwordRules = [
@@ -62,20 +40,7 @@ export function ResetPassword() {
   };
 
   const onSubmit = async (data: ResetFormData) => {
-    try {
-      if (!token) throw new Error("Token não encontrado.");
-
-      const payload = {
-        token,
-        newPassword: data.newPassword,
-      };
-
-      await api.post("/api/auth/password/reset", payload);
-      navigate("/login");
-    } catch (error) {
-      console.error("Erro:", error);
-      toast.error("Erro ao redefinir senha.");
-    }
+    await resetPassword(data.newPassword);
   };
 
   return (
@@ -100,7 +65,7 @@ export function ResetPassword() {
             <form onSubmit={handleSubmit(onSubmit)} className="w-[515px]" noValidate>
               <InputField type={showPassword1 ? "text" : "password"} label="" toggleIconTop="inset-y-0" placeholder="Digite sua nova senha" showToggle showPassword={showPassword1} onTogglePassword={() => setShowPassword1(!showPassword1)} {...register("newPassword")} error={!!errors.newPassword} errorMessage={errors.newPassword?.message} />
               <InputField type={showPassword2 ? "text" : "password"} label="" toggleIconTop="inset-y-0" placeholder="Digite sua nova senha novamente" showToggle showPassword={showPassword2} onTogglePassword={() => setShowPassword2(!showPassword2)} {...register("confirmPassword")} error={!!errors.confirmPassword} errorMessage={errors.confirmPassword?.message} />
-              <button type="submit" className="btn btn-gradient font-mono text-large w-full h-[55px] mt-6">
+              <button type="submit" className="btn btn-gradient font-mono text-large w-full h-[55px] mt-6" disabled={isLoading}>
                 Redefinir senha
               </button>
             </form>

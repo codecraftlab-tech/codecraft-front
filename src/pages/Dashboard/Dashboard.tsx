@@ -7,9 +7,16 @@ import { DailyLogin } from "@/components/Dashboard/DailyLogin";
 import { DailyMissions } from "@/components/Dashboard/DailyMissions";
 import coroaPremium from "@/assets/icons/CoroaPremium2.png";
 import { UserWelcome } from "@/components/Dashboard/UserWelcome";
+import { useUser } from "@/hooks/useUser";
 
 export function Dashboard() {
-  return (
+  const { user, loading } = useUser();
+
+  return loading ? (
+    <div>
+      <p className="text-black">Carregando perfil...</p>
+    </div>
+  ) : (
     <div
       className={`min-h-screen flex bg-cover bg-center`}
       style={{
@@ -28,7 +35,7 @@ export function Dashboard() {
         </header>
 
         <div className="grid grid-cols-3 gap-y-6 gap-x-9 mt-15 mb-4">
-          <UserWelcome />
+          <UserWelcome user={user} />
 
           <div>
             <CardPlaceholder width="w-112" height="h-90 absolute top-28" />

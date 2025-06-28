@@ -1,8 +1,14 @@
 import { Button } from "@/components/common/Button";
 import { useState } from "react";
 import { EditForm } from "@/components/Profile/EditForm";
+import { User } from "@/interfaces/User";
 
-export function Config() {
+interface ConfigProps {
+  user: User | null;
+  setUser: React.Dispatch<React.SetStateAction<User | null>>;
+}
+
+export function Config({ user, setUser }: ConfigProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   function handleCloseModal() {
@@ -11,8 +17,7 @@ export function Config() {
 
   return (
     <div className="flex flex-col gap-7 p-7 bg-[#30333E] rounded-xl border border-blue-600 text-black">
-      {isModalOpen && <EditForm onClose={handleCloseModal} />}
-
+      {isModalOpen && <EditForm user={user} onClose={handleCloseModal} onUserUpdate={setUser} />}
       <div className="bg-white rounded-xl p-6 flex flex-col gap-4">
         <h3 className="text-black font-mono font-bold text-heading-5">Conta</h3>
         <div className="grid grid-cols-2 gap-4">
@@ -24,7 +29,7 @@ export function Config() {
             </div>
             <div className="flex gap-8 py-2">
               <label className="font-mono text-xl font-bold">Senha</label>
-              <a href="#" className="text-blue-600 font-inter font-bold underline">
+              <a href="/reset-password" className="text-blue-600 font-inter font-bold underline">
                 Alterar Senha
               </a>
             </div>

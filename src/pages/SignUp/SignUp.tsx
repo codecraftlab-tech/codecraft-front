@@ -3,57 +3,38 @@ import mascote from "@/assets/images/MASCOTE.png";
 import logo from "@/assets/icons/LOGO_PNG.png";
 import { InputField } from "@/components/common/InputField";
 import { Button } from "@/components/common/Button";
-import toast, { Toaster } from "react-hot-toast";
-import { useNavigate, Link } from "react-router-dom";
+import { Toaster } from "react-hot-toast";
+import { Link } from "react-router-dom";
 import googleIcon from "@/assets/icons/google-1.png";
 import gitHubIcon from "@/assets/icons/GIT-ICON.png";
 import { ParticlesBackground } from "@/components/common/ParticlesBackground/ParticlesBackground.jsx";
-import { api } from "@/services/api";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
-import * as yup from "yup";
 import bgImage from "@/assets/images/CADASTRO_BG_BLUR.png";
-import { SignupFormData } from "@/interfaces/SignupFormData";
+import { signupSchema, SignupFormData } from "@/schemas/signupSchema";
+import { useSignup } from "@/hooks/useSignup";
 
 const TypedParticlesBackground = ParticlesBackground as React.ComponentType<{
   id: string;
   backgroundImage?: string;
 }>;
 
-const schema = yup.object().shape({
-  email: yup.string().required("Email é obrigatório").email("Email inválido"),
-  password: yup
-    .string()
-    .required("Senha é obrigatória")
-    .matches(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()\-_=+{};:,<.>]).{8,}$/, "A senha deve conter ao menos 8 caracteres, incluindo letra maiúscula, minúscula, número e símbolo."),
-  passwordConfirmation: yup
-    .string()
-    .oneOf([yup.ref("password")], "As senhas não coincidem!")
-    .required("Confirmação de senha é obrigatória"),
-});
-
 export function Signup() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-  const navigate = useNavigate();
+  const { signup, isLoading } = useSignup();
 
   const {
     register,
     handleSubmit,
     formState: { errors },
   } = useForm<SignupFormData>({
-    resolver: yupResolver(schema),
+    resolver: yupResolver(signupSchema),
     mode: "onChange",
   });
 
   async function onSubmit(data: SignupFormData) {
-    try {
-      await api.post("/api/users/register", data);
-      navigate("/verify-code");
-    } catch (error) {
-      console.error(error);
-      toast.error("Erro ao cadastrar! Tente novamente.");
-    }
+    await signup(data);
   }
 
   return (
@@ -88,7 +69,7 @@ export function Signup() {
             <InputField label="E-mail" type="email" placeholder="Digite seu email" {...register("email")} error={!!errors.email} errorMessage={errors.email?.message} />
             <InputField label="Senha" type={showPassword ? "text" : "password"} placeholder="Digite sua senha" showToggle showPassword={showPassword} onTogglePassword={() => setShowPassword(!showPassword)} {...register("password")} error={!!errors.password} errorMessage={errors.password?.message} />
             <InputField label="Confirme sua senha" type={showConfirmPassword ? "text" : "password"} placeholder="Confirme sua senha" showToggle showPassword={showConfirmPassword} onTogglePassword={() => setShowConfirmPassword(!showConfirmPassword)} {...register("passwordConfirmation")} error={!!errors.passwordConfirmation} errorMessage={errors.passwordConfirmation?.message} />
-            <Button btn="btn" btnType="btn-gradient" font="font-mono" text="text-large" style={{ width: "100%" }} type="submit">
+            <Button btn="btn" btnType="btn-gradient" font="font-mono" text="text-large" style={{ width: "100%" }} type="submit" disabled={isLoading}>
               Cadastrar
             </Button>
             <p className="mt-8 font-inter text-center text-sm text-gray-400">

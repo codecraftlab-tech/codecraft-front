@@ -1,29 +1,16 @@
-import { useState, useEffect, useContext } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import logo from "@/assets/icons/Camaleão_Logo_SVG.svg";
 import { Header } from "@/components/common/Header";
 import { useForm } from "react-hook-form";
-import * as yup from "yup";
+import { codeAuthSchema } from "@/schemas/codeAuthSchema";
 import { yupResolver } from "@hookform/resolvers/yup";
-import { api } from "@/services/api";
-import toast from "react-hot-toast";
 import { CodeAuth } from "@/interfaces/CodeAuth";
-import { AuthContext } from "@/contexts/AuthContext";
-import { LoggedInUser } from "@/interfaces/LoggedInUser";
-
-const schema = yup.object({
-  code: yup
-    .string()
-    .required("Código é obrigatório")
-    .matches(/^\d{6}$/, "O código deve ter 6 dígitos numéricos"),
-});
+import { useAuthCode } from "@/hooks/useAuthCode";
 
 export function AuthenticationFactor() {
-  const [isButtonDisabled, setIsButtonDisabled] = useState(false);
-  const [countdown, setCountdown] = useState(0);
   const [trustedDevice, setTrustedDevice] = useState(false);
-  const navigate = useNavigate();
-  const { setLoggedInUser } = useContext(AuthContext);
+  const { verifyCode, isButtonDisabled, countdown, setCountdown, setIsButtonDisabled } = useAuthCode();
 
   const {
     handleSubmit,
@@ -31,7 +18,7 @@ export function AuthenticationFactor() {
     formState: { errors, isValid, isSubmitting },
     setValue,
   } = useForm<CodeAuth>({
-    resolver: yupResolver(schema),
+    resolver: yupResolver(codeAuthSchema),
     mode: "onChange",
     defaultValues: { code: "" },
   });
@@ -55,29 +42,25 @@ export function AuthenticationFactor() {
     }
   };
 
-  const onSubmit = async (data: CodeAuth) => {
-    try {
-      setIsButtonDisabled(true);
-      setCountdown(30);
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>, index: number) => {
+    if (e.key === "Backspace") {
+      const newCodeArr = codeValue.padEnd(6, " ").split("");
 
-      const response = await api.post<LoggedInUser>("/api/auth/verify-code", {
-        code: data.code,
-      });
+      if (codeValue[index]) {
+        newCodeArr[index] = " ";
+        setValue("code", newCodeArr.join("").replace(/\s/g, ""), { shouldValidate: true });
+      } else if (index > 0) {
+        newCodeArr[index - 1] = " ";
+        setValue("code", newCodeArr.join("").replace(/\s/g, ""), { shouldValidate: true });
 
-      if (!response.data?.token) {
-        toast.error("Token ausente. Por favor, tente novamente.");
-        throw new Error("Token ausente.");
+        const prevInput = document.getElementById(`code-${index - 1}`) as HTMLInputElement;
+        prevInput?.focus();
       }
-
-      setLoggedInUser(response.data);
-      localStorage.setItem("loggedInUser", JSON.stringify(response.data));
-      navigate("/profile");
-    } catch (error) {
-      console.error(error);
-      toast.error("Código inválido ou erro na autenticação.");
-      setIsButtonDisabled(false);
-      setCountdown(0);
     }
+  };
+
+  const onSubmit = async (data: CodeAuth) => {
+    await verifyCode(data);
   };
 
   useEffect(() => {
@@ -110,7 +93,7 @@ export function AuthenticationFactor() {
             <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col justify-center gap-2 mt-2">
               <div className="flex gap-2">
                 {codeDigits.map((digit, index) => (
-                  <input key={index} id={`code-${index}`} type="text" inputMode="numeric" maxLength={1} value={digit === " " ? "" : digit} onChange={(e) => handleDigitChange(index, e.target.value)} className={`w-[65px] h-[73px] text-center text-[24px] border border-gray-300 rounded-[16px] bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 ${errors.code ? "border-red-500" : ""}`} />
+                  <input key={index} id={`code-${index}`} type="text" inputMode="numeric" maxLength={1} value={digit === " " ? "" : digit} onChange={(e) => handleDigitChange(index, e.target.value)} onKeyDown={(e) => handleKeyDown(e, index)} className={`w-[65px] h-[73px] text-center text-[24px] border border-gray-300 rounded-[16px] bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 ${errors.code ? "border-red-500" : ""}`} />
                 ))}
               </div>
               <div className="flex justify-center items-center">

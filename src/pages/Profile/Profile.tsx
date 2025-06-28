@@ -4,15 +4,12 @@ import certificadoImg from "@/assets/icons/Certificado-icon.png";
 import configIcon from "@/assets/icons/Config-Icon.png";
 import conquistasIcon from "@/assets/icons/Conquista-Icon.png";
 import { SearchBar } from "@/components/common/SearchBar";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Achievement } from "@/components/Profile/Achievements";
 import { UserData } from "@/components/Profile/UserData";
 import { Certificates } from "@/components/Profile/Certificates";
 import { Config } from "@/components/Profile/Config";
-import { User } from "@/interfaces/User";
-import { api } from "@/services/api";
-import { AuthContext } from "@/contexts/AuthContext";
-import { useContext } from "react";
+import { useUser } from "@/hooks/useUser";
 
 export function Profile() {
   type ActiveTab = "conquistas" | "certificados" | "config" | null;
@@ -25,9 +22,7 @@ export function Profile() {
   };
 
   const [activeTab, setActiveTab] = useState<ActiveTab>("conquistas");
-  const [user, setUser] = useState<User | null>(null);
-  const [loading, setLoading] = useState(true);
-  const { setLoggedInUser } = useContext(AuthContext);
+  const { user, setUser, loading } = useUser();
 
   const tabs: TabItem[] = [
     {
@@ -53,40 +48,6 @@ export function Profile() {
     },
   ];
 
-  useEffect(() => {
-    async function fetchUser() {
-      try {
-        const stored = localStorage.getItem("loggedInUser");
-        if (!stored) throw new Error("Token não encontrado.");
-
-        const parsed = JSON.parse(stored);
-        const token = parsed?.token;
-
-        if (!token) throw new Error("Token inválido.");
-
-        // const response = await api.get<User>("/api/users/me", {
-        //   headers: {
-        //     Authorization: `Bearer ${token}`,
-        //   },
-        // });
-
-        // const updatedUserData = {
-        //   token,
-        //   user: response.data,
-        // };
-
-        // setUser(response.data);
-        // setLoggedInUser(updatedUserData);
-        // localStorage.setItem("loggedInUser", JSON.stringify({ token, user: response.data }));
-        setLoading(false);
-      } catch (error) {
-        console.error("Erro ao carregar dados do usuário:", error);
-      }
-    }
-
-    fetchUser();
-  }, []);
-
   const renderContent = () => {
     switch (activeTab) {
       case "conquistas":
@@ -94,7 +55,7 @@ export function Profile() {
       case "certificados":
         return <Certificates />;
       case "config":
-        return <Config />;
+        return <Config user={user} setUser={setUser} />;
       default:
         return <Achievement />;
     }
@@ -102,7 +63,7 @@ export function Profile() {
 
   return loading ? (
     <div>
-      <p className="text-white p-10">Carregando perfil...</p>;
+      <p className="text-black">Carregando perfil...</p>
     </div>
   ) : (
     <div

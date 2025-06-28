@@ -1,42 +1,30 @@
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
-import * as yup from "yup";
-import { Link, useNavigate } from "react-router-dom";
+import { forgotPasswordSchema } from "@/schemas/forgotPasswordSchema";
+import { Link } from "react-router-dom";
 import logo from "@/assets/icons/Camaleão_Logo_SVG.svg";
 import { Header } from "@/components/common/Header";
-import { api } from "@/services/api";
-import toast, { Toaster } from "react-hot-toast";
+import { Toaster } from "react-hot-toast";
 import { InputField } from "@/components/common/InputField";
-
-const schema = yup.object({
-  email: yup.string().required("E-mail obrigatório").email("E-mail inválido"),
-});
+import { useForgotPassword } from "@/hooks/useForgotPassword";
 
 interface ForgotPasswordFormData {
   email: string;
 }
 
 export function ForgotPassword() {
-  const navigate = useNavigate();
+  const { requestPasswordReset } = useForgotPassword();
+
   const {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<ForgotPasswordFormData>({
-    resolver: yupResolver(schema),
+    resolver: yupResolver(forgotPasswordSchema),
   });
 
   const onSubmit = async (data: ForgotPasswordFormData) => {
-    try {
-      const response = await api.post("/api/auth/password/reset-request", {
-        email: data.email,
-      });
-      console.log("Resposta do servidor:", response);
-      navigate("/reset-password");
-    } catch (error) {
-      console.error("Erro ao enviar e-mail:", error);
-      toast.error("Erro ao enviar e-mail de redefinição.");
-    }
+    await requestPasswordReset(data.email);
   };
 
   return (
