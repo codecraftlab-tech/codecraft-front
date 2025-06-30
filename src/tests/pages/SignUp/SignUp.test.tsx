@@ -1,8 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { BrowserRouter } from "react-router-dom";
 import { Signup } from "@/pages/SignUp";
-import toast from "react-hot-toast";
 
 vi.mock("react-hot-toast", () => ({
   __esModule: true,
@@ -49,17 +48,19 @@ describe("Signup", () => {
     expect(confirmPasswordInput).toHaveValue("Senha123!");
   });
 
-  it("Deve exibir erro ao submeter e-mail inválido", () => {
+  it("Deve exibir erro ao submeter e-mail inválido", async () => {
     const emailInput = screen.getByLabelText("E-mail");
     const form = emailInput.closest("form") as HTMLFormElement;
 
     fireEvent.change(emailInput, { target: { value: "email-invalido" } });
     fireEvent.submit(form);
 
-    expect(toast.error).toHaveBeenCalledWith("Formato de e-mail inválido");
+    await waitFor(() => {
+      expect(screen.getByText("Email inválido")).toBeInTheDocument();
+    });
   });
 
-  it("Deve exibir erro quando as senhas não coincidirem", () => {
+  it("Deve exibir erro quando as senhas não coincidirem", async () => {
     const emailInput = screen.getByLabelText("E-mail");
     const passwordInput = screen.getByLabelText("Senha");
     const confirmPasswordInput = screen.getByLabelText("Confirme sua senha");
@@ -70,25 +71,29 @@ describe("Signup", () => {
     fireEvent.change(confirmPasswordInput, {
       target: { value: "SenhaErrada!" },
     });
+
     fireEvent.submit(form);
 
-    expect(toast.error).toHaveBeenCalledWith("As senhas não coincidem!");
+    await waitFor(() => {
+      expect(screen.getByText("As senhas não coincidem!")).toBeInTheDocument();
+    });
   });
 
-  it("Deve exibir erro se a senha não for forte o suficiente", () => {
+  it("Deve exibir erro se a senha não for forte o suficiente", async () => {
     const emailInput = screen.getByLabelText("E-mail");
     const passwordInput = screen.getByLabelText("Senha");
     const confirmPasswordInput = screen.getByLabelText("Confirme sua senha");
-    const form = passwordInput.closest("form") as HTMLFormElement;
+    const submitButton = screen.getByRole("button", { name: /cadastrar/i });
 
     fireEvent.change(emailInput, { target: { value: "teste@exemplo.com" } });
     fireEvent.change(passwordInput, { target: { value: "senha" } });
     fireEvent.change(confirmPasswordInput, { target: { value: "senha" } });
-    fireEvent.submit(form);
 
-    expect(toast.error).toHaveBeenCalledWith(
-      "A senha deve conter ao menos 8 caracteres, incluindo letra maiúscula, minúscula, número e símbolo."
-    );
+    fireEvent.click(submitButton);
+
+    await waitFor(() => {
+      expect(screen.getByText("A senha deve conter ao menos 8 caracteres, incluindo letra maiúscula, minúscula, número e símbolo.")).toBeInTheDocument();
+    });
   });
 
   it("Deve renderizar os botões de cadastro com Google e GitHub", () => {

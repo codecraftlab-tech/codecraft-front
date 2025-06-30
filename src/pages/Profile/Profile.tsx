@@ -1,4 +1,4 @@
-import Sidebar from "@/components/common/Sidebar/Sidebar";
+import { Sidebar } from "@/components/common/Sidebar/Sidebar";
 import bgImage from "@/assets/images/particles-bg.jpg";
 import certificadoImg from "@/assets/icons/Certificado-icon.png";
 import configIcon from "@/assets/icons/Config-Icon.png";
@@ -9,6 +9,7 @@ import { Achievement } from "@/components/Profile/Achievements";
 import { UserData } from "@/components/Profile/UserData";
 import { Certificates } from "@/components/Profile/Certificates";
 import { Config } from "@/components/Profile/Config";
+import { useUser } from "@/hooks/useUser";
 
 export function Profile() {
   type ActiveTab = "conquistas" | "certificados" | "config" | null;
@@ -21,6 +22,7 @@ export function Profile() {
   };
 
   const [activeTab, setActiveTab] = useState<ActiveTab>("conquistas");
+  const { user, setUser, loading } = useUser();
 
   const tabs: TabItem[] = [
     {
@@ -53,13 +55,17 @@ export function Profile() {
       case "certificados":
         return <Certificates />;
       case "config":
-        return <Config />;
+        return <Config user={user} setUser={setUser} />;
       default:
         return <Achievement />;
     }
   };
 
-  return (
+  return loading ? (
+    <div>
+      <p className="text-black">Carregando perfil...</p>
+    </div>
+  ) : (
     <div
       className={`min-h-screen flex bg-cover bg-center`}
       style={{
@@ -78,7 +84,7 @@ export function Profile() {
         </header>
 
         <div className="max-h-screen grid grid-cols-2 gap-10">
-          <UserData />
+          <UserData user={user} />
 
           <div className="flex-1 just">
             <div className="flex justify-between items-center mb-6">

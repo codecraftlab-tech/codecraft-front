@@ -1,4 +1,6 @@
-export interface ButtonProps {
+import { ButtonHTMLAttributes, ReactNode } from "react";
+
+export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   btn?: string;
   btnType?: string;
   font?: string;
@@ -6,7 +8,8 @@ export interface ButtonProps {
   src?: string;
   style?: React.CSSProperties;
   url?: string;
+  disabled?: boolean;
   type?: "button" | "submit" | "reset";
   gradientBorder?: boolean;
-  children: React.ReactNode;
+  children: ReactNode;
 }

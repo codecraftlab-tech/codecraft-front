@@ -1,5 +1,7 @@
 export interface InputProps {
   label: string;
+  error?: boolean;
+  errorMessage?: string;
   type: string;
   placeholder: string;
   value?: string;
@@ -8,4 +10,7 @@ export interface InputProps {
   showToggle?: boolean;
   showPassword?: boolean;
   onTogglePassword?: () => void;
+  inputRef?: React.Ref<HTMLInputElement>;
+  className?: string;
+  toggleIconTop?: string;
 }

@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import UserIcon from "@/assets/icons/UserIcon.png";
 import DashIcon from "@/assets/icons/DashIcon.png";
 import TrilhaIcon from "@/assets/icons/TrilhaIcon.png";
@@ -10,195 +10,105 @@ import MaterialsIcon from "@/assets/icons/MaterialsIcon.png";
 import LogoPNG from "@/assets/Icons/Logo_PNG.png";
 import LogoutIcon from "@/assets/icons/LogoutIcon.png";
 import { Button } from "@/components/common/Button";
-import { useLocation } from "react-router-dom";
+import coroaPremium from "@/assets/icons/CoroaPremium2.png";
 
-const Sidebar = () => {
+export function Sidebar() {
   const location = useLocation();
   const isDashboard = location.pathname.startsWith("/dashboard");
   const [activeMenu, setActiveMenu] = useState<string | null>(isDashboard ? "dashboard" : null);
   const [userName] = useState("Omar");
   const sidebarRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  const navigate = useNavigate();
+
+  const menuItems = [
+    { key: userName, icon: UserIcon, alt: "User Icon", route: "/profile", crown: false },
+    { key: "dashboard", icon: DashIcon, alt: "Dashboard Icon", route: "/dashboard", crown: false },
+    { key: "trilhas", icon: TrilhaIcon, alt: "Trilha Icon", route: "/tracks", crown: false },
+    { key: "fórum", icon: ForumIcon, alt: "Forum Icon", route: "/forum", crown: false },
+    { key: "Bate-Papo", icon: ChatIcon, alt: "Chat Icon", route: "/chat", crown: false },
+    { key: "calendário", icon: CalendarIcon, alt: "Calendar Icon", route: "/calendar", crown: true },
+    { key: "materiais", icon: MaterialsIcon, alt: "Materials Icon", route: "/materials", crown: true },
+  ];
 
   const handleIconClick = (menu: string) => {
     if (isDashboard) return;
     setActiveMenu(activeMenu === menu ? null : menu);
   };
 
+  function handleLogOut() {
+    localStorage.removeItem("loggedInUser");
+    navigate("/login");
+  }
+
   useEffect(() => {
     if (isDashboard) return;
-    function handleClickOutside(event: MouseEvent) {
-      if (
-        panelRef.current &&
-        !panelRef.current.contains(event.target as Node) &&
-        sidebarRef.current &&
-        !sidebarRef.current.contains(event.target as Node)
-      ) {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (panelRef.current && !panelRef.current.contains(event.target as Node) && sidebarRef.current && !sidebarRef.current.contains(event.target as Node)) {
         setActiveMenu(null);
       }
-    }
-
-    if (activeMenu) {
-      document.addEventListener("mousedown", handleClickOutside);
-    }
-
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
     };
+
+    if (activeMenu) document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [activeMenu]);
 
-  const menuItems = [
-    { key: "user", icon: UserIcon, alt: "User Icon" },
-    { key: "dashboard", icon: DashIcon, alt: "Dashboard Icon" },
-    { key: "trilha", icon: TrilhaIcon, alt: "Trilha Icon" },
-    { key: "forum", icon: ForumIcon, alt: "Forum Icon" },
-    { key: "chat", icon: ChatIcon, alt: "Chat Icon" },
-    { key: "calendar", icon: CalendarIcon, alt: "Calendar Icon" },
-    { key: "materials", icon: MaterialsIcon, alt: "Materials Icon" },
-  ];
-
   return (
-    <div style={{ display: "flex", position: "relative" }}>
-      {activeMenu && (
-        <div
-          style={{
-            position: "absolute",
-            width: "107px",
-            height: "100vh",
-            backgroundColor: "white",
-            zIndex: 0,
-            bottom: 0,
-          }}
-        />
-      )}
-
+    <div className="relative flex">
+      {activeMenu && <div className="absolute w-[107px] h-screen bg-white z-0 bottom-0" />}
       <div
         ref={sidebarRef}
+        className="relative w-[107px] h-screen bg-gradient-to-t from-[var(--color-green)] to-[var(--color-blue)] pt-[160px] flex flex-col items-center gap-6 z-10"
         style={{
-          position: "relative",
-          width: "107px",
-          height: "100vh",
-          background: "linear-gradient(to top, var(--color-green), var(--color-blue))",
-          clipPath:
-            "polygon(0 0, calc(100% - 30px) 0, 100% 40px, 100% calc(100% - 40px), calc(100% - 30px) 100%, 0 100%)",
-          paddingTop: "160px",
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "flex-start",
-          gap: "24px",
-          zIndex: 1,
+          clipPath: "polygon(0 0, calc(100% - 30px) 0, 100% 40px, 100% calc(100% - 40px), calc(100% - 30px) 100%, 0 100%)",
         }}
       >
         {menuItems.map((item) => (
-          <img
-            key={item.key}
-            src={item.icon}
-            alt={item.alt}
-            onClick={() => handleIconClick(item.key)}
-            style={{
-              width: "42px",
-              height: "42px",
-              objectFit: "contain",
-              cursor: "pointer",
-            }}
-          />
-        ))}
-
-        <div style={{ marginTop: "auto", paddingTop: "24px", paddingBottom: "40px" }}>
-          <Link to="/login">
-            <img
-              src={LogoutIcon}
-              alt="Logout Icon"
-              style={{
-                width: "42px",
-                height: "42px",
-                objectFit: "contain",
-                cursor: "pointer",
-              }}
-            />
+          <Link key={item.key} to={item.route} onClick={() => handleIconClick(item.key)}>
+            <img src={item.icon} alt={item.alt} className="w-[42px] h-[42px] object-contain cursor-pointer hover:scale-[1.2] transition-transform" />
           </Link>
+        ))}
+        <div className="mt-auto pt-6 pb-10">
+          <button onClick={handleLogOut}>
+            <img src={LogoutIcon} alt="Logout Icon" className="w-[42px] h-[42px] object-contain cursor-pointer hover:scale-[1.2] transition-transform" />
+          </button>
         </div>
       </div>
 
       {activeMenu && (
         <div
           ref={panelRef}
+          className="absolute left-[107px] top-0 w-[355px] h-screen overflow-y-auto bg-white py-10 px-6 flex flex-col items-start text-gray-800 z-[1000]"
           style={{
-            width: "355px",
-            height: "100vh",
-            overflowY: "auto", 
-            backgroundColor: "white",
-            position: "absolute",
-            left: "107px",
-            top: "0",
-            padding: "40px",
-            boxSizing: "border-box",
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "flex-start",
-            color: "#333",
-            zIndex: 1000,
-            clipPath:
-              "polygon(0 0, calc(100% - 40px) 0, 100% 80px, 100% calc(100% - 80px), calc(100% - 40px) 100%, 0 100%)",
+            clipPath: "polygon(0 0, calc(100% - 40px) 0, 100% 80px, 100% calc(100% - 80px), calc(100% - 40px) 100%, 0 100%)",
           }}
         >
-          <div
-            style={{
-              position: "absolute",
-              left: "-30px",
-              top: "0",
-              width: "30px",
-              height: "100%",
-              backgroundColor: "white",
-              zIndex: -1,
-            }}
-          />
-
-          <img
-            src={LogoPNG}
-            alt="Logo"
-            style={{ width: "224px", height: "83.51px", marginBottom: "30px" }}
-          />
-
-          <div
-            className="font-mono"
-            style={{
-              marginTop: "10px",
-              marginBottom: "32px",
-              fontSize: "20px",
-              fontWeight: "bold",
-              color: "#333",
-            }}
-          >
-            {userName}
-          </div>
-
-          <div className="font-mono" style={{ fontSize: "20px", marginBottom: "30px", fontWeight: "bold" }}>Dashboard</div>
-          <div className="font-mono" style={{ fontSize: "20px", marginBottom: "40px", fontWeight: "bold" }}>Trilhas</div>
-          <div className="font-mono" style={{ fontSize: "20px", marginBottom: "40px", fontWeight: "bold" }}>Fórum</div>
-          <div className="font-mono" style={{ fontSize: "20px", marginBottom: "40px", fontWeight: "bold" }}>Bate-Papo</div>
-          <div className="font-mono" style={{ fontSize: "20px", marginBottom: "36px", fontWeight: "bold" }}>Calendário</div>
-          <div className="font-mono" style={{ fontSize: "20px", marginBottom: "36px", fontWeight: "bold" }}>Materiais</div>
-
-          <div style={{ marginTop: "auto", paddingTop: "40px", width: "100%" }}>
-            <Link to="/login">
-              <Button
-                btn="btn"
-                btnType="btn-gradient"
-                font="font-mono"
-                text="text-large"
-                style={{ width: "80%" }}
-                type="button"
-              >
-                Logout
-              </Button>
+          <div className="bg-white z-[-1]" />
+          <div className="flex w-full items-center justify-center mb-12">
+            <Link to="/">
+              <img src={LogoPNG} alt="Logo" className="w-56 cursor-pointer" />
             </Link>
+          </div>
+          <div className="flex flex-col gap-6">
+            {menuItems.map(({ key, route, crown }) => (
+              <Link key={key} to={route} className="group font-mono text-xl font-extrabold h-10 flex items-center">
+                <div className="relative">
+                  <span className="cursor-pointer flex gap-2 items-center">
+                    {key.charAt(0).toUpperCase() + key.slice(1)}
+                    {crown && <img src={coroaPremium} alt="Coroa" className="w-6" />}
+                  </span>
+                  <span className="absolute left-1/2 -translate-x-1/2 bottom-0 w-0 h-0.5 bg-[var(--color-blue-light)] transition-all duration-500 group-hover:w-full" />
+                </div>
+              </Link>
+            ))}
+          </div>
+          <div className="mt-auto pt-10 w-full">
+            <Button btn="btn" btnType="btn-gradient" font="font-mono" text="text-large" className="w-4/5" type="button" onClick={handleLogOut}>
+              Logout
+            </Button>
           </div>
         </div>
       )}
     </div>
   );
-};
-
-export default Sidebar;
+}

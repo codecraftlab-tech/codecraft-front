@@ -118,6 +118,13 @@
     color: var(--color-black);
     background: var(--color-gray-light);
   }
+  .btn-dark {
+    color: var(--color-white);
+    background: var(--color-gray-dark);
+  }
+  .btn-dark:hover {
+    filter: brightness(0.8);
+  }
   .btn-gray-light:hover {
     filter: brightness(0.8);
   }
