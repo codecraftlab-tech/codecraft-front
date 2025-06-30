@@ -1,8 +1,13 @@
 import { Button } from "@/components/common/Button";
 import codeCoin from "@/assets/icons/code-coin.png";
 import avatar from "@/assets/icons/UserIcon.png";
+import { User } from "@/interfaces/User";
 
-export function UserData() {
+interface UserDataProps {
+  user: User | null;
+}
+
+export function UserData({ user }: UserDataProps) {
   return (
     <>
       <div className="bg-white rounded-lg p-6 w-full">
@@ -26,7 +31,7 @@ export function UserData() {
             <img src={avatar} alt="avatar do usuário" className="w-full" />
           </div>
           <div>
-            <h3 className="text-heading-3 font-mono font-bold">Omar</h3>
+            <h3 className="text-heading-3 font-mono font-bold">{user?.name ? user.name.split(" ")[0] : "Aluno"}</h3>
             <div className="flex items-center text-sm text-gray-600 gap-1">
               <img src={codeCoin} alt="Moeda do CodeCraft" className="w-9" />
               <span>Ouro</span>
@@ -42,7 +47,7 @@ export function UserData() {
         <div className="bg-gray-100 p-6 rounded-lg text-heading-6 font-mono space-y-2 mt-6">
           <div className="flex gap-47 border-b border-gray-200 py-2">
             <span className="font-bold">E-mail</span>
-            <span className="text-gray-600">matheusomar@email.com</span>
+            <span className="text-gray-600">{user?.email}</span>
           </div>
           <div className="flex gap-14 border-b border-gray-200 py-2">
             <span className="font-bold">Data de Cadastro</span>

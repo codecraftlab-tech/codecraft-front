@@ -1,0 +1,46 @@
+import { useContext, useState } from "react";
+import { api } from "@/services/api";
+import { AuthContext } from "@/contexts/AuthContext";
+import { CodeAuth } from "@/interfaces/CodeAuth";
+import { LoggedInUser } from "@/interfaces/LoggedInUser";
+import { useNavigate } from "react-router-dom";
+import toast from "react-hot-toast";
+
+export function useAuthCode() {
+  const [isButtonDisabled, setIsButtonDisabled] = useState(false);
+  const [countdown, setCountdown] = useState(0);
+  const { setLoggedInUser } = useContext(AuthContext);
+  const navigate = useNavigate();
+
+  const verifyCode = async (data: CodeAuth) => {
+    try {
+      setIsButtonDisabled(true);
+      setCountdown(30);
+
+      const response = await api.post<LoggedInUser>("/api/auth/verify-code", {
+        code: data.code,
+      });
+
+      if (!response.data?.token) {
+        throw new Error("Token ausente.");
+      }
+
+      setLoggedInUser(response.data);
+      localStorage.setItem("loggedInUser", JSON.stringify(response.data));
+      navigate("/profile");
+    } catch (error) {
+      console.error(error);
+      toast.error("Código inválido ou erro na autenticação.");
+      setIsButtonDisabled(false);
+      setCountdown(0);
+    }
+  };
+
+  return {
+    verifyCode,
+    isButtonDisabled,
+    countdown,
+    setCountdown: (value: number) => setCountdown(value),
+    setIsButtonDisabled: (value: boolean) => setIsButtonDisabled(value),
+  };
+}

@@ -8,10 +8,12 @@ export const AuthContext = createContext<AuthContextType>({
   setLoggedInUser: () => {
     throw new Error("setLoggedInUser deve ser usado dentro de um AuthContextProvider");
   },
+  loading: true,
 });
 
 export function AuthContextComponent({ children }: AuthProviderProps) {
   const [loggedInUser, setLoggedInUser] = useState<LoggedInUser | null>(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const storedUser = localStorage.getItem("loggedInUser");
@@ -28,11 +30,8 @@ export function AuthContextComponent({ children }: AuthProviderProps) {
         setLoggedInUser(null);
       }
     }
+    setLoading(false);
   }, []);
 
-  return (
-    <AuthContext.Provider value={{ loggedInUser, setLoggedInUser }}>
-      {children}
-    </AuthContext.Provider>
-  );
+  return <AuthContext.Provider value={{ loggedInUser, setLoggedInUser, loading }}>{children}</AuthContext.Provider>;
 }

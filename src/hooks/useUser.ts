@@ -1,0 +1,69 @@
+import { useState, useEffect } from "react";
+import { User } from "@/interfaces/User";
+import { api } from "@/services/api";
+import { AuthContext } from "@/contexts/AuthContext";
+import { useContext } from "react";
+import toast from "react-hot-toast";
+
+export function useUser() {
+  const [user, setUser] = useState<User | null>(null);
+  const [loading, setLoading] = useState<boolean>(false);
+  const [error, setError] = useState<string | null>(null);
+  const { setLoggedInUser } = useContext(AuthContext);
+
+  async function fetchUser() {
+    try {
+      const stored = localStorage.getItem("loggedInUser");
+      if (!stored) throw new Error("Token não encontrado.");
+
+      const parsed = JSON.parse(stored);
+      const token = parsed?.token;
+
+      if (!token) throw new Error("Token inválido.");
+
+      const response = await api.get<User>("/api/get-user/me");
+      const updatedUserData = {
+        token,
+        user: response.data,
+      };
+
+      setUser(response.data);
+      setLoggedInUser(updatedUserData);
+      localStorage.setItem("loggedInUser", JSON.stringify({ token, user: response.data }));
+      setLoading(false);
+    } catch (error: any) {
+      console.error(error);
+      toast.error("Erro ao buscar usuário");
+    }
+  }
+
+  async function updateUser(data: Partial<User>) {
+    setLoading(true);
+    setError(null);
+
+    const payload = {
+      ...data,
+      cpf: data.cpf?.replace(/\D/g, ""),
+      dateOfBirth: data.dateOfBirth ? new Date(data.dateOfBirth).toISOString() : undefined,
+    };
+
+    console.log("Atualizando usuário com payload:", payload);
+    try {
+      const response = await api.patch<User>("/api/update/data", payload);
+      setUser(response.data);
+      return response.data;
+    } catch (err: any) {
+      console.error(err);
+      toast.error(err.response?.data?.message || "Erro ao atualizar usuário");
+      throw err;
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    fetchUser();
+  }, []);
+
+  return { user, setUser, loading, setLoading, error, fetchUser, updateUser };
+}

@@ -1,15 +1,22 @@
 import { CardPlaceholder } from "@/components/Dashboard/CardPlaceholder";
 import { SearchBar } from "@/components/common/SearchBar";
-import Sidebar from "@/components/common/Sidebar/Sidebar";
+import { Sidebar } from "@/components/common/Sidebar/Sidebar";
 import bgImage from "@/assets/images/particles-bg.jpg";
 import { VerticalProgressBar } from "@/components/Dashboard/VerticalProgressBar/VerticalProgressBar";
 import { DailyLogin } from "@/components/Dashboard/DailyLogin";
 import { DailyMissions } from "@/components/Dashboard/DailyMissions";
 import coroaPremium from "@/assets/icons/CoroaPremium2.png";
 import { UserWelcome } from "@/components/Dashboard/UserWelcome";
+import { useUser } from "@/hooks/useUser";
 
 export function Dashboard() {
-  return (
+  const { user, loading } = useUser();
+
+  return loading ? (
+    <div>
+      <p className="text-black">Carregando perfil...</p>
+    </div>
+  ) : (
     <div
       className={`min-h-screen flex bg-cover bg-center`}
       style={{
@@ -28,7 +35,7 @@ export function Dashboard() {
         </header>
 
         <div className="grid grid-cols-3 gap-y-6 gap-x-9 mt-15 mb-4">
-          <UserWelcome />
+          <UserWelcome user={user} />
 
           <div>
             <CardPlaceholder width="w-112" height="h-90 absolute top-28" />
@@ -56,7 +63,7 @@ export function Dashboard() {
           <div className="flex flex-col gap-4 mt-16">
             <DailyLogin />
             <h2 className="text-xl font-mono font-bold mt-4 text-white">Próximos Eventos</h2>
-            <div className='flex flex-col gap-7'>
+            <div className="flex flex-col gap-7">
               <CardPlaceholder width="w-full" height="h-34" />
               <CardPlaceholder width="w-full" height="h-34" />
             </div>

@@ -1,0 +1,1 @@
+export { AuthenticationFactor } from "./AuthenticationFactor";

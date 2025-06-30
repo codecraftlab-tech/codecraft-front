@@ -1,0 +1,124 @@
+import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import { describe, it, expect, vi, beforeEach } from "vitest";
+import { ResetPassword } from "@/pages/ResetPassword";
+import { MemoryRouter } from "react-router-dom";
+import { AuthContext } from "@/contexts/AuthContext";
+import { api } from "@/services/api";
+import toast from "react-hot-toast";
+
+vi.mock("react-hot-toast", async () => {
+  const actual = await vi.importActual<typeof import("react-hot-toast")>("react-hot-toast");
+
+  return {
+    __esModule: true,
+    ...actual,
+    default: {
+      ...actual.default,
+      error: vi.fn(),
+      success: vi.fn(),
+    },
+    Toaster: () => <div data-testid="toaster" />,
+  };
+});
+
+vi.mock("@/services/api", () => ({
+  api: {
+    post: vi.fn(),
+  },
+}));
+
+const loggedInUserMock = {
+  token: "fake-token",
+  user: {
+    id: "1",
+    username: "johndoe",
+    name: "John Doe",
+    email: "john@example.com",
+    cpf: "12345678900",
+    phoneNumber: "11999999999",
+    dateOfBirth: "1990-01-01",
+  },
+};
+
+const renderWithContext = () =>
+  render(
+    <AuthContext.Provider value={{ loggedInUser: loggedInUserMock, setLoggedInUser: vi.fn() }}>
+      <MemoryRouter initialEntries={["/reset-password"]}>
+        <ResetPassword />
+      </MemoryRouter>
+    </AuthContext.Provider>
+  );
+
+describe("ResetPassword", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it("Deve renderizar os campos de senha", () => {
+    renderWithContext();
+
+    expect(screen.getByPlaceholderText("Digite sua nova senha")).toBeInTheDocument();
+    expect(screen.getByPlaceholderText("Digite sua nova senha novamente")).toBeInTheDocument();
+  });
+
+  it("Deve exibir erro se as senhas forem diferentes", async () => {
+    renderWithContext();
+
+    fireEvent.change(screen.getByPlaceholderText("Digite sua nova senha"), {
+      target: { value: "SenhaValida1!" },
+    });
+
+    fireEvent.change(screen.getByPlaceholderText("Digite sua nova senha novamente"), {
+      target: { value: "OutraSenha2@" },
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: /redefinir senha/i }));
+
+    await waitFor(() => {
+      expect(screen.getByText("As senhas não coincidem")).toBeInTheDocument();
+    });
+  });
+
+  it("Deve enviar formulário com sucesso", async () => {
+    const postMock = vi.spyOn(api, "post").mockResolvedValueOnce({});
+
+    renderWithContext();
+
+    fireEvent.change(screen.getByPlaceholderText("Digite sua nova senha"), {
+      target: { value: "SenhaValida1!" },
+    });
+
+    fireEvent.change(screen.getByPlaceholderText("Digite sua nova senha novamente"), {
+      target: { value: "SenhaValida1!" },
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: /redefinir senha/i }));
+
+    await waitFor(() => {
+      expect(postMock).toHaveBeenCalledWith("/api/auth/password/reset", {
+        token: "fake-token",
+        newPassword: "SenhaValida1!",
+      });
+    });
+  });
+
+  it("Deve mostrar erro ao falhar redefinição de senha", async () => {
+    vi.spyOn(api, "post").mockRejectedValueOnce(new Error("Erro interno"));
+
+    renderWithContext();
+
+    fireEvent.change(screen.getByPlaceholderText("Digite sua nova senha"), {
+      target: { value: "SenhaValida1!" },
+    });
+
+    fireEvent.change(screen.getByPlaceholderText("Digite sua nova senha novamente"), {
+      target: { value: "SenhaValida1!" },
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: /redefinir senha/i }));
+
+    await waitFor(() => {
+      expect(toast.error).toHaveBeenCalledWith("Erro ao redefinir senha.");
+    });
+  });
+});
