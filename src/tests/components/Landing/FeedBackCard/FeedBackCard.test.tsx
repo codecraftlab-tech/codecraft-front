@@ -4,14 +4,7 @@ import { FeedBackCard } from "@/components/Landing/FeedBackCard";
 
 describe("FeedBackCard", () => {
   beforeEach(() => {
-    render(
-      <FeedBackCard
-        image="/avatar.png"
-        name="João da Silva"
-        description="Gostei muito da plataforma!"
-        withShadow={true}
-      />
-    );
+    render(<FeedBackCard image="/avatar.png" name="João da Silva" description="Gostei muito da plataforma!" withShadow={true} />);
   });
 
   it("Deve renderizar o nome corretamente", () => {

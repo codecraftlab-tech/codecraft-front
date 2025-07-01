@@ -5,7 +5,7 @@ import { MemoryRouter } from "react-router-dom";
 import { AuthContext } from "@/contexts/AuthContext";
 
 vi.mock("@/components/common/Sidebar/Sidebar", () => ({
-  default: () => <div data-testid="sidebar" />,
+  Sidebar: () => <div data-testid="sidebar" />,
 }));
 
 vi.mock("@/components/common/SearchBar", () => ({
@@ -55,7 +55,7 @@ describe("Profile", () => {
     );
 
     render(
-      <AuthContext.Provider value={{ loggedInUser: null, setLoggedInUser: mockSetLoggedInUser }}>
+      <AuthContext.Provider value={{ loggedInUser: null, setLoggedInUser: mockSetLoggedInUser, loading: false }}>
         <MemoryRouter>
           <Profile />
         </MemoryRouter>

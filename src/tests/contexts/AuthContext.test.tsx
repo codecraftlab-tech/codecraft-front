@@ -38,7 +38,12 @@ describe("AuthContextComponent", () => {
       token: "abc123",
       user: {
         id: "1",
-        email: "joao@email.com",
+        email: "teste@email.com",
+        username: "usuarioteste",
+        name: "Nome do Usuário",
+        cpf: "123.456.789-00",
+        phoneNumber: "11999999999",
+        dateOfBirth: "2000-01-01",
       },
     };
     localStorage.setItem("loggedInUser", JSON.stringify(mockUser));
