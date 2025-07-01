@@ -102,7 +102,7 @@ describe("ForgotPassword", () => {
     fireEvent.click(button);
 
     await waitFor(() => {
-      expect(toast.error).toHaveBeenCalledWith("Erro ao enviar e-mail de redefinição.");
+      expect(toast.error).toHaveBeenCalledWith("Erro ao solicitar redefinição.");
     });
   });
 

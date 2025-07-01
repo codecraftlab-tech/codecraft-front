@@ -7,7 +7,7 @@ import { Tracks } from "@/components/Landing/Tracks";
 import { AboutUs } from "@/components/Landing/AboutUs";
 import { FeedBack } from "@/components/Landing/FeedBack";
 import { Faq } from "@/components/Landing/Faq";
-import { BecomeTutor } from "@/components/Landing/BecomeTutor/BecomeTutor";
+import { BecomeTutor } from "@/components/Landing/BecomeTutor/BecomeTutor_";
 import { CallToAction } from "@/components/Landing/CallToAction";
 
 describe("Landing", () => {

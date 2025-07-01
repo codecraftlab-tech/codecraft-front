@@ -1,17 +1,10 @@
 import { render, screen } from "@testing-library/react";
 import { describe, it, expect, beforeEach } from "vitest";
-import { FeedBackCard } from "@/components/Landing/FeedBackCard";
+import { FeedBackCard } from "@/components/Landing/FeedBackCard_";
 
 describe("FeedBackCard", () => {
   beforeEach(() => {
-    render(
-      <FeedBackCard
-        image="/avatar.png"
-        name="João da Silva"
-        description="Gostei muito da plataforma!"
-        withShadow={true}
-      />
-    );
+    render(<FeedBackCard image="/avatar.png" name="João da Silva" description="Gostei muito da plataforma!" withShadow={true} />);
   });
 
   it("Deve renderizar o nome corretamente", () => {

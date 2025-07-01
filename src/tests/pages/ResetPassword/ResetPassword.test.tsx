@@ -42,7 +42,7 @@ const loggedInUserMock = {
 
 const renderWithContext = () =>
   render(
-    <AuthContext.Provider value={{ loggedInUser: loggedInUserMock, setLoggedInUser: vi.fn() }}>
+    <AuthContext.Provider value={{ loggedInUser: loggedInUserMock, setLoggedInUser: vi.fn(), loading: false }}>
       <MemoryRouter initialEntries={["/reset-password"]}>
         <ResetPassword />
       </MemoryRouter>
@@ -103,7 +103,9 @@ describe("ResetPassword", () => {
   });
 
   it("Deve mostrar erro ao falhar redefinição de senha", async () => {
-    vi.spyOn(api, "post").mockRejectedValueOnce(new Error("Erro interno"));
+    vi.spyOn(api, "post").mockRejectedValueOnce({
+      response: { data: { message: "Erro ao redefinir senha" } },
+    });
 
     renderWithContext();
 
@@ -118,7 +120,7 @@ describe("ResetPassword", () => {
     fireEvent.click(screen.getByRole("button", { name: /redefinir senha/i }));
 
     await waitFor(() => {
-      expect(toast.error).toHaveBeenCalledWith("Erro ao redefinir senha.");
+      expect(toast.error).toHaveBeenCalledWith("Erro ao redefinir senha");
     });
   });
 });

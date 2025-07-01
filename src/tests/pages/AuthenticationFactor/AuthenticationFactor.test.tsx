@@ -22,7 +22,7 @@ const setLoggedInUserMock = vi.fn();
 
 const renderWithContext = () =>
   render(
-    <AuthContext.Provider value={{ loggedInUser: loggedInUserMock, setLoggedInUser: setLoggedInUserMock }}>
+    <AuthContext.Provider value={{ loggedInUser: loggedInUserMock, setLoggedInUser: setLoggedInUserMock, loading: false }}>
       <BrowserRouter>
         <AuthenticationFactor />
       </BrowserRouter>
