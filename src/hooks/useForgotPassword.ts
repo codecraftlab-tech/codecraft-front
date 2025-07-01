@@ -9,9 +9,9 @@ export function useForgotPassword() {
     try {
       await api.post("/api/auth/password/reset-request", { email });
       navigate("/reset-password");
-    } catch (error) {
+    } catch (error: any) {
       console.error(error);
-      toast.error("Erro ao solicitar redefinição.");
+      toast.error(error.response.data.message || "Erro ao solicitar redefinição.");
     }
   }
 
