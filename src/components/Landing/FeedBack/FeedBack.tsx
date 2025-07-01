@@ -1,4 +1,4 @@
-import { FeedBackCard } from "../FeedBackCard_";
+import { FeedBackCard } from "../FeedBackCard";
 import Profissional from "../../../assets/icons/Profissional_ICON.svg";
 
 const feedbackData = [

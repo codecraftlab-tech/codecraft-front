@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, it, expect, beforeEach } from "vitest";
-import { FeedBackCard } from "@/components/Landing/FeedBackCard_";
+import { FeedBackCard } from "@/components/Landing/FeedBackCard";
 
 describe("FeedBackCard", () => {
   beforeEach(() => {

@@ -1,1 +1,1 @@
-export { FeedBack } from "./FeedBack_";
+export { FeedBack } from "./FeedBack";
