@@ -10,6 +10,7 @@ import { Profile } from "./pages/Profile";
 import { ForgotPassword } from "./pages/ForgotPassword";
 import { ResetPassword } from "./pages/ResetPassword";
 import { PrivateRoute } from "@/components/common/PrivateRoute";
+import { DiscoverTrail } from "./pages/DiscoverTrail/DiscoverTrail";
 import { NotFound } from "./pages/NotFound";
 
 function App() {
@@ -41,9 +42,12 @@ function App() {
         </Route>
 
         {/* Rotas privadas com SimpleLayout */}
-        <Route element={<PrivateRoute />}>
+        <Route element={< PrivateRoute/>}>
           <Route path="/dashboard" element={<SimpleLayout />}>
             <Route index element={<Dashboard />} />
+          </Route>
+          <Route path="/discovertrail" element={<SimpleLayout />}>
+            <Route index element={<DiscoverTrail />} />
           </Route>
           <Route path="/profile" element={<SimpleLayout />}>
             <Route index element={<Profile />} />
