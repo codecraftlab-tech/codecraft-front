@@ -26,7 +26,6 @@ export function Profile() {
   const [activeTab, setActiveTab] = useState<ActiveTab>("conquistas");
   const [showCompleteForm, setShowCompleteForm] = useState(false);
   const { user, loading, fetchUser } = useUser();
-  console.log("User data in Profile:", user);
 
   const tabs: TabItem[] = [
     {

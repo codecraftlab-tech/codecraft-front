@@ -8,6 +8,7 @@ import { CompleteFormData } from "@/interfaces/CompleteFormData";
 import { User } from "@/interfaces/User";
 import { useUser } from "@/hooks/useUser";
 import { editUserSchema } from "@/schemas/editUserSchema";
+import logo from "@/assets/icons/LOGO_SVG.svg";
 
 interface CompleteFormProps {
   onClose: () => void;
@@ -70,9 +71,16 @@ export function CompleteForm({ user, onUserUpdate, onClose }: CompleteFormProps)
         <Toaster />
       </div>
       <div ref={modalRef} className="bg-[#F2F2F2] rounded-xl py-8 px-16 w-full max-w-2xl shadow-lg">
-        <h2 id="editFormTitle" className="text-2xl font-bold mb-6 font-mono">
-          Complete sua conta
-        </h2>
+        <div className='flex justify-between items-center'>
+          <div>
+            <h2 id="editFormTitle" className="text-2xl font-bold font-mono">
+              Complete sua conta
+            </h2>
+          </div>
+          <div>
+            <img src={logo} alt="CodeCraft Logo" className="w-56" />
+          </div>
+        </div>
         <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-1" noValidate>
           {inputFields.map(({ name, label, type, placeholder }) => (
             <InputField key={name} className="bg-white" label={label} type={type} placeholder={placeholder} {...register(name as keyof CompleteFormData)} error={!!errors[name as keyof CompleteFormData]} errorMessage={errors[name as keyof CompleteFormData]?.message} />
