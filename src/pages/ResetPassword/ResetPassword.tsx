@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Header } from "@/components/common/Header";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import logo from "@/assets/icons/Camaleão_Logo_SVG.svg";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { Toaster } from "react-hot-toast";
@@ -14,6 +14,9 @@ export function ResetPassword() {
   const { resetPassword, isLoading } = useResetPassword();
   const [showPassword1, setShowPassword1] = useState(false);
   const [showPassword2, setShowPassword2] = useState(false);
+  const [searchParams] = useSearchParams();
+  const urlToken = searchParams.get("token");
+
   const {
     register,
     handleSubmit,
@@ -41,7 +44,7 @@ export function ResetPassword() {
   };
 
   const onSubmit = async (data: ResetPassFormData) => {
-    await resetPassword(data.newPassword);
+    await resetPassword(data.newPassword, urlToken as string);
   };
 
   return (
