@@ -14,9 +14,9 @@ export function useLogin() {
     try {
       await api.post("/api/auth/login", data);
       navigate("/verify-code");
-    } catch (error) {
-      console.error(error);
-      toast.error("E-mail ou senha incorreto!");
+    } catch (error: any) {
+      console.error(error.response?.data?.message);
+      toast.error(error.response?.data || "E-mail ou senha incorreto!");
       setIsLoading(false);
     } finally {
       setIsLoading(false);

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { SearchBar } from "@/components/common/SearchBar";
 import { Sidebar } from "@/components/common/Sidebar/Sidebar";
-import bgImage from "@/assets/images/particles-bg.jpg";
+import bgImage from "@/assets/images/particles-bg.png";
 import livrosCamaleao from "@/assets/icons/livros-camaleao.png";
 import { ArrowUp } from "lucide-react";
 

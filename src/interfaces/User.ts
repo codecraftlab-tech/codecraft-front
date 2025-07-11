@@ -5,5 +5,8 @@ export interface User {
   email: string;
   cpf: string;
   phoneNumber: string;
-  dateOfBirth: string;
+  birthDate: string;
+  role: string;
+  plan: string;
+  createdAt: Date;
 }

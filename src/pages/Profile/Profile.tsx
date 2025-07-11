@@ -1,5 +1,5 @@
 import { Sidebar } from "@/components/common/Sidebar/Sidebar";
-import bgImage from "@/assets/images/particles-bg.jpg";
+import bgImage from "@/assets/images/particles-bg.png";
 import certificadoImg from "@/assets/icons/Certificado-icon.png";
 import configIcon from "@/assets/icons/Config-Icon.png";
 import conquistasIcon from "@/assets/icons/Conquista-Icon.png";
@@ -22,7 +22,7 @@ export function Profile() {
   };
 
   const [activeTab, setActiveTab] = useState<ActiveTab>("conquistas");
-  const { user, setUser, loading } = useUser();
+  const { user, loading } = useUser();
 
   const tabs: TabItem[] = [
     {
@@ -55,7 +55,7 @@ export function Profile() {
       case "certificados":
         return <Certificates />;
       case "config":
-        return <Config user={user} setUser={setUser} />;
+        return <Config />;
       default:
         return <Achievement />;
     }

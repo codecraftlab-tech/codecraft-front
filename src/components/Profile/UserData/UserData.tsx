@@ -2,6 +2,7 @@ import { Button } from "@/components/common/Button";
 import codeCoin from "@/assets/icons/code-coin.png";
 import avatar from "@/assets/icons/UserIcon.png";
 import { User } from "@/interfaces/User";
+import { capitalize } from '@/utils/format';
 
 interface UserDataProps {
   user: User | null;
@@ -44,23 +45,27 @@ export function UserData({ user }: UserDataProps) {
           </Button>
         </div>
 
-        <div className="bg-gray-100 p-6 rounded-lg text-heading-6 font-mono space-y-2 mt-6">
-          <div className="flex gap-47 border-b border-gray-200 py-2">
-            <span className="font-bold">E-mail</span>
-            <span className="text-gray-600">{user?.email}</span>
-          </div>
-          <div className="flex gap-14 border-b border-gray-200 py-2">
-            <span className="font-bold">Data de Cadastro</span>
-            <span className="text-gray-600">25/04/2025</span>
-          </div>
-          <div className="flex gap-50 border-b border-gray-200 py-2">
-            <span className="font-bold">Plano</span>
-            <span className="text-gray-600">Gratuito</span>
-          </div>
-          <div className="flex gap-50 border-b border-gray-200 py-2">
-            <span className="font-bold">Senha</span>
-            <span className="text-gray-600">************</span>
-          </div>
+        <div className="bg-gray-100 p-6 rounded-lg text-heading-6 font-mono mt-6 overflow-x-auto">
+          <table className="min-w-full table-auto border-separate border-spacing-y-2">
+            <tbody>
+              <tr>
+                <td className="border-b border-gray-200 font-bold py-2 whitespace-nowrap">E-mail</td>
+                <td className="border-b border-gray-200 text-gray-600">{user?.email}</td>
+              </tr>
+              <tr>
+                <td className="border-b border-gray-200 font-bold py-2 whitespace-nowrap">Data de Cadastro</td>
+                <td className="border-b border-gray-200 text-gray-600">{user?.createdAt ? new Date(user.createdAt).toLocaleDateString("pt-BR") : "Data não disponível"}</td>
+              </tr>
+              <tr>
+                <td className="border-b border-gray-200  font-bold py-2 whitespace-nowrap">Plano</td>
+                <td className="border-b border-gray-200  text-gray-600">{capitalize(user?.plan)}</td>
+              </tr>
+              <tr>
+                <td className="font-bold py-2 whitespace-nowrap">Tipo de Conta</td>
+                <td className="text-gray-600">{capitalize(user?.role)}</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </>

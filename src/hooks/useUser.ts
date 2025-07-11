@@ -43,14 +43,15 @@ export function useUser() {
 
     const payload = {
       ...data,
-      cpf: data.cpf?.replace(/\D/g, ""),
-      dateOfBirth: data.dateOfBirth ? new Date(data.dateOfBirth).toISOString() : undefined,
+      // cpf: data.cpf?.replace(/\D/g, ""),
+      // birthDate: data.birthDate ? new Date(data.birthDate).toISOString() : undefined,
     };
 
     console.log("Atualizando usuário com payload:", payload);
     try {
       const response = await api.patch<User>("/api/update/data", payload);
       setUser(response.data);
+      toast.success("Usuário atualizado com sucesso!");
       return response.data;
     } catch (err: any) {
       console.error(err);

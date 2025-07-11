@@ -43,7 +43,7 @@ export function EditForm({ user, onUserUpdate, onClose }: EditFormProps) {
       reset({
         name: user.name,
         email: user.email,
-        dateOfBirth: user.dateOfBirth?.split("T")[0] || "",
+        birthDate: user.birthDate?.split("T")[0] || "",
         cpf: user.cpf,
         phoneNumber: user.phoneNumber,
         username: user.username,
@@ -72,7 +72,7 @@ export function EditForm({ user, onUserUpdate, onClose }: EditFormProps) {
           <InputField label="Email" type="email" placeholder="Digite seu email" {...register("email")} error={!!errors.email} errorMessage={errors.email?.message} />
           <InputField label="Telefone" type="text" placeholder="Digite seu telefone" {...register("phoneNumber")} error={!!errors.phoneNumber} errorMessage={errors.phoneNumber?.message} />
           <InputField label="CPF" type="text" placeholder="Digite seu CPF" {...register("cpf")} error={!!errors.cpf} errorMessage={errors.cpf?.message} />
-          <InputField label="Data de Nascimento" type="date" placeholder="Data de nascimento" {...register("dateOfBirth")} error={!!errors.dateOfBirth} errorMessage={errors.dateOfBirth?.message} />
+          <InputField label="Data de Nascimento" type="date" placeholder="Data de nascimento" {...register("birthDate")} error={!!errors.birthDate} errorMessage={errors.birthDate?.message} />
           <div className="flex justify-center gap-4 mt-3">
             <Button type="button" btn="btn" btnType="btn-dark" font="font-mono" text="text-base" onClick={onClose}>
               Cancelar

@@ -1,6 +1,6 @@
 import { SearchBar } from "@/components/common/SearchBar";
 import { Sidebar } from "@/components/common/Sidebar/Sidebar";
-import bgImage from "@/assets/images/particles-bg.jpg";
+import bgImage from "@/assets/images/particles-bg.png";
 import { VerticalProgressBar } from "@/components/Dashboard/VerticalProgressBar/VerticalProgressBar";
 import { DailyLogin } from "@/components/Dashboard/DailyLogin";
 import { DailyMissions } from "@/components/Dashboard/DailyMissions";

@@ -42,7 +42,7 @@ function App() {
         </Route>
 
         {/* Rotas privadas com SimpleLayout */}
-        <Route element={< PrivateRoute/>}>
+        <Route element={<PrivateRoute />}>
           <Route path="/dashboard" element={<SimpleLayout />}>
             <Route index element={<Dashboard />} />
           </Route>

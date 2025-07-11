@@ -11,7 +11,7 @@ export const editUserSchema = yup.object().shape({
       return words.length >= 2;
     }),
   email: yup.string().required("Email é obrigatório").email("Email inválido"),
-  dateOfBirth: yup
+  birthDate: yup
     .string()
     .required("Data de nascimento é obrigatória")
     .test("valida-data", "Data inválida", (value) => {
