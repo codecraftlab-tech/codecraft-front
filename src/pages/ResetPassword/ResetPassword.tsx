@@ -6,8 +6,9 @@ import logo from "@/assets/icons/Camaleão_Logo_SVG.svg";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { Toaster } from "react-hot-toast";
 import { InputField } from "@/components/common/InputField";
-import { resetPasswordSchema, ResetFormData } from "@/schemas/resetPasswordSchema";
+import { resetPasswordSchema } from "@/schemas/resetPasswordSchema";
 import { useResetPassword } from "@/hooks/useResetPassword";
+import { ResetPassFormData } from "@/interfaces/ResetPassFormData";
 
 export function ResetPassword() {
   const { resetPassword, isLoading } = useResetPassword();
@@ -18,7 +19,7 @@ export function ResetPassword() {
     handleSubmit,
     formState: { errors },
     watch,
-  } = useForm<ResetFormData>({
+  } = useForm<ResetPassFormData>({
     resolver: yupResolver(resetPasswordSchema),
   });
 
@@ -39,7 +40,7 @@ export function ResetPassword() {
     specialChar: /[!@#$%^&*(),.?":{}|<>]/.test(currentPassword),
   };
 
-  const onSubmit = async (data: ResetFormData) => {
+  const onSubmit = async (data: ResetPassFormData) => {
     await resetPassword(data.newPassword);
   };
 

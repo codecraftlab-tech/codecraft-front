@@ -41,11 +41,15 @@ export function useUser() {
     setLoading(true);
     setError(null);
 
-    const payload = {
-      ...data,
-      // cpf: data.cpf?.replace(/\D/g, ""),
-      // birthDate: data.birthDate ? new Date(data.birthDate).toISOString() : undefined,
-    };
+    const payload: any = { ...data };
+
+    if (data.cpf) {
+      payload.cpf = data.cpf.replace(/\D/g, "");
+    }
+
+    if (data.birthDate) {
+      payload.birthDate = new Date(data.birthDate).toISOString();
+    }
 
     console.log("Atualizando usuário com payload:", payload);
     try {
@@ -55,7 +59,7 @@ export function useUser() {
       return response.data;
     } catch (err: any) {
       console.error(err);
-      toast.error(err.response?.data?.message || "Erro ao atualizar usuário");
+      toast.error(err.response?.data || "Erro ao atualizar usuário");
       throw err;
     } finally {
       setLoading(false);

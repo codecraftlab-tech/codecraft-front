@@ -4,27 +4,35 @@ import { Button } from "@/components/common/Button";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { Toaster } from "react-hot-toast";
-import { EditFormData } from "@/interfaces/EditFormData";
+import { CompleteFormData } from "@/interfaces/CompleteFormData";
 import { User } from "@/interfaces/User";
 import { useUser } from "@/hooks/useUser";
 import { editUserSchema } from "@/schemas/editUserSchema";
 
-interface EditFormProps {
+interface CompleteFormProps {
   onClose: () => void;
   user: User | null;
   onUserUpdate: (user: User) => void;
 }
 
-export function EditForm({ user, onUserUpdate, onClose }: EditFormProps) {
+export function CompleteForm({ user, onUserUpdate, onClose }: CompleteFormProps) {
   const modalRef = useRef<HTMLDivElement>(null);
   const { updateUser } = useUser();
+
+  const inputFields = [
+    { name: "name", label: "Nome", type: "text", placeholder: "Digite seu nome completo" },
+    { name: "email", label: "E-mail", type: "email", placeholder: "Digite seu email" },
+    { name: "cpf", label: "CPF", type: "text", placeholder: "Digite seu CPF" },
+    { name: "phoneNumber", label: "Telefone", type: "text", placeholder: "Digite seu telefone" },
+    { name: "birthDate", label: "Data de Nascimento", type: "date", placeholder: "Data de nascimento" },
+  ];
 
   const {
     register,
     handleSubmit,
     formState: { errors },
     reset,
-  } = useForm<EditFormData>({
+  } = useForm<CompleteFormData>({
     resolver: yupResolver(editUserSchema),
   });
 
@@ -46,39 +54,32 @@ export function EditForm({ user, onUserUpdate, onClose }: EditFormProps) {
         birthDate: user.birthDate?.split("T")[0] || "",
         cpf: user.cpf,
         phoneNumber: user.phoneNumber,
-        username: user.username,
       });
     }
   }, [user, reset]);
 
-  async function onSubmit(data: EditFormData) {
+  async function onSubmit(data: CompleteFormData) {
     const updatedUser = await updateUser(data);
     onUserUpdate(updatedUser);
     onClose();
   }
 
   return (
-    <div className="fixed inset-0 flex items-center justify-center" style={{ backgroundColor: "rgba(0, 0, 0, 0.9)" }} role="dialog" aria-modal="true" aria-labelledby="editFormTitle">
+    <div className="fixed inset-0 flex items-center justify-center" style={{ backgroundColor: "rgba(0, 0, 0, 0.9)" }} role="dialog" aria-modal="true" aria-labelledby="completeFormTitle">
       <div>
         <Toaster />
       </div>
-      <div ref={modalRef} className="bg-white rounded-xl py-8 px-16 w-full max-w-2xl shadow-lg">
+      <div ref={modalRef} className="bg-[#F2F2F2] rounded-xl py-8 px-16 w-full max-w-2xl shadow-lg">
         <h2 id="editFormTitle" className="text-2xl font-bold mb-6 font-mono">
-          Editar Dados
+          Complete sua conta
         </h2>
         <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-1" noValidate>
-          <InputField label="Nome" type="text" placeholder="Digite seu nome" {...register("name")} error={!!errors.name} errorMessage={errors.name?.message} />
-          <InputField label="Nome de Usuário" type="text" placeholder="Digite seu nome de usuário" {...register("username")} error={!!errors.username} errorMessage={errors.username?.message} />
-          <InputField label="Email" type="email" placeholder="Digite seu email" {...register("email")} error={!!errors.email} errorMessage={errors.email?.message} />
-          <InputField label="Telefone" type="text" placeholder="Digite seu telefone" {...register("phoneNumber")} error={!!errors.phoneNumber} errorMessage={errors.phoneNumber?.message} />
-          <InputField label="CPF" type="text" placeholder="Digite seu CPF" {...register("cpf")} error={!!errors.cpf} errorMessage={errors.cpf?.message} />
-          <InputField label="Data de Nascimento" type="date" placeholder="Data de nascimento" {...register("birthDate")} error={!!errors.birthDate} errorMessage={errors.birthDate?.message} />
-          <div className="flex justify-center gap-4 mt-3">
-            <Button type="button" btn="btn" btnType="btn-dark" font="font-mono" text="text-base" onClick={onClose}>
-              Cancelar
-            </Button>
+          {inputFields.map(({ name, label, type, placeholder }) => (
+            <InputField key={name} className="bg-white" label={label} type={type} placeholder={placeholder} {...register(name as keyof CompleteFormData)} error={!!errors[name as keyof CompleteFormData]} errorMessage={errors[name as keyof CompleteFormData]?.message} />
+          ))}
+          <div className="flex justify-center mt-3">
             <Button type="submit" btn="btn" btnType="btn-gradient" font="font-mono" text="text-base">
-              Salvar
+              Confirmar dados
             </Button>
           </div>
         </form>

@@ -32,10 +32,4 @@ export const editUserSchema = yup.object().shape({
     .string()
     .required("Telefone é obrigatório")
     .matches(/^\(?\d{2}\)?[\s-]?\d{4,5}[\s-]?\d{4}$/, "Telefone inválido"),
-  username: yup
-    .string()
-    .required("Nome de usuário é obrigatório")
-    .min(3, "Usuário deve ter pelo menos 3 caracteres")
-    .max(20, "Usuário deve ter no máximo 20 caracteres")
-    .matches(/^[a-zA-Z0-9_]+$/, "Apenas letras, números e _ são permitidos"),
 });
