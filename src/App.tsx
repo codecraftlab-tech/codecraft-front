@@ -12,6 +12,7 @@ import { ResetPassword } from "./pages/ResetPassword";
 import { PrivateRoute } from "@/components/common/PrivateRoute";
 import { DiscoverTrail } from "./pages/DiscoverTrail/DiscoverTrail";
 import { NotFound } from "./pages/NotFound";
+import { Lesson } from "./pages/Lesson";
 
 function App() {
   return (
@@ -51,6 +52,9 @@ function App() {
           </Route>
           <Route path="/profile" element={<SimpleLayout />}>
             <Route index element={<Profile />} />
+          </Route>
+          <Route path="/lesson" element={<SimpleLayout />}>
+            <Route index element={<Lesson />} />
           </Route>
         </Route>
       </Routes>

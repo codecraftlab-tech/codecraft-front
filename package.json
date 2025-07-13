@@ -15,6 +15,7 @@
   "dependencies": {
     "@heroicons/react": "^2.2.0",
     "@hookform/resolvers": "^5.1.1",
+    "@monaco-editor/react": "^4.7.0",
     "@tailwindcss/vite": "^4.0.9",
     "@tsparticles/react": "^3.0.0",
     "@tsparticles/slim": "^3.8.1",
