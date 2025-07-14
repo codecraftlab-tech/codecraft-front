@@ -8,7 +8,7 @@ export function useForgotPassword() {
       toast.success("Instruções de redefinição de senha foram enviadas para o seu e-mail.");
     } catch (error: any) {
       console.error(error);
-      toast.error(error.response.data.message || "Erro ao solicitar redefinição.");
+      toast.error(error.response?.data?.message || "Erro ao solicitar redefinição.");
     }
   }
 

@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { describe, it, expect, beforeEach, vi } from "vitest";
 import { Profile } from "@/pages/Profile";
 import { MemoryRouter } from "react-router-dom";
@@ -30,14 +30,26 @@ vi.mock("@/components/Profile/Config", () => ({
 
 vi.mock("@/services/api", () => ({
   api: {
-    get: vi.fn(),
+    get: vi.fn(() =>
+      Promise.resolve({
+        data: {
+          id: "1",
+          username: "usuario",
+          name: "Usuário Teste",
+          email: "teste@email.com",
+          cpf: "123.456.789-00",
+          phoneNumber: "999999999",
+          birthDate: "2000-01-01",
+        },
+      })
+    ),
   },
 }));
 
 const mockSetLoggedInUser = vi.fn();
 
 describe("Profile", () => {
-  beforeEach(() => {
+  beforeEach(async () => {
     localStorage.setItem(
       "loggedInUser",
       JSON.stringify({
@@ -49,7 +61,7 @@ describe("Profile", () => {
           email: "teste@email.com",
           cpf: "123.456.789-00",
           phoneNumber: "999999999",
-          dateOfBirth: "2000-01-01",
+          birthDate: "2000-01-01",
         },
       })
     );
@@ -61,6 +73,10 @@ describe("Profile", () => {
         </MemoryRouter>
       </AuthContext.Provider>
     );
+
+    await waitFor(() => {
+      expect(screen.getByTestId("sidebar")).toBeInTheDocument();
+    });
   });
 
   it("Deve renderizar a sidebar", () => {
@@ -79,16 +95,20 @@ describe("Profile", () => {
     expect(screen.getByTestId("achievements")).toBeInTheDocument();
   });
 
-  it("Deve mudar para certificados ao clicar no botão", () => {
+  it("Deve mudar para certificados ao clicar no botão", async () => {
     const buttons = screen.getAllByRole("button");
     fireEvent.click(buttons[1]);
-    expect(screen.getByTestId("certificates")).toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.getByTestId("certificates")).toBeInTheDocument();
+    });
   });
 
-  it("Deve mudar para configurações ao clicar no botão", () => {
+  it("Deve mudar para configurações ao clicar no botão", async () => {
     const buttons = screen.getAllByRole("button");
     fireEvent.click(buttons[2]);
-    expect(screen.getByTestId("config")).toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.getByTestId("config")).toBeInTheDocument();
+    });
   });
 
   it("Deve aplicar imagem de fundo no container principal", () => {
