@@ -1,5 +1,5 @@
 import { Button } from "@/components/common/Button";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, Monitor } from "lucide-react";
 import { useEffect, useState } from "react";
 
 type Lesson = {
@@ -30,6 +30,7 @@ const mockLessons: Lesson[] = [
 export function LessonPanel() {
   const [lessons, setLessons] = useState<Lesson[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const currentLesson = lessons[currentIndex];
 
   const handlePrev = () => {
@@ -40,6 +41,11 @@ export function LessonPanel() {
     if (currentIndex < lessons.length - 1) setCurrentIndex((prev) => prev + 1);
   };
 
+  const handleLessonSelect = (index: number) => {
+    setCurrentIndex(index);
+    setIsDropdownOpen(false);
+  };
+
   useEffect(() => {
     setTimeout(() => {
       setLessons(mockLessons);
@@ -48,17 +54,36 @@ export function LessonPanel() {
 
   return (
     <div className="h-full flex flex-col bg-gray-200 text-white text-center rounded-lg shadow">
-      <div className="bg-[#F7963D] font-bold p-2 max-w-[200px] rounded">
-        <h2 className="text-2xl font-mono">Lições</h2>
+      <div className="relative bg-[#F27B13] font-bold py-4 max-w-[250px] cursor-pointer select-none" onClick={() => setIsDropdownOpen((prev) => !prev)}>
+        <h2 className="text-2xl font-mono flex items-center justify-center w-full">
+          <span className="flex items-center">
+            <Monitor size={20} className="mr-4" /> Lições
+          </span>
+          <span className="text-sm ml-4">
+            ({lessons.length > 0 ? currentIndex + 1 : 0}/{lessons.length})
+          </span>
+        </h2>
+
+        {isDropdownOpen && (
+          <div className="absolute top-full left-0 w-full bg-[#F7963D] text-black text-center font-mono shadow z-10 py-2">
+            {lessons.map((lesson, index) => (
+              <div key={lesson.id} onClick={() => handleLessonSelect(index)} className="p-2 hover:text-white cursor-pointer">
+                {lesson.title}
+              </div>
+            ))}
+          </div>
+        )}
       </div>
 
-      <div className="flex-1 h-0 overflow-y-auto pt-6 px-8 text-black bg-white text-left font-mono rounded-xl">
+      <div className="flex-1 pt-6 px-8 text-black bg-white text-left font-mono rounded-xl">
         {currentLesson ? (
           <div>
-            <h3 className="text-heading-4 font-bold my-2">🧠 {currentLesson.title}</h3>
-            <video controls src={currentLesson.videoUrl} className="w-1/2 mt-6 rounded" />
-            <div className="my-8">
-              <h3 className="text-heading-4 font-bold my-4">📚 Links úteis para aprofundamento</h3>
+            <div className="flex flex-col items-center">
+              <h3 className="text-heading-4 font-bold my-2">🧠 {currentLesson.title}</h3>
+              <video controls src={currentLesson.videoUrl} className="w-full mt-6 rounded-2xl" />
+            </div>
+            <div className="mt-4">
+              <h3 className="text-heading-5 font-bold">📚 Links úteis para aprofundamento</h3>
               <ul className="list-disc list-inside">
                 {currentLesson.materials.map((material, idx) => (
                   <li className="my-4" key={idx}>
@@ -69,11 +94,11 @@ export function LessonPanel() {
                 ))}
               </ul>
             </div>
-            <div className="flex justify-end p-2 gap-2 mt-36">
+            <div className="flex justify-end p-2 gap-2 mt-6">
               <Button btn="btn" btnType="btn-gradient" font="font-mono" text="text-large" type="submit" style={{ padding: "10px 10px" }} onClick={handlePrev}>
                 <ArrowLeft size={24} />
               </Button>
-              <Button btn="btn" btnType="btn-gradient" font="font-mono" text="text-large" type="submit" style={{ padding: "10px 10px" }} onClick={handleNext}>
+              <Button btn="btn" btnType="btn-gradient-2" font="font-mono" text="text-large" type="submit" style={{ padding: "10px 10px" }} onClick={handleNext}>
                 <ArrowRight size={24} />
               </Button>
             </div>

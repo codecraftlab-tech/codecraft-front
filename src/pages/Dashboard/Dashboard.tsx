@@ -26,7 +26,7 @@ export function Dashboard() {
       }}
     >
       <div className="shadow-md fixed h-full">
-        <Sidebar />
+        <Sidebar user={user} />
       </div>
 
       <div className="flex-1 ml-115 px-6">

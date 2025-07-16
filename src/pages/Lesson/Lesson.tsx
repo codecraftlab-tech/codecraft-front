@@ -1,20 +1,13 @@
 import { Sidebar } from "@/components/common/Sidebar";
 import bgImage from "@/assets/images/particles-bg.png";
 import { SearchBar } from "@/components/common/SearchBar";
-import { useEffect, useState } from "react";
 import { LessonPanel } from "@/components/Lesson/LessonPanel";
 import { CodeEditor } from "@/components/Lesson/CodeEditor";
 import { ArrowLeft } from "lucide-react";
+import { useUser } from "@/hooks/useUser";
 
 export function Lesson() {
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setLoading(false);
-    }, 100);
-    return () => clearTimeout(timer);
-  }, []);
+  const { user, loading } = useUser();
 
   return loading ? (
     <div>
@@ -23,7 +16,7 @@ export function Lesson() {
   ) : (
     <div className="min-h-screen flex bg-cover bg-center" style={{ backgroundImage: `url(${bgImage})` }}>
       <div className="shadow-md fixed h-full">
-        <Sidebar />
+        <Sidebar user={user} />
       </div>
 
       <div className="flex-1 ml-30 px-6 flex flex-col">
@@ -41,10 +34,10 @@ export function Lesson() {
             <h2 className="font-extrabold font-mono text-heading-3">{"Titulo da lição".toUpperCase()}</h2>
           </div>
           <div className="flex flex-1 gap-6 bg-gray-200">
-            <div className="w-1/2 h-full">
+            <div className="w-3/5 h-full">
               <LessonPanel />
             </div>
-            <div className="w-1/2 h-full">
+            <div className="w-2/5 h-full">
               <CodeEditor />
             </div>
           </div>

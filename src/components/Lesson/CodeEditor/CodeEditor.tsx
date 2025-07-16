@@ -37,8 +37,18 @@ export function CodeEditor() {
           ))}
         </select>
       </div>
-      <div className="flex-1 h-0 rounded-xl overflow-hidden">
-        <Editor height="100%" language={language} theme="vs-white" value={code} onChange={(value) => setCode(value || "")} />
+      <div className="flex-1 h-0 rounded-xl overflow-hidden py-6">
+        <Editor
+          height="100%"
+          language={language}
+          theme="vs-white"
+          value={code}
+          options={{
+            fontSize: 18,
+            fontFamily: "JetBrains Mono, monospace",
+          }}
+          onChange={(value) => setCode(value || "")}
+        />
       </div>
       <div className="border-b-20 border-gray-200"></div>
       <div className="my-6 flex justify-end gap-4 mr-10">

@@ -88,7 +88,7 @@ export function Profile() {
     >
       <Toaster />
       <div className="shadow-md fixed h-full">
-        <Sidebar />
+        <Sidebar user={user} />
       </div>
       <div className="flex-1 ml-30 px-6">
         <header className="py-4 shadow-sm mb-6 border-b border-gray-200 flex justify-end">

@@ -11,12 +11,17 @@ import LogoPNG from "@/assets/Icons/Logo_PNG.png";
 import LogoutIcon from "@/assets/icons/LogoutIcon.png";
 import { Button } from "@/components/common/Button";
 import coroaPremium from "@/assets/icons/CoroaPremium2.png";
+import { User } from "@/interfaces/User";
 
-export function Sidebar() {
+interface UserSideBarProps {
+  user: User | null;
+}
+
+export function Sidebar({ user }: UserSideBarProps) {
   const location = useLocation();
   const isDashboard = location.pathname.startsWith("/dashboard");
   const [activeMenu, setActiveMenu] = useState<string | null>(isDashboard ? "dashboard" : null);
-  const [userName] = useState("Omar");
+  const userName = user?.name ? user.name.split(" ")[0] : "Aluno";
   const sidebarRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
