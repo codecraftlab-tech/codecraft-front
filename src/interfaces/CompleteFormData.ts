@@ -1,8 +1,7 @@
-export interface EditFormData {
+export interface CompleteFormData {
   name: string;
   email: string;
-  dateOfBirth: string;
+  birthDate: string;
   cpf: string;
   phoneNumber: string;
-  username: string;
 }

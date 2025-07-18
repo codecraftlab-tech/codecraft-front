@@ -36,7 +36,10 @@ const loggedInUserMock = {
     email: "john@example.com",
     cpf: "12345678900",
     phoneNumber: "11999999999",
-    dateOfBirth: "1990-01-01",
+    birthDate: "1990-01-01",
+    role: "user",
+    plan: "basic",
+    createdAt: new Date("2023-01-01T00:00:00Z"),
   },
 };
 

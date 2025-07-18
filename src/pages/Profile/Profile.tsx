@@ -1,15 +1,17 @@
 import { Sidebar } from "@/components/common/Sidebar/Sidebar";
-import bgImage from "@/assets/images/particles-bg.jpg";
+import bgImage from "@/assets/images/particles-bg.png";
 import certificadoImg from "@/assets/icons/Certificado-icon.png";
 import configIcon from "@/assets/icons/Config-Icon.png";
 import conquistasIcon from "@/assets/icons/Conquista-Icon.png";
 import { SearchBar } from "@/components/common/SearchBar";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Achievement } from "@/components/Profile/Achievements";
 import { UserData } from "@/components/Profile/UserData";
 import { Certificates } from "@/components/Profile/Certificates";
 import { Config } from "@/components/Profile/Config";
 import { useUser } from "@/hooks/useUser";
+import { CompleteForm } from "@/components/Profile/CompleteForm";
+import { Toaster } from "react-hot-toast";
 
 export function Profile() {
   type ActiveTab = "conquistas" | "certificados" | "config" | null;
@@ -22,7 +24,8 @@ export function Profile() {
   };
 
   const [activeTab, setActiveTab] = useState<ActiveTab>("conquistas");
-  const { user, setUser, loading } = useUser();
+  const [showCompleteForm, setShowCompleteForm] = useState(false);
+  const { user, loading, fetchUser } = useUser();
 
   const tabs: TabItem[] = [
     {
@@ -55,10 +58,21 @@ export function Profile() {
       case "certificados":
         return <Certificates />;
       case "config":
-        return <Config user={user} setUser={setUser} />;
+        return <Config />;
       default:
         return <Achievement />;
     }
+  };
+
+  useEffect(() => {
+    if (user && !user.cpf) {
+      setShowCompleteForm(true);
+    }
+  }, [user]);
+
+  const handleUserUpdate = async () => {
+    await fetchUser();
+    setShowCompleteForm(false);
   };
 
   return loading ? (
@@ -72,20 +86,18 @@ export function Profile() {
         backgroundImage: `url(${bgImage})`,
       }}
     >
+      <Toaster />
       <div className="shadow-md fixed h-full">
-        <Sidebar />
+        <Sidebar user={user} />
       </div>
-
       <div className="flex-1 ml-30 px-6">
         <header className="py-4 shadow-sm mb-6 border-b border-gray-200 flex justify-end">
           <div className="w-md">
             <SearchBar />
           </div>
         </header>
-
         <div className="max-h-screen grid grid-cols-2 gap-10">
           <UserData user={user} />
-
           <div className="flex-1 just">
             <div className="flex justify-between items-center mb-6">
               <div>
@@ -106,6 +118,7 @@ export function Profile() {
           </div>
         </div>
       </div>
+      {showCompleteForm && <CompleteForm user={user} onClose={() => setShowCompleteForm(false)} onUserUpdate={handleUserUpdate} />}
     </div>
   );
 }

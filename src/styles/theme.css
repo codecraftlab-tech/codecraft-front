@@ -14,16 +14,11 @@
   --color-white: #ffffff;
   --color-gray-dark: #505050;
   --color-gray-light: rgba(255, 255, 255, 0.5);
-  --color-gradient: linear-gradient(
-    90deg,
-    var(--color-blue),
-    var(--color-green)
-  );
-  --color-gradient-reverse: linear-gradient(
-    90deg,
-    var(--color-green),
-    var(--color-blue)
-  );
+  --color-gradient: linear-gradient(90deg, var(--color-blue), var(--color-green));
+  --color-gradient-reverse: linear-gradient(90deg, var(--color-green), var(--color-blue));
+
+  --color-gradient-2: linear-gradient(90deg, var(--color-green), var(--color-orange));
+  --color-gradient-2-reverse: linear-gradient(90deg, var(--color-orange), var(--color-green));
 
   /* Font Sizes */
   --font-size-heading-1: 56px;

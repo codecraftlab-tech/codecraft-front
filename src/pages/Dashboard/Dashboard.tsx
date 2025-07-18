@@ -1,13 +1,15 @@
-import { CardPlaceholder } from "@/components/Dashboard/CardPlaceholder";
 import { SearchBar } from "@/components/common/SearchBar";
 import { Sidebar } from "@/components/common/Sidebar/Sidebar";
-import bgImage from "@/assets/images/particles-bg.jpg";
+import bgImage from "@/assets/images/particles-bg.png";
 import { VerticalProgressBar } from "@/components/Dashboard/VerticalProgressBar/VerticalProgressBar";
 import { DailyLogin } from "@/components/Dashboard/DailyLogin";
 import { DailyMissions } from "@/components/Dashboard/DailyMissions";
 import coroaPremium from "@/assets/icons/CoroaPremium2.png";
 import { UserWelcome } from "@/components/Dashboard/UserWelcome";
 import { useUser } from "@/hooks/useUser";
+import { Calendar } from "@/components/Dashboard/Calendar/Calendar";
+import { FutureEvent } from "@/components/Dashboard/FutureEvent/FutureEvent";
+import { TutorCard } from "@/components/Dashboard/TutorCard/TutorCard";
 
 export function Dashboard() {
   const { user, loading } = useUser();
@@ -24,7 +26,7 @@ export function Dashboard() {
       }}
     >
       <div className="shadow-md fixed h-full">
-        <Sidebar />
+        <Sidebar user={user} />
       </div>
 
       <div className="flex-1 ml-115 px-6">
@@ -38,7 +40,7 @@ export function Dashboard() {
           <UserWelcome user={user} />
 
           <div>
-            <CardPlaceholder width="w-112" height="h-90 absolute top-28" />
+            <Calendar />
           </div>
 
           <div className="flex flex-col gap-4 mt-3">
@@ -51,8 +53,8 @@ export function Dashboard() {
               </div>
             </div>
             <div className="flex flex-col gap-6">
-              <CardPlaceholder width="w-full" height="h-22" />
-              <CardPlaceholder width="w-full" height="h-22" />
+              <TutorCard name="Marcus Tavares" trails="Python - JavaScript - UI/UX" />
+              <TutorCard name="Zé Carlos" trails="Jogos - Algoritmos" />
             </div>
           </div>
 
@@ -60,12 +62,21 @@ export function Dashboard() {
             <h2 className="text-xl font-mono font-bold mb-2 text-white">Missão diária</h2>
             <DailyMissions />
           </div>
+
           <div className="flex flex-col gap-4 mt-16">
             <DailyLogin />
             <h2 className="text-xl font-mono font-bold mt-4 text-white">Próximos Eventos</h2>
             <div className="flex flex-col gap-7">
-              <CardPlaceholder width="w-full" height="h-34" />
-              <CardPlaceholder width="w-full" height="h-34" />
+              <FutureEvent
+                name="Hackathon Presencial"
+                locationAndDate="Salvador - entre os dias 18 e 24"
+                description="Apresentação e desenvolvimento de novas startups"
+              />
+              <FutureEvent
+                name="Maratona de programação"
+                locationAndDate="Online - 15 de Maio"
+                description="Participe de um desafio em equipe para resolver problemas reais com tecnologia!"
+              />
             </div>
           </div>
         </div>
