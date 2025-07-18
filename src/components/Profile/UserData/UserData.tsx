@@ -2,12 +2,28 @@ import { Button } from "@/components/common/Button";
 import codeCoin from "@/assets/icons/code-coin.png";
 import avatar from "@/assets/icons/UserIcon.png";
 import { User } from "@/interfaces/User";
+import { capitalize } from "@/utils/format";
+import { useUser } from "@/hooks/useUser";
+import { ChangeEvent, useRef } from "react";
 
 interface UserDataProps {
   user: User | null;
 }
 
 export function UserData({ user }: UserDataProps) {
+  const { updateProfilePicture } = useUser();
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const handleFileChange = async (e: ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files && e.target.files[0]) {
+      await updateProfilePicture(e.target.files[0]);
+    }
+  };
+
+  const triggerFileSelect = () => {
+    fileInputRef.current?.click();
+  };
+
   return (
     <>
       <div className="bg-white rounded-lg p-6 w-full">
@@ -28,7 +44,7 @@ export function UserData({ user }: UserDataProps) {
 
         <div className="flex items-center gap-4 mb-4 pl-5">
           <div className="w-46 h-46 rounded-full overflow-hidden bg-blue-100 flex items-center justify-center">
-            <img src={avatar} alt="avatar do usuário" className="w-full" />
+            <img src={user?.image || avatar} alt="avatar do usuário" className="w-full" />
           </div>
           <div>
             <h3 className="text-heading-3 font-mono font-bold">{user?.name ? user.name.split(" ")[0] : "Aluno"}</h3>
@@ -39,28 +55,33 @@ export function UserData({ user }: UserDataProps) {
           </div>
         </div>
         <div className="pl-5">
-          <Button btn="btn" btnType="btn-gradient" font="font-mono" text="text-large" type="submit" style={{ padding: "14px 28px", marginBottom: "50px" }}>
+          <Button btn="btn" btnType="btn-gradient" font="font-mono" text="text-large" type="button" style={{ padding: "14px 28px", marginBottom: "50px" }} onClick={triggerFileSelect}>
             Alterar foto
           </Button>
+          <input type="file" accept="image/*" ref={fileInputRef} className="hidden" onChange={handleFileChange} />
         </div>
 
-        <div className="bg-gray-100 p-6 rounded-lg text-heading-6 font-mono space-y-2 mt-6">
-          <div className="flex gap-47 border-b border-gray-200 py-2">
-            <span className="font-bold">E-mail</span>
-            <span className="text-gray-600">{user?.email}</span>
-          </div>
-          <div className="flex gap-14 border-b border-gray-200 py-2">
-            <span className="font-bold">Data de Cadastro</span>
-            <span className="text-gray-600">25/04/2025</span>
-          </div>
-          <div className="flex gap-50 border-b border-gray-200 py-2">
-            <span className="font-bold">Plano</span>
-            <span className="text-gray-600">Gratuito</span>
-          </div>
-          <div className="flex gap-50 border-b border-gray-200 py-2">
-            <span className="font-bold">Senha</span>
-            <span className="text-gray-600">************</span>
-          </div>
+        <div className="bg-gray-100 p-6 rounded-lg text-heading-6 font-mono mt-6 overflow-x-auto">
+          <table className="min-w-full table-auto border-separate border-spacing-y-2">
+            <tbody>
+              <tr>
+                <td className="border-b border-gray-200 font-bold py-2 whitespace-nowrap">E-mail</td>
+                <td className="border-b border-gray-200 text-gray-600">{user?.email}</td>
+              </tr>
+              <tr>
+                <td className="border-b border-gray-200 font-bold py-2 whitespace-nowrap">Data de Cadastro</td>
+                <td className="border-b border-gray-200 text-gray-600">{user?.createdAt ? new Date(user.createdAt).toLocaleDateString("pt-BR") : "Data não disponível"}</td>
+              </tr>
+              <tr>
+                <td className="border-b border-gray-200 font-bold py-2 whitespace-nowrap">Plano</td>
+                <td className="border-b border-gray-200 text-gray-600">{capitalize(user?.plan)}</td>
+              </tr>
+              <tr>
+                <td className="font-bold py-2 whitespace-nowrap">Tipo de Conta</td>
+                <td className="text-gray-600">{capitalize(user?.role)}</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </>

@@ -1,24 +1,28 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Header } from "@/components/common/Header";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import logo from "@/assets/icons/Camaleão_Logo_SVG.svg";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { Toaster } from "react-hot-toast";
 import { InputField } from "@/components/common/InputField";
-import { resetPasswordSchema, ResetFormData } from "@/schemas/resetPasswordSchema";
+import { resetPasswordSchema } from "@/schemas/resetPasswordSchema";
 import { useResetPassword } from "@/hooks/useResetPassword";
+import { ResetPassFormData } from "@/interfaces/ResetPassFormData";
 
 export function ResetPassword() {
   const { resetPassword, isLoading } = useResetPassword();
   const [showPassword1, setShowPassword1] = useState(false);
   const [showPassword2, setShowPassword2] = useState(false);
+  const [searchParams] = useSearchParams();
+  const urlToken = searchParams.get("token");
+
   const {
     register,
     handleSubmit,
     formState: { errors },
     watch,
-  } = useForm<ResetFormData>({
+  } = useForm<ResetPassFormData>({
     resolver: yupResolver(resetPasswordSchema),
   });
 
@@ -39,8 +43,8 @@ export function ResetPassword() {
     specialChar: /[!@#$%^&*(),.?":{}|<>]/.test(currentPassword),
   };
 
-  const onSubmit = async (data: ResetFormData) => {
-    await resetPassword(data.newPassword);
+  const onSubmit = async (data: ResetPassFormData) => {
+    await resetPassword(data.newPassword, urlToken as string);
   };
 
   return (

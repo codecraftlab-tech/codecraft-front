@@ -9,9 +9,11 @@ export function useResetPassword() {
   const navigate = useNavigate();
   const { loggedInUser } = useContext(AuthContext);
 
-  async function resetPassword(newPassword: string) {
+  async function resetPassword(newPassword: string, urlToken?: string) {
     setIsLoading(true);
-    const token = loggedInUser?.token || JSON.parse(localStorage.getItem("loggedInUser") || "{}")?.token;
+
+    const storedToken = JSON.parse(localStorage.getItem("loggedInUser") || "{}")?.token;
+    const token = urlToken ?? loggedInUser?.token ?? storedToken;
 
     if (!token) {
       toast.error("Token não encontrado.");
@@ -25,7 +27,6 @@ export function useResetPassword() {
     };
 
     try {
-      console.log(payload);
       await api.post("/api/auth/password/reset", payload);
       navigate("/login");
     } catch (error: any) {

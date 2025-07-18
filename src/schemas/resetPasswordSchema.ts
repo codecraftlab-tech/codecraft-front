@@ -16,5 +16,3 @@ export const resetPasswordSchema = yup
       .required("Confirme a senha"),
   })
   .required();
-
-export type ResetFormData = yup.InferType<typeof resetPasswordSchema>;

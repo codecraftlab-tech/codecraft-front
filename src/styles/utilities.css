@@ -44,6 +44,12 @@
   .gradient-reverse {
     background: var(--color-gradient-reverse);
   }
+  .gradient-2 {
+    background: var(--color-gradient-2);
+  }
+  .gradient-2-reverse {
+    background: var(--color-gradient-2-reverse);
+  }
 
   /* Font Sizes e Line Heights */
   .text-heading-1 {
@@ -105,6 +111,13 @@
     background: var(--color-gradient);
   }
   .btn-gradient:hover {
+    filter: brightness(1.1);
+  }
+  .btn-gradient-2 {
+    color: var(--color-white);
+    background: var(--color-gradient-2);
+  }
+  .btn-gradient-2:hover {
     filter: brightness(1.1);
   }
   .btn-white {
