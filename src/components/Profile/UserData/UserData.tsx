@@ -73,8 +73,8 @@ export function UserData({ user }: UserDataProps) {
                 <td className="border-b border-gray-200 text-gray-600">{user?.createdAt ? new Date(user.createdAt).toLocaleDateString("pt-BR") : "Data não disponível"}</td>
               </tr>
               <tr>
-                <td className="border-b border-gray-200  font-bold py-2 whitespace-nowrap">Plano</td>
-                <td className="border-b border-gray-200  text-gray-600">{capitalize(user?.plan)}</td>
+                <td className="border-b border-gray-200 font-bold py-2 whitespace-nowrap">Plano</td>
+                <td className="border-b border-gray-200 text-gray-600">{capitalize(user?.plan)}</td>
               </tr>
               <tr>
                 <td className="font-bold py-2 whitespace-nowrap">Tipo de Conta</td>
