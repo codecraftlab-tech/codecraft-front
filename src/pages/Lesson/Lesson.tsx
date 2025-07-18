@@ -28,7 +28,7 @@ export function Lesson() {
 
         <div className="flex flex-col flex-1 bg-white">
           <div className="flex gap-4 p-4">
-            <button className="cursor-pointer" onClick={() => window.history.back()}>
+            <button className="cursor-pointer" onClick={() => window.history.back()} aria-label="Go back">
               <ArrowLeft size={32} />
             </button>
             <h2 className="font-extrabold font-mono text-heading-3">{"Titulo da lição".toUpperCase()}</h2>

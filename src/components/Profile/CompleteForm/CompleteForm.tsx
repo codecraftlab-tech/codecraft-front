@@ -73,7 +73,7 @@ export function CompleteForm({ user, onUserUpdate, onClose }: CompleteFormProps)
       <div ref={modalRef} className="bg-[#F2F2F2] rounded-xl py-8 px-16 w-full max-w-2xl shadow-lg">
         <div className='flex justify-between items-center'>
           <div>
-            <h2 id="editFormTitle" className="text-2xl font-bold font-mono">
+            <h2 id="completeFormTitle" className="text-2xl font-bold font-mono">
               Complete sua conta
             </h2>
           </div>

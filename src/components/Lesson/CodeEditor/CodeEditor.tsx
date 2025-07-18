@@ -15,15 +15,24 @@ export function CodeEditor() {
     { value: "csharp", label: "C#" },
   ];
 
+  // criar um hook para lidar com a execução do código
   const handleRunCode = async () => {
-    const response = await fetch("/api/run-code", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ code, language }),
-    });
-
-    const data = await response.json();
-    setCode(data.result);
+    try {
+      const response = await fetch("/api/run-code", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code, language }),
+      });
+      if (!response.ok) {
+        throw new Error(`Error: ${response.status} ${response.statusText}`);
+      }
+      const data = await response.json();
+      // alterar o state abaixo caso n queira sobrescrever o código
+      setCode(data.result);
+    } catch (error) {
+      console.error("Failed to run code:", error);
+      alert("An error occurred while running the code. Please try again.");
+    }
   };
 
   return (

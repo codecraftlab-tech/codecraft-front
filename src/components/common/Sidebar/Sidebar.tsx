@@ -21,7 +21,7 @@ export function Sidebar({ user }: UserSideBarProps) {
   const location = useLocation();
   const isDashboard = location.pathname.startsWith("/dashboard");
   const [activeMenu, setActiveMenu] = useState<string | null>(isDashboard ? "dashboard" : null);
-  const userName = user?.name ? user.name.split(" ")[0] : "Aluno";
+  const userName = user?.name?.trim() ? user.name.trim().split(" ")[0] : "Aluno";
   const sidebarRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();

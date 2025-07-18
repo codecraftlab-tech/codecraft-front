@@ -46,6 +46,7 @@ export function LessonPanel() {
     setIsDropdownOpen(false);
   };
 
+  // alterar dps para usar loading vindo do hook
   useEffect(() => {
     setTimeout(() => {
       setLessons(mockLessons);
