@@ -50,7 +50,6 @@ describe("AuthContextComponent", () => {
       user: {
         id: "1",
         email: "teste@email.com",
-        username: "usuarioteste",
         name: "Nome do Usuário",
         cpf: "123.456.789-00",
         phoneNumber: "11999999999",
@@ -58,6 +57,7 @@ describe("AuthContextComponent", () => {
         role: "user",
         plan: "basic",
         createdAt: new Date("2023-01-01T00:00:00Z"),
+        image: "https://example.com/avatar.png",
       },
     };
     localStorage.setItem("loggedInUser", JSON.stringify(mockUser));

@@ -10,7 +10,6 @@ describe("Dashboard", () => {
       user: {
         id: "1",
         name: "Test User",
-        username: "testuser",
         email: "test@example.com",
         cpf: "00000000000",
         phoneNumber: "0000000000",
@@ -18,6 +17,7 @@ describe("Dashboard", () => {
         role: "user",
         plan: "basic",
         createdAt: new Date("2023-01-01T00:00:00Z"),
+        image: "https://example.com/avatar.png",
       },
       loading: false,
       setUser: vi.fn(),
@@ -25,6 +25,7 @@ describe("Dashboard", () => {
       error: null,
       fetchUser: vi.fn().mockResolvedValue(undefined),
       updateUser: vi.fn().mockResolvedValue(undefined),
+      updateProfilePicture: vi.fn().mockResolvedValue(undefined),
     });
 
     render(
