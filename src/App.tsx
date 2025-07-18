@@ -11,7 +11,9 @@ import { ForgotPassword } from "./pages/ForgotPassword";
 import { ResetPassword } from "./pages/ResetPassword";
 import { PrivateRoute } from "@/components/common/PrivateRoute";
 import { DiscoverTrail } from "./pages/DiscoverTrail/DiscoverTrail";
+import { YourTracks } from "./pages/YourTracks/YourTracks";
 import { NotFound } from "./pages/NotFound";
+import { SelectCourse } from "./pages/SelectCourse/SelectCourse";
 
 function App() {
   return (
@@ -42,7 +44,7 @@ function App() {
         </Route>
 
         {/* Rotas privadas com SimpleLayout */}
-        <Route element={< PrivateRoute/>}>
+        <Route element={<PrivateRoute />}>
           <Route path="/dashboard" element={<SimpleLayout />}>
             <Route index element={<Dashboard />} />
           </Route>
@@ -52,7 +54,13 @@ function App() {
           <Route path="/profile" element={<SimpleLayout />}>
             <Route index element={<Profile />} />
           </Route>
-        </Route>
+          <Route path="/yourtracks" element={<SimpleLayout />}>
+            <Route index element={<YourTracks />} />
+          </Route>
+          <Route path="/selectcourse" element={<SimpleLayout />}>
+            <Route index element={<SelectCourse />} />
+          </Route>
+          </Route>
       </Routes>
     </>
   );
