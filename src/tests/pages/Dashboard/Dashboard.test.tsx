@@ -1,10 +1,33 @@
 import { render, screen } from "@testing-library/react";
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, vi, expect, beforeEach } from "vitest";
 import { Dashboard } from "@/pages/Dashboard";
 import { MemoryRouter } from "react-router-dom";
+import * as useUserHook from "@/hooks/useUser";
 
 describe("Dashboard", () => {
   beforeEach(() => {
+    vi.spyOn(useUserHook, "useUser").mockReturnValue({
+      user: {
+        id: "1",
+        name: "Test User",
+        email: "test@example.com",
+        cpf: "00000000000",
+        phoneNumber: "0000000000",
+        birthDate: "2000-01-01",
+        role: "user",
+        plan: "basic",
+        createdAt: new Date("2023-01-01T00:00:00Z"),
+        image: "https://example.com/avatar.png",
+      },
+      loading: false,
+      setUser: vi.fn(),
+      setLoading: vi.fn(),
+      error: null,
+      fetchUser: vi.fn().mockResolvedValue(undefined),
+      updateUser: vi.fn().mockResolvedValue(undefined),
+      updateProfilePicture: vi.fn().mockResolvedValue(undefined),
+    });
+
     render(
       <MemoryRouter initialEntries={["/dashboard"]}>
         <Dashboard />

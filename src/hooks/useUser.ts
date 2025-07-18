@@ -41,20 +41,49 @@ export function useUser() {
     setLoading(true);
     setError(null);
 
-    const payload = {
-      ...data,
-      cpf: data.cpf?.replace(/\D/g, ""),
-      dateOfBirth: data.dateOfBirth ? new Date(data.dateOfBirth).toISOString() : undefined,
-    };
+    const payload: any = { ...data };
+
+    if (data.cpf) {
+      payload.cpf = data.cpf.replace(/\D/g, "");
+    }
+
+    if (data.birthDate) {
+      payload.birthDate = new Date(data.birthDate).toISOString();
+    }
 
     console.log("Atualizando usuário com payload:", payload);
     try {
       const response = await api.patch<User>("/api/update/data", payload);
       setUser(response.data);
+      toast.success("Usuário atualizado com sucesso!");
       return response.data;
     } catch (err: any) {
       console.error(err);
-      toast.error(err.response?.data?.message || "Erro ao atualizar usuário");
+      toast.error(err.response?.data || "Erro ao atualizar usuário");
+      throw err;
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function updateProfilePicture(file: File) {
+    const formData = new FormData();
+    formData.append("image", file);
+
+    try {
+      setLoading(true);
+      const response = await api.post("/api/update/profile-picture", formData, {
+        headers: {
+          "Content-Type": "multipart/form-data",
+        },
+      });
+
+      toast.success("Foto de perfil atualizada com sucesso!");
+      await fetchUser();
+      return response.data;
+    } catch (err: any) {
+      console.error(err);
+      toast.error(err.response?.data?.message || "Erro ao atualizar foto de perfil");
       throw err;
     } finally {
       setLoading(false);
@@ -65,5 +94,5 @@ export function useUser() {
     fetchUser();
   }, []);
 
-  return { user, setUser, loading, setLoading, error, fetchUser, updateUser };
+  return { user, setUser, loading, setLoading, error, fetchUser, updateUser, updateProfilePicture };
 }

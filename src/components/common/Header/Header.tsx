@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import logo from "../../../assets/icons/LOGO_SVG.svg";
+import logo from "@/assets/icons/LOGO_SVG.svg";
 import { Button } from "../Button";
 
 export function Header() {

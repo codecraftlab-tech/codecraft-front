@@ -14,6 +14,7 @@ import { DiscoverTrail } from "./pages/DiscoverTrail/DiscoverTrail";
 import { YourTracks } from "./pages/YourTracks/YourTracks";
 import { NotFound } from "./pages/NotFound";
 import { SelectCourse } from "./pages/SelectCourse/SelectCourse";
+import { Lesson } from "./pages/Lesson";
 
 function App() {
   return (
@@ -60,6 +61,9 @@ function App() {
           <Route path="/selectcourse" element={<SimpleLayout />}>
             <Route index element={<SelectCourse />} />
           </Route>
+          </Route>
+          <Route path="/lesson" element={<SimpleLayout />}>
+            <Route index element={<Lesson />} />
           </Route>
       </Routes>
     </>

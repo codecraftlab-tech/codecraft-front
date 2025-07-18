@@ -28,6 +28,17 @@ describe("AuthContextComponent", () => {
     vi.restoreAllMocks();
   });
 
+  function normalizeUserDates(user: LoggedInUser | null): LoggedInUser | null {
+    if (!user) return null;
+    return {
+      ...user,
+      user: {
+        ...user.user,
+        createdAt: user.user.createdAt && !(user.user.createdAt instanceof Date) ? new Date(user.user.createdAt) : user.user.createdAt,
+      },
+    };
+  }
+
   it("Deve iniciar com loggedInUser como null se não houver dados no localStorage", () => {
     renderWithConsumer();
     expect(receivedUser).toBe(null);
@@ -39,17 +50,20 @@ describe("AuthContextComponent", () => {
       user: {
         id: "1",
         email: "teste@email.com",
-        username: "usuarioteste",
         name: "Nome do Usuário",
         cpf: "123.456.789-00",
         phoneNumber: "11999999999",
-        dateOfBirth: "2000-01-01",
+        birthDate: "2000-01-01",
+        role: "user",
+        plan: "basic",
+        createdAt: new Date("2023-01-01T00:00:00Z"),
+        image: "https://example.com/avatar.png",
       },
     };
     localStorage.setItem("loggedInUser", JSON.stringify(mockUser));
 
     renderWithConsumer();
-    expect(receivedUser).toEqual(mockUser);
+    expect(normalizeUserDates(receivedUser)).toEqual(mockUser);
   });
 
   it("Deve setar loggedInUser como null se localStorage tiver JSON inválido", () => {

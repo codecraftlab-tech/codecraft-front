@@ -1,7 +1,7 @@
 import Particles, { initParticlesEngine } from "@tsparticles/react";
 import { useEffect, useMemo, useState } from "react";
 import { loadSlim } from "@tsparticles/slim";
-import bgImage from "@/assets/images/particles-bg.jpg";
+import bgImage from "@/assets/images/particles-bg.png";
 
 export function ParticlesBackground({ id, backgroundImage }) {
   const [init, setInit] = useState(false);

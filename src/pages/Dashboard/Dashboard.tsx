@@ -1,6 +1,6 @@
 import { SearchBar } from "@/components/common/SearchBar";
 import { Sidebar } from "@/components/common/Sidebar/Sidebar";
-import bgImage from "@/assets/images/particles-bg.jpg";
+import bgImage from "@/assets/images/particles-bg.png";
 import { VerticalProgressBar } from "@/components/Dashboard/VerticalProgressBar/VerticalProgressBar";
 import { DailyLogin } from "@/components/Dashboard/DailyLogin";
 import { DailyMissions } from "@/components/Dashboard/DailyMissions";
@@ -26,7 +26,7 @@ export function Dashboard() {
       }}
     >
       <div className="shadow-md fixed h-full">
-        <Sidebar />
+        <Sidebar user={user} />
       </div>
 
       <div className="flex-1 ml-115 px-6">
