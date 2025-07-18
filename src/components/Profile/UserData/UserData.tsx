@@ -2,13 +2,28 @@ import { Button } from "@/components/common/Button";
 import codeCoin from "@/assets/icons/code-coin.png";
 import avatar from "@/assets/icons/UserIcon.png";
 import { User } from "@/interfaces/User";
-import { capitalize } from '@/utils/format';
+import { capitalize } from "@/utils/format";
+import { useUser } from "@/hooks/useUser";
+import { ChangeEvent, useRef } from "react";
 
 interface UserDataProps {
   user: User | null;
 }
 
 export function UserData({ user }: UserDataProps) {
+  const { updateProfilePicture } = useUser();
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const handleFileChange = async (e: ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files && e.target.files[0]) {
+      await updateProfilePicture(e.target.files[0]);
+    }
+  };
+
+  const triggerFileSelect = () => {
+    fileInputRef.current?.click();
+  };
+
   return (
     <>
       <div className="bg-white rounded-lg p-6 w-full">
@@ -29,7 +44,7 @@ export function UserData({ user }: UserDataProps) {
 
         <div className="flex items-center gap-4 mb-4 pl-5">
           <div className="w-46 h-46 rounded-full overflow-hidden bg-blue-100 flex items-center justify-center">
-            <img src={avatar} alt="avatar do usuário" className="w-full" />
+            <img src={user?.image || avatar} alt="avatar do usuário" className="w-full" />
           </div>
           <div>
             <h3 className="text-heading-3 font-mono font-bold">{user?.name ? user.name.split(" ")[0] : "Aluno"}</h3>
@@ -40,9 +55,10 @@ export function UserData({ user }: UserDataProps) {
           </div>
         </div>
         <div className="pl-5">
-          <Button btn="btn" btnType="btn-gradient" font="font-mono" text="text-large" type="submit" style={{ padding: "14px 28px", marginBottom: "50px" }}>
+          <Button btn="btn" btnType="btn-gradient" font="font-mono" text="text-large" type="button" style={{ padding: "14px 28px", marginBottom: "50px" }} onClick={triggerFileSelect}>
             Alterar foto
           </Button>
+          <input type="file" accept="image/*" ref={fileInputRef} className="hidden" onChange={handleFileChange} />
         </div>
 
         <div className="bg-gray-100 p-6 rounded-lg text-heading-6 font-mono mt-6 overflow-x-auto">

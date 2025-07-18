@@ -1,6 +1,5 @@
 export interface User {
   id: string;
-  username: string;
   name: string;
   email: string;
   cpf: string;
@@ -9,4 +8,5 @@ export interface User {
   role: string;
   plan: string;
   createdAt: Date;
+  image?: string;
 }

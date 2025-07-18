@@ -66,9 +66,33 @@ export function useUser() {
     }
   }
 
+  async function updateProfilePicture(file: File) {
+    const formData = new FormData();
+    formData.append("image", file);
+
+    try {
+      setLoading(true);
+      const response = await api.post("/api/update/profile-picture", formData, {
+        headers: {
+          "Content-Type": "multipart/form-data",
+        },
+      });
+
+      toast.success("Foto de perfil atualizada com sucesso!");
+      await fetchUser();
+      return response.data;
+    } catch (err: any) {
+      console.error(err);
+      toast.error(err.response?.data?.message || "Erro ao atualizar foto de perfil");
+      throw err;
+    } finally {
+      setLoading(false);
+    }
+  }
+
   useEffect(() => {
     fetchUser();
   }, []);
 
-  return { user, setUser, loading, setLoading, error, fetchUser, updateUser };
+  return { user, setUser, loading, setLoading, error, fetchUser, updateUser, updateProfilePicture };
 }

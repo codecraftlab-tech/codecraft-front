@@ -11,7 +11,7 @@ export function useResetPassword() {
 
   async function resetPassword(newPassword: string, urlToken?: string) {
     setIsLoading(true);
-    
+
     const storedToken = JSON.parse(localStorage.getItem("loggedInUser") || "{}")?.token;
     const token = urlToken ?? loggedInUser?.token ?? storedToken;
 
@@ -27,7 +27,6 @@ export function useResetPassword() {
     };
 
     try {
-      console.log(payload);
       await api.post("/api/auth/password/reset", payload);
       navigate("/login");
     } catch (error: any) {
