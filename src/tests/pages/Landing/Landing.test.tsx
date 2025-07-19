@@ -6,7 +6,6 @@ import { Landing } from "@/pages/Landing";
 
 beforeAll(() => {
   class IntersectionObserverMock {
-    constructor() {}
     observe() {}
     unobserve() {}
     disconnect() {}
