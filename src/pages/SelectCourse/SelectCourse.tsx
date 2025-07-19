@@ -1,9 +1,9 @@
 import React from "react";
-
 import { SearchBar } from "@/components/common/SearchBar";
 import { Sidebar } from "@/components/common/Sidebar/Sidebar";
-import bgImage from "@/assets/images/particles-bg.jpg";
+import bgImage from "@/assets/images/particles-bg.png";
 import CubeIcon from "@/assets/icons/cuboemprogresso.svg";
+import { useUser } from "@/hooks/useUser";
 
 interface Course {
   title: string;
@@ -19,10 +19,7 @@ function CourseCard({ title, img }: Course) {
           background: "linear-gradient(90deg, #F27B13, #39BFA7, #1F64BF)",
         }}
       >
-        <div
-          className="rounded-[12px] px-4 py-2"
-          style={{ backgroundColor: "rgba(242, 242, 242, 0.9)" }}
-        >
+        <div className="rounded-[12px] px-4 py-2" style={{ backgroundColor: "rgba(242, 242, 242, 0.9)" }}>
           <p className="text-black text-base font-medium">{title}</p>
         </div>
       </div>
@@ -35,6 +32,8 @@ function CourseCard({ title, img }: Course) {
 }
 
 export function SelectCourse() {
+  const { user } = useUser();
+
   const courses: Course[] = [
     { title: "Curso de React", img: CubeIcon },
     { title: "Curso de Angular", img: CubeIcon },
@@ -43,12 +42,9 @@ export function SelectCourse() {
   ];
 
   return (
-    <div
-      className="min-h-screen flex bg-cover bg-center"
-      style={{ backgroundImage: `url(${bgImage})` }}
-    >
+    <div className="min-h-screen flex bg-cover bg-center" style={{ backgroundImage: `url(${bgImage})` }}>
       <div className="shadow-md fixed h-full">
-        <Sidebar />
+        <Sidebar user={user} />
       </div>
 
       <div className="flex-1 ml-35 px-6">
@@ -66,9 +62,7 @@ export function SelectCourse() {
           {courses.map((course, i) => (
             <React.Fragment key={course.title}>
               <CourseCard title={course.title} img={course.img} />
-              {i < courses.length - 1 && (
-                <div className="border-b border-white opacity-50 w-[40px] h-0 mt-[20px]" />
-              )}
+              {i < courses.length - 1 && <div className="border-b border-white opacity-50 w-[40px] h-0 mt-[20px]" />}
             </React.Fragment>
           ))}
         </div>

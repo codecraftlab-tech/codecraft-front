@@ -1,28 +1,29 @@
 import { render, screen } from "@testing-library/react";
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, beforeAll } from "vitest";
 import "@testing-library/jest-dom/vitest";
-import { WelcomeBanner } from "@/components/Landing/WelcomeBanner";
-import { WhoIsItFor } from "@/components/Landing/WhoIsItFor";
-import { Tracks } from "@/components/Landing/Tracks";
-import { AboutUs } from "@/components/Landing/AboutUs";
-import { FeedBack } from "@/components/Landing/FeedBack";
-import { Faq } from "@/components/Landing/Faq";
-import { BecomeTutor } from "@/components/Landing/BecomeTutor/BecomeTutor_";
-import { CallToAction } from "@/components/Landing/CallToAction";
+import { MemoryRouter } from "react-router-dom";
+import { Landing } from "@/pages/Landing";
+
+beforeAll(() => {
+  class IntersectionObserverMock {
+    constructor() {}
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+    takeRecords() {
+      return [];
+    }
+  }
+
+  global.IntersectionObserver = IntersectionObserverMock as unknown as typeof IntersectionObserver;
+});
 
 describe("Landing", () => {
   it("Deve renderizar todos os componentes da página Landing", () => {
     render(
-      <>
-        <WelcomeBanner />
-        <WhoIsItFor />
-        <Tracks />
-        <AboutUs />
-        <FeedBack />
-        <BecomeTutor />
-        <Faq />
-        <CallToAction />
-      </>
+      <MemoryRouter>
+        <Landing />
+      </MemoryRouter>
     );
 
     expect(screen.getByTestId("app-welcomebanner")).toBeInTheDocument();
