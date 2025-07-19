@@ -1,5 +1,6 @@
 import { Button } from "@/components/common/Button";
 import mascote from "../../../assets/images/MASCOTE.png";
+import { Link } from 'react-router-dom';
 
 export function WelcomeBanner() {
   return (
@@ -19,7 +20,7 @@ export function WelcomeBanner() {
             Desenvolva habilidades reais com trilhas adaptativas, desafios
             interativos e mentoria especializada.
           </p>
-          <div>
+          <Link to="/signup" className="mt-4">
             <Button
               btn="btn"
               btnType="btn-gradient"
@@ -28,7 +29,7 @@ export function WelcomeBanner() {
             >
               Experimente gratuitamente
             </Button>
-          </div>
+          </Link>
         </div>
 
         <div className="hidden md:flex">

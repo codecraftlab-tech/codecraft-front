@@ -1,17 +1,17 @@
 import { SearchBar } from "@/components/common/SearchBar";
 import { Button } from "@/components/common/Button";
 import { Sidebar } from "@/components/common/Sidebar/Sidebar";
-import bgImage from "@/assets/images/particles-bg.jpg";
+import bgImage from "@/assets/images/particles-bg.png";
 import livrosCamaleao from "@/assets/icons/livros-camaleao-SVG.svg";
 import pythonIcon from "@/assets/icons/python.svg";
 import cuboapagado from "@/assets/icons/cuboapagado.png";
 import unityIcon from "@/assets/icons/unity.png";
 import cssicon from "@/assets/icons/CSS2.png";
 import { ArrowUp } from "lucide-react";
+import { useUser } from "@/hooks/useUser";
 
 export function YourTracks() {
- 
-
+  const { user } = useUser();
 
   const handleLogOut = () => {
     console.log("continuar clicado");
@@ -30,8 +30,8 @@ export function YourTracks() {
 
   return (
     <div className="min-h-screen flex bg-cover bg-center" style={{ backgroundImage: `url(${bgImage})` }}>
-      <div className="shadow-md fixed h-full">
-        <Sidebar />
+      <div className="shadow-md fixed h-full z-10">
+        <Sidebar user={user} />
       </div>
 
       <div className="flex-1 ml-35 px-6">
@@ -44,9 +44,7 @@ export function YourTracks() {
         <div className="flex justify-center">
           <div className="bg-[#F2F2F2] h-[15vh] w-full max-w-[100%] rounded-[10px] px-8 py-4 flex flex-col justify-center">
             <h2 className="text-3xl font-bold text-black font-mono">Trilhas</h2>
-            <p className="text-base text-gray-700 mt-2 font-inter">
-              Acompanhe aqui suas trilhas de estudos e avance no seu aprendizado de forma organizada!
-            </p>
+            <p className="text-base text-gray-700 mt-2 font-inter">Acompanhe aqui suas trilhas de estudos e avance no seu aprendizado de forma organizada!</p>
           </div>
         </div>
 
@@ -55,10 +53,7 @@ export function YourTracks() {
             <h3 className="text-white text-3xl font-bold text-center font-mono mb-4">Suas trilhas ativas</h3>
 
             <div className="relative w-full flex items-center justify-center">
-              <button
-                className="absolute left-[40px] p-3 rounded-full text-white shadow-md transition-all transform hover:scale-110"
-                style={{ backgroundImage: "linear-gradient(90deg, #1f64bf, #39bfa7)" }}
-              >
+              <button className="absolute left-[40px] p-3 rounded-full text-white shadow-md transition-all transform hover:scale-110" style={{ backgroundImage: "linear-gradient(90deg, #1f64bf, #39bfa7)" }}>
                 <ArrowUp className="w-6 h-6 transform rotate-[270deg]" />
               </button>
 
@@ -80,15 +75,7 @@ export function YourTracks() {
                       <p className="text-white font-inter mb-6" style={{ fontSize: 16 }}>
                         progresso: {trail.progresso}
                       </p>
-                      <Button
-                        btn="btn"
-                        btnType="btn-gradient"
-                        font="font-mono"
-                        text="text-small"
-                        className="w-[50%] py-1 text-xs"
-                        type="button"
-                        onClick={handleLogOut}
-                      >
+                      <Button btn="btn" btnType="btn-gradient" font="font-mono" text="text-small" className="w-[50%] py-1 text-xs" type="button" onClick={handleLogOut}>
                         Continuar
                       </Button>
                     </div>
@@ -96,21 +83,14 @@ export function YourTracks() {
                 ))}
               </div>
 
-              <button
-                className="absolute right-[40px] p-3 rounded-full text-white shadow-md transition-all transform hover:scale-110"
-                style={{ backgroundImage: "linear-gradient(90deg, #39BFA7, #F27B13)" }}
-              >
+              <button className="absolute right-[40px] p-3 rounded-full text-white shadow-md transition-all transform hover:scale-110" style={{ backgroundImage: "linear-gradient(90deg, #39BFA7, #F27B13)" }}>
                 <ArrowUp className="w-6 h-6 transform rotate-90" />
               </button>
             </div>
 
             <div className="mt-12 mb-20">
               <h3 className="text-white text-3xl font-bold font-mono mb-2 text-left">Novas trilhas para você!</h3>
-              <span
-                className="text-[#F27B13] underline text-sm cursor-pointer mb-6 font-inter block text-left"
-                role="button"
-                tabIndex={0}
-              >
+              <span className="text-[#F27B13] underline text-sm cursor-pointer mb-6 font-inter block text-left" role="button" tabIndex={0}>
                 Ver todos
               </span>
 
@@ -154,15 +134,9 @@ export function YourTracks() {
                   <span className="text-sm text-gray-600">48h</span>
                 </div>
               </div>
-              <div className="bg-white rounded-xl h-32 shadow-md flex items-center px-4 gap-4 justify-center text-gray-600 font-mono text-sm">
-                inscreva-se em mais cursos
-              </div>
-              <div className="bg-white rounded-xl h-32 shadow-md flex items-center px-4 gap-4 justify-center text-gray-600 font-mono text-sm">
-                inscreva-se em mais cursos
-              </div>
-              <div className="bg-white rounded-xl h-32 shadow-md flex items-center px-4 gap-4 justify-center text-gray-600 font-mono text-sm">
-                inscreva-se em mais cursos
-              </div>
+              <div className="bg-white rounded-xl h-32 shadow-md flex items-center px-4 gap-4 justify-center text-gray-600 font-mono text-sm">inscreva-se em mais cursos</div>
+              <div className="bg-white rounded-xl h-32 shadow-md flex items-center px-4 gap-4 justify-center text-gray-600 font-mono text-sm">inscreva-se em mais cursos</div>
+              <div className="bg-white rounded-xl h-32 shadow-md flex items-center px-4 gap-4 justify-center text-gray-600 font-mono text-sm">inscreva-se em mais cursos</div>
             </div>
 
             <div className="mt-17 mb-20">
