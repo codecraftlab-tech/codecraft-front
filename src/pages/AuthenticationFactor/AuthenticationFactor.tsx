@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import logo from "@/assets/icons/Camaleão_Logo_SVG.svg";
 import { Header } from "@/components/common/Header";
 import { useForm } from "react-hook-form";
@@ -11,6 +11,8 @@ import { useAuthCode } from "@/hooks/useAuthCode";
 export function AuthenticationFactor() {
   const [trustedDevice, setTrustedDevice] = useState(false);
   const { verifyCode, isButtonDisabled, countdown, setCountdown, setIsButtonDisabled } = useAuthCode();
+  const [searchParams] = useSearchParams();
+  const origin = searchParams.get("origin");
 
   const {
     handleSubmit,
@@ -60,7 +62,7 @@ export function AuthenticationFactor() {
   };
 
   const onSubmit = async (data: CodeAuth) => {
-    await verifyCode(data);
+    await verifyCode(data, origin);
   };
 
   useEffect(() => {
