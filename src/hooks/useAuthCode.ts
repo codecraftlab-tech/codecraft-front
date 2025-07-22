@@ -19,6 +19,7 @@ export function useAuthCode() {
 
       const response = await api.post<LoggedInUser>("/api/auth/verify-code", {
         code: data.code,
+        isTrusted: data.isTrusted ?? false,
       });
 
       if (!response.data?.token) {

@@ -62,7 +62,7 @@ export function AuthenticationFactor() {
   };
 
   const onSubmit = async (data: CodeAuth) => {
-    await verifyCode(data, origin);
+    await verifyCode({ ...data, isTrusted: trustedDevice }, origin);
   };
 
   useEffect(() => {
@@ -107,16 +107,19 @@ export function AuthenticationFactor() {
               </div>
             </form>
             {errors.code && <p className="text-red-600 text-center text-sm font-inter">{errors.code.message}</p>}
-            <div className="relative group flex items-center mt-2 cursor-pointer" onClick={() => setTrustedDevice(!trustedDevice)}>
-              <div className="w-[25px] h-[25px] rounded-full border-2 border-gray-300 bg-white flex items-center justify-center">
-                {trustedDevice && (
-                  <svg className="w-4 h-4 text-green-600" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
-                )}
-              </div>
-              <p className="text-[14px] text-[#353535] ml-3 text-left -font-inter">Este é um dispositivo confiável</p>
-              <div className=" -font-inter absolute left-0 -bottom-[110px] w-[170px] h-[100px] p-2 bg-[#E9EDF2] rounded-[5px] shadow-lg opacity-0 group-hover:opacity-100 transition-opacity z-10 text-[12px] text-[#353535] leading-[16px]">Marcando esta opção, você não precisará inserir o código neste dispositivo nas próximas vezes. Não use em dispositivos públicos.</div>
+            <div className="relative group flex items-center mt-2 cursor-pointer">
+              <input type="checkbox" id="trustedDevice" checked={trustedDevice} onChange={() => setTrustedDevice(!trustedDevice)} className="hidden" />
+              <label htmlFor="trustedDevice" className="flex items-center cursor-pointer">
+                <div className="w-[25px] h-[25px] rounded-full border-2 border-gray-300 bg-white flex items-center justify-center" aria-checked={trustedDevice} role="checkbox">
+                  {trustedDevice && (
+                    <svg className="w-4 h-4 text-green-600" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                  )}
+                </div>
+                <span className="text-[14px] text-[#353535] ml-3 text-left -font-inter">Este é um dispositivo confiável</span>
+              </label>
+              <div className="-font-inter absolute left-0 -bottom-[110px] w-[170px] h-[100px] p-2 bg-[#E9EDF2] rounded-[5px] shadow-lg opacity-0 group-hover:opacity-100 transition-opacity z-10 text-[12px] text-[#353535] leading-[16px]">Marcando esta opção, você não precisará inserir o código neste dispositivo nas próximas vezes. Não use em dispositivos públicos.</div>
             </div>
             <div className="flex justify-center items-center w-full mt-2">
               <Link to="/NewPassword">
