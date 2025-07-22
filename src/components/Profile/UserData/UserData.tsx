@@ -1,17 +1,12 @@
 import { Button } from "@/components/common/Button";
 import codeCoin from "@/assets/icons/code-coin.png";
 import avatar from "@/assets/icons/UserIcon.png";
-import { User } from "@/interfaces/User";
 import { capitalize } from "@/utils/format";
 import { useUser } from "@/hooks/useUser";
 import { ChangeEvent, useRef } from "react";
 
-interface UserDataProps {
-  user: User | null;
-}
-
-export function UserData({ user }: UserDataProps) {
-  const { updateProfilePicture } = useUser();
+export function UserData() {
+  const { user, updateProfilePicture } = useUser();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleFileChange = async (e: ChangeEvent<HTMLInputElement>) => {
@@ -23,6 +18,8 @@ export function UserData({ user }: UserDataProps) {
   const triggerFileSelect = () => {
     fileInputRef.current?.click();
   };
+
+  if (!user) return <p>Carregando perfil...</p>;
 
   return (
     <>

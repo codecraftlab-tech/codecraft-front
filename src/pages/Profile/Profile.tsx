@@ -97,7 +97,7 @@ export function Profile() {
           </div>
         </header>
         <div className="max-h-screen grid grid-cols-2 gap-10">
-          <UserData user={user} />
+          <UserData />
           <div className="flex-1 just">
             <div className="flex justify-between items-center mb-6">
               <div>
