@@ -5,9 +5,11 @@ import { LessonPanel } from "@/components/Lesson/LessonPanel";
 import { CodeEditor } from "@/components/Lesson/CodeEditor";
 import { ArrowLeft } from "lucide-react";
 import { useUser } from "@/hooks/useUser";
+import { useUnit } from "@/hooks/useUnit";
 
 export function Lesson() {
   const { user, loading } = useUser();
+  const { unit } = useUnit("550e8400-e29b-41d4-a716-446655440011");
 
   return loading ? (
     <div>
@@ -31,7 +33,7 @@ export function Lesson() {
             <button className="cursor-pointer" onClick={() => window.history.back()} aria-label="Go back">
               <ArrowLeft size={32} />
             </button>
-            <h2 className="font-extrabold font-mono text-heading-3">{"Titulo da lição".toUpperCase()}</h2>
+            <h2 className="font-extrabold font-mono text-heading-3">{unit?.title.toUpperCase()}</h2>
           </div>
           <div className="flex flex-1 gap-6 bg-gray-200">
             <div className="w-3/5 h-full">
