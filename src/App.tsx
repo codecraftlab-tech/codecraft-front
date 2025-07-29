@@ -10,7 +10,7 @@ import { Profile } from "./pages/Profile";
 import { ForgotPassword } from "./pages/ForgotPassword";
 import { ResetPassword } from "./pages/ResetPassword";
 import { PrivateRoute } from "@/components/common/PrivateRoute";
-import { DiscoverTrail } from "./pages/DiscoverTrail/DiscoverTrail";
+import { DiscoverTracks } from "./pages/DiscoverTracks/DiscoverTracks";
 import { YourTracks } from "./pages/YourTracks/YourTracks";
 import { NotFound } from "./pages/NotFound";
 import { SelectCourse } from "./pages/SelectCourse/SelectCourse";
@@ -40,6 +40,9 @@ function App() {
         <Route path="/forgot-password" element={<SimpleLayout />}>
           <Route index element={<ForgotPassword />} />
         </Route>
+        <Route path="/lesson" element={<SimpleLayout />}>
+            <Route index element={<Lesson />} />
+          </Route>
         <Route path="/reset-password" element={<SimpleLayout />}>
           <Route index element={<ResetPassword />} />
         </Route>
@@ -50,7 +53,7 @@ function App() {
             <Route index element={<Dashboard />} />
           </Route>
           <Route path="/discovertrail" element={<SimpleLayout />}>
-            <Route index element={<DiscoverTrail />} />
+            <Route index element={<DiscoverTracks />} />
           </Route>
           <Route path="/profile" element={<SimpleLayout />}>
             <Route index element={<Profile />} />
@@ -61,9 +64,6 @@ function App() {
           <Route path="/selectcourse" element={<SimpleLayout />}>
             <Route index element={<SelectCourse />} />
           </Route>
-          </Route>
-          <Route path="/lesson" element={<SimpleLayout />}>
-            <Route index element={<Lesson />} />
           </Route>
       </Routes>
     </>

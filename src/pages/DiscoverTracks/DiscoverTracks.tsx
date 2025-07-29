@@ -1,12 +1,13 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { SearchBar } from "@/components/common/SearchBar";
 import { Sidebar } from "@/components/common/Sidebar/Sidebar";
 import bgImage from "@/assets/images/particles-bg.png";
-import livrosCamaleao from "@/assets/icons/livros-camaleao.png";
+import livrosCamaleao from "@/assets/icons/livros-camaleao-SVG.svg";
 import { ArrowUp } from "lucide-react";
 import { useUser } from "@/hooks/useUser";
 
-export function DiscoverTrail() {
+export function DiscoverTracks() {
   const { user } = useUser();
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
@@ -16,7 +17,7 @@ export function DiscoverTrail() {
 
   const trails = [
     { name: "Trilha Front-end", img: livrosCamaleao },
-    { name: "Trilha Back-end", img: livrosCamaleao },
+    { name: "Trilha Back-end", img: livrosCamaleao, link: "/selectcourse" },
     { name: "Trilha Mobile", img: livrosCamaleao },
   ];
 
@@ -50,7 +51,8 @@ export function DiscoverTrail() {
 
             {trails.map((trail, index) => {
               const isSelected = selectedIndex === index;
-              return (
+
+              const card = (
                 <div
                   key={index}
                   className={`w-76 h-96 rounded-xl p-[2px] cursor-pointer transition-all`}
@@ -61,11 +63,22 @@ export function DiscoverTrail() {
                 >
                   <div className="flex flex-col items-center justify-between w-full h-full bg-[#F2F2F2] rounded-[10px] py-8 px-4">
                     <img src={trail.img} alt={trail.name} className="w-56 h-56 object-contain" />
-                    <p className={`text-xl font-semibold font-mono transition-colors ${isSelected ? "text-[#39BFA7]" : "text-black"}`}>{trail.name}</p>
+                    <p className={`text-xl font-semibold font-mono transition-colors ${isSelected ? "text-[#39BFA7]" : "text-black"}`}>
+                      {trail.name}
+                    </p>
                   </div>
                 </div>
               );
+
+              return trail.link ? (
+                <Link key={index} to={trail.link}>
+                  {card}
+                </Link>
+              ) : (
+                card
+              );
             })}
+
             <button
               className="p-3 rounded-full text-white shadow-md transition-all duration-300 transform cursor-pointer hover:scale-110"
               aria-label="Próximo"
@@ -76,9 +89,13 @@ export function DiscoverTrail() {
               <ArrowUp className="w-5 h-5 transform rotate-90" />
             </button>
           </div>
+
           <div className="mt-16 flex justify-center px-6 w-full">
             <div className="bg-[#F2F2F2] rounded-[15px] w-full max-w-5xl p-6 text-center">
-              <p className="text-base text-black font-mono font-bold leading-relaxed">Aprenda a criar interfaces modernas e interativas para a web. Nesta trilha, você vai dominar HTML, CSS e JavaScript, além de explorar bibliotecas como React para construir sites responsivos, acessíveis e dinâmicos.</p>
+              <p className="text-base text-black font-mono font-bold leading-relaxed">
+                Aprenda a criar interfaces modernas e interativas para a web. Nesta trilha, você vai dominar HTML, CSS e JavaScript,
+                além de explorar bibliotecas como React para construir sites responsivos, acessíveis e dinâmicos.
+              </p>
             </div>
           </div>
         </div>
