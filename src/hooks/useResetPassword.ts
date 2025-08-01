@@ -1,34 +1,33 @@
-import { useState, useContext } from "react";
-import { useNavigate } from "react-router-dom";
+import { useState } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import toast from "react-hot-toast";
 import { api } from "@/services/api";
-import { AuthContext } from "@/contexts/AuthContext";
 
 export function useResetPassword() {
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
-  const { loggedInUser } = useContext(AuthContext);
+  const [searchParams] = useSearchParams();
 
-  async function resetPassword(newPassword: string, urlToken?: string) {
+  async function resetPassword(newPassword: string, confirmPassword: string) {
     setIsLoading(true);
-
-    const storedToken = JSON.parse(localStorage.getItem("loggedInUser") || "{}")?.token;
-    const token = urlToken ?? loggedInUser?.token ?? storedToken;
-
-    if (!token) {
-      toast.error("Token não encontrado.");
-      setIsLoading(false);
-      return;
-    }
-
-    const payload = {
-      token,
-      newPassword,
-    };
+    const urlToken = searchParams.get("token");
 
     try {
-      await api.post("/api/auth/password/reset", payload);
-      navigate("/login");
+      if (urlToken) {
+        await api.post("/api/auth/password/reset", {
+          token: urlToken,
+          newPassword,
+        });
+        toast.success("Senha redefinida com sucesso!");
+        navigate("/login");
+      } else {
+        await api.patch("/api/update/password", {
+          newPassword,
+          newPasswordConfirmation: confirmPassword,
+        });
+        toast.success("Senha atualizada com sucesso!");
+        navigate("/profile");
+      }
     } catch (error: any) {
       console.error(error);
       toast.error(error.response?.data?.message || "Erro ao redefinir senha");

@@ -6,6 +6,19 @@ import { AuthContext } from "@/contexts/AuthContext";
 import { api } from "@/services/api";
 import toast from "react-hot-toast";
 
+const mockNavigate = vi.fn();
+
+vi.mock("react-router-dom", async () => {
+  const actual = await vi.importActual<typeof import("react-router-dom")>("react-router-dom");
+
+  return {
+    __esModule: true,
+    ...actual,
+    useSearchParams: () => [new URLSearchParams("token=fake-token")] as any,
+    useNavigate: () => mockNavigate,
+  };
+});
+
 vi.mock("react-hot-toast", async () => {
   const actual = await vi.importActual<typeof import("react-hot-toast")>("react-hot-toast");
 
@@ -102,6 +115,9 @@ describe("ResetPassword", () => {
         token: "fake-token",
         newPassword: "SenhaValida1!",
       });
+
+      expect(toast.success).toHaveBeenCalledWith("Senha redefinida com sucesso!");
+      expect(mockNavigate).toHaveBeenCalledWith("/login");
     });
   });
 

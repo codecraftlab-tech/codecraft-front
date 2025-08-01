@@ -12,7 +12,7 @@ export function useSignup() {
     setIsLoading(true);
     try {
       await api.post("/api/users/register", data);
-      navigate("/verify-code");
+      navigate("/verify-code?origin=signup");
     } catch (error) {
       console.error(error);
       toast.error("Erro ao cadastrar! Tente novamente.");
