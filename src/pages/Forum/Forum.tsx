@@ -54,7 +54,7 @@ export function Forum() {
       className="min-h-screen flex bg-cover bg-center"
       style={{ backgroundImage: `url(${bgImage})` }}
     >
-      <div className="shadow-md fixed h-full">
+      <div className="shadow-md fixed h-full z-20">
         <Sidebar user={user} />
       </div>
 
