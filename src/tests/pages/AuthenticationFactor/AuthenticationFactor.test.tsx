@@ -22,7 +22,13 @@ const setLoggedInUserMock = vi.fn();
 
 const renderWithContext = () =>
   render(
-    <AuthContext.Provider value={{ loggedInUser: loggedInUserMock, setLoggedInUser: setLoggedInUserMock, loading: false }}>
+    <AuthContext.Provider
+      value={{
+        loggedInUser: loggedInUserMock,
+        setLoggedInUser: setLoggedInUserMock,
+        loading: false,
+      }}
+    >
       <BrowserRouter>
         <AuthenticationFactor />
       </BrowserRouter>
@@ -65,24 +71,27 @@ describe("AuthenticationFactor", () => {
     }
     const button = screen.getByRole("button", { name: /verificar código/i });
 
-    await waitFor(
-      () => {
-        expect(button).not.toBeDisabled();
-      },
-      { timeout: 2000 }
-    );
+    await waitFor(() => {
+      expect(button).not.toBeDisabled();
+    });
   });
 
-  it("Deve alternar estado do checkbox de dispositivo confiável", () => {
-    const checkboxArea = screen.getByText("Este é um dispositivo confiável").closest("div");
+  it("Deve alternar estado do checkbox de dispositivo confiável", async () => {
+    const checkboxArea = screen.getByText("Este é um dispositivo confiável").closest("label")!.querySelector("div");
+
     expect(checkboxArea).toBeInTheDocument();
-
     expect(checkboxArea!.querySelector("svg")).not.toBeInTheDocument();
 
     fireEvent.click(checkboxArea!);
-    expect(checkboxArea!.querySelector("svg")).toBeInTheDocument();
+
+    await waitFor(() => {
+      expect(checkboxArea!.querySelector("svg")).toBeInTheDocument();
+    });
 
     fireEvent.click(checkboxArea!);
-    expect(checkboxArea!.querySelector("svg")).not.toBeInTheDocument();
+
+    await waitFor(() => {
+      expect(checkboxArea!.querySelector("svg")).not.toBeInTheDocument();
+    });
   });
 });

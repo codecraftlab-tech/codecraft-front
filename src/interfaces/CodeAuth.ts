@@ -1,3 +1,4 @@
 export interface CodeAuth {
-  code: string
+  code: string;
+  isTrusted?: boolean;
 }
