@@ -14,6 +14,7 @@ import { DiscoverTracks } from "./pages/DiscoverTracks/DiscoverTracks";
 import { YourTracks } from "./pages/YourTracks/YourTracks";
 import { NotFound } from "./pages/NotFound";
 import { SelectCourse } from "./pages/SelectCourse/SelectCourse";
+import { Forum } from "./pages/Forum/Forum";
 import { Lesson } from "./pages/Lesson";
 
 function App() {
@@ -40,9 +41,9 @@ function App() {
         <Route path="/forgot-password" element={<SimpleLayout />}>
           <Route index element={<ForgotPassword />} />
         </Route>
-        <Route path="/lesson" element={<SimpleLayout />}>
-            <Route index element={<Lesson />} />
-          </Route>
+         <Route path="/forum" element={<SimpleLayout />}>
+          <Route index element={<Forum />} />
+        </Route>
         <Route path="/reset-password" element={<SimpleLayout />}>
           <Route index element={<ResetPassword />} />
         </Route>
@@ -63,6 +64,9 @@ function App() {
           </Route>
           <Route path="/selectcourse" element={<SimpleLayout />}>
             <Route index element={<SelectCourse />} />
+          </Route>
+          <Route path="/lesson" element={<SimpleLayout />}>
+            <Route index element={<Lesson />} />
           </Route>
           </Route>
       </Routes>
