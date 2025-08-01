@@ -12,13 +12,14 @@ export function useAuthCode() {
   const { setLoggedInUser } = useContext(AuthContext);
   const navigate = useNavigate();
 
-  const verifyCode = async (data: CodeAuth) => {
+  const verifyCode = async (data: CodeAuth, origin: string | null) => {
     try {
       setIsButtonDisabled(true);
       setCountdown(30);
 
       const response = await api.post<LoggedInUser>("/api/auth/verify-code", {
         code: data.code,
+        isTrusted: data.isTrusted ?? false,
       });
 
       if (!response.data?.token) {
@@ -27,7 +28,14 @@ export function useAuthCode() {
 
       setLoggedInUser(response.data);
       localStorage.setItem("loggedInUser", JSON.stringify(response.data));
-      navigate("/profile");
+
+      if (origin === "signup") {
+        navigate("/profile");
+      } else if (origin === "login") {
+        navigate("/dashboard");
+      } else {
+        navigate("/");
+      }
     } catch (error) {
       console.error(error);
       toast.error("Código inválido ou erro na autenticação.");

@@ -13,7 +13,7 @@ export function useLogin() {
     setIsLoading(true);
     try {
       await api.post("/api/auth/login", data);
-      navigate("/verify-code");
+      navigate("/verify-code?origin=login");
     } catch (error: any) {
       console.error(error.response?.data?.message);
       toast.error(error.response?.data || "E-mail ou senha incorreto!");

@@ -1,9 +1,9 @@
-import React from "react";
 import { SearchBar } from "@/components/common/SearchBar";
 import { Sidebar } from "@/components/common/Sidebar/Sidebar";
 import bgImage from "@/assets/images/particles-bg.png";
-import CubeIcon from "@/assets/icons/cuboemprogresso.svg";
+import CubeIcon from "@/assets/icons/Cuboapagado.png";
 import { useUser } from "@/hooks/useUser";
+import { Link } from "react-router-dom";
 
 interface Course {
   title: string;
@@ -19,13 +19,21 @@ function CourseCard({ title, img }: Course) {
           background: "linear-gradient(90deg, #F27B13, #39BFA7, #1F64BF)",
         }}
       >
-        <div className="rounded-[12px] px-4 py-2" style={{ backgroundColor: "rgba(242, 242, 242, 0.9)" }}>
+        <div
+          className="rounded-[12px] px-4 py-2"
+          style={{ backgroundColor: "rgba(242, 242, 242, 0.9)" }}
+        >
           <p className="text-black text-base font-medium">{title}</p>
         </div>
       </div>
 
       <div className="mt-4 w-[200px]">
-        <img src={img} alt={title} className="w-40 h-40 mx-auto" />
+        <Link
+          to="/lesson"
+          className="block transition-transform hover:scale-105"
+        >
+          <img src={img} alt={title} className="w-40 h-40 mx-auto" />
+        </Link>
       </div>
     </div>
   );
@@ -34,15 +42,13 @@ function CourseCard({ title, img }: Course) {
 export function SelectCourse() {
   const { user } = useUser();
 
-  const courses: Course[] = [
-    { title: "Curso de React", img: CubeIcon },
-    { title: "Curso de Angular", img: CubeIcon },
-    { title: "Curso de Vue", img: CubeIcon },
-    { title: "Curso de Svelte", img: CubeIcon },
-  ];
+  const courses: Course[] = [{ title: "Curso de SQL", img: CubeIcon }];
 
   return (
-    <div className="min-h-screen flex bg-cover bg-center" style={{ backgroundImage: `url(${bgImage})` }}>
+    <div
+      className="min-h-screen flex bg-cover bg-center"
+      style={{ backgroundImage: `url(${bgImage})` }}
+    >
       <div className="shadow-md fixed h-full">
         <Sidebar user={user} />
       </div>
@@ -55,15 +61,12 @@ export function SelectCourse() {
         </header>
 
         <div className="flex justify-center text-white mb-10">
-          <h1 className="text-[48px] font-semibold">Frontend</h1>
+          <h1 className="text-[48px] font-semibold">Backend</h1>
         </div>
 
         <div className="flex items-start space-x-0 mt-50">
-          {courses.map((course, i) => (
-            <React.Fragment key={course.title}>
-              <CourseCard title={course.title} img={course.img} />
-              {i < courses.length - 1 && <div className="border-b border-white opacity-50 w-[40px] h-0 mt-[20px]" />}
-            </React.Fragment>
+          {courses.map((course) => (
+            <CourseCard key={course.title} title={course.title} img={course.img} />
           ))}
         </div>
       </div>
