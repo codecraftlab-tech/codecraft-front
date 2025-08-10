@@ -1,10 +1,10 @@
 import { useState, useEffect } from "react";
 import toast from "react-hot-toast";
 import { api } from "@/services/api";
-import { EventAPI } from "@/interfaces/EventAPI";
+import { Event } from "@/interfaces/Event";
 
 export function useEvents() {
-  const [events, setEvents] = useState<EventAPI[]>([]);
+  const [events, setEvents] = useState<Event[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -13,7 +13,7 @@ export function useEvents() {
     setError(null);
 
     try {
-      const response = await api.get<EventAPI[]>("/api/events");
+      const response = await api.get<Event[]>("/api/events");
       setEvents(response.data);
     } catch (err) {
       console.error(err);

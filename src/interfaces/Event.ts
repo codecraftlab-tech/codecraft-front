@@ -1,4 +1,4 @@
-export interface EventAPI {
+export interface Event {
   id: string;
   title: string;
   image: string;
