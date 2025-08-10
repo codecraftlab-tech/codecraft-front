@@ -10,23 +10,29 @@ import { useUser } from "@/hooks/useUser";
 import { Calendar } from "@/components/Dashboard/Calendar/Calendar";
 import { FutureEvent } from "@/components/Dashboard/FutureEvent/FutureEvent";
 import { TutorCard } from "@/components/Dashboard/TutorCard/TutorCard";
+import { useEvents } from "@/hooks/useEvents";
 
 export function Dashboard() {
   const { user, loading } = useUser();
+  const { events, loading: eventsLoading, error: eventsError } = useEvents();
 
-  return loading ? (
-    <div>
-      <p className="text-black">Carregando perfil...</p>
-    </div>
-  ) : (
+  if (loading) {
+    return (
+      <div>
+        <p className="text-black">Carregando perfil...</p>
+      </div>
+    );
+  }
+
+  return (
     <div
-      className={`min-h-screen flex bg-cover bg-center`}
+      className="min-h-screen flex bg-cover bg-center"
       style={{
         backgroundImage: `url(${bgImage})`,
       }}
     >
       <div className="shadow-md fixed h-full">
-        <Sidebar user={user} />
+        <Sidebar />
       </div>
 
       <div className="flex-1 ml-115 px-6">
@@ -42,7 +48,6 @@ export function Dashboard() {
           <div>
             <Calendar />
           </div>
-
           <div className="flex flex-col gap-4 mt-3">
             <h2 className="text-xl font-mono font-bold text-white">Desempenho nas Trilhas</h2>
             <VerticalProgressBar courseName="React" progress={70} />
@@ -66,18 +71,17 @@ export function Dashboard() {
           <div className="flex flex-col gap-4 mt-16">
             <DailyLogin />
             <h2 className="text-xl font-mono font-bold mt-4 text-white">Próximos Eventos</h2>
-            <div className="flex flex-col gap-7">
-              <FutureEvent
-                name="Hackathon Presencial"
-                locationAndDate="Salvador - entre os dias 18 e 24"
-                description="Apresentação e desenvolvimento de novas startups"
-              />
-              <FutureEvent
-                name="Maratona de programação"
-                locationAndDate="Online - 15 de Maio"
-                description="Participe de um desafio em equipe para resolver problemas reais com tecnologia!"
-              />
-            </div>
+
+            {eventsLoading && <p className="text-white">Carregando eventos...</p>}
+            {eventsError && <p className="text-red-500">{eventsError}</p>}
+
+            {!eventsLoading && !eventsError && (
+              <div className="flex flex-col gap-6">
+                {events.slice(0, 2).map((event) => (
+                  <FutureEvent key={event.id} name={event.title} location={event.location} eventDate={event.eventDate} description={event.description} image={event.image} />
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </div>

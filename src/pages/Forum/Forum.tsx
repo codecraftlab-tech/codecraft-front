@@ -3,7 +3,6 @@ import { SearchBar } from "@/components/common/SearchBar";
 import { Sidebar } from "@/components/common/Sidebar/Sidebar";
 import bgImage from "@/assets/images/particles-bg.png";
 import userIcon from "@/assets/icons/userIcon.png";
-import { useUser } from "@/hooks/useUser";
 import { ArrowUp } from "lucide-react";
 import { Button } from "@/components/common/Button";
 
@@ -17,7 +16,6 @@ interface ForumTopic {
 }
 
 export function Forum() {
-  const { user } = useUser();
   const [currentView, setCurrentView] = useState<"inicio" | "topicos" | "comentarios">("inicio");
   const [selectedTopic, setSelectedTopic] = useState<ForumTopic | null>(null);
   const [reply, setReply] = useState("");
@@ -50,12 +48,9 @@ export function Forum() {
   ];
 
   return (
-    <div
-      className="min-h-screen flex bg-cover bg-center"
-      style={{ backgroundImage: `url(${bgImage})` }}
-    >
+    <div className="min-h-screen flex bg-cover bg-center" style={{ backgroundImage: `url(${bgImage})` }}>
       <div className="shadow-md fixed h-full z-20">
-        <Sidebar user={user} />
+        <Sidebar />
       </div>
 
       <div className="flex-1 ml-40 flex flex-col">
@@ -80,10 +75,7 @@ export function Forum() {
               borderTopLeftRadius: "25px",
             }}
           >
-            <ArrowUp
-              className="text-black w-8 h-8"
-              style={{ transform: "rotate(-90deg)" }}
-            />
+            <ArrowUp className="text-black w-8 h-8" style={{ transform: "rotate(-90deg)" }} />
             <h1 className="text-[36px] font-semibold text-black">Fórum</h1>
           </div>
 
@@ -97,10 +89,7 @@ export function Forum() {
 
           {currentView === "inicio" && (
             <>
-              <div
-                className="sticky top-[20%] left-0 w-full flex items-center justify-start px-12 z-10"
-                style={{ height: "13%", backgroundColor: "#FFFFFF" }}
-              >
+              <div className="sticky top-[20%] left-0 w-full flex items-center justify-start px-12 z-10" style={{ height: "13%", backgroundColor: "#FFFFFF" }}>
                 <div className="grid grid-cols-[3fr_2fr_2fr_1fr] w-[85%] justify-start items-center text-3xl font-semibold text-black">
                   <span>Tópico</span>
                   <span>Autor</span>
@@ -178,9 +167,7 @@ export function Forum() {
                   <div className="flex flex-col">
                     <span className="font-bold text-lg">{selectedTopic.topic}</span>
                     <span className="text-sm opacity-80 mt-1">Matheus Omar 18/07/2025, 14:25</span>
-                    <p className="mt-4 text-base w-[95%]">
-                      Este é um comentário de exemplo sobre o tópico selecionado para demonstrar o layout do fórum.
-                    </p>
+                    <p className="mt-4 text-base w-[95%]">Este é um comentário de exemplo sobre o tópico selecionado para demonstrar o layout do fórum.</p>
                   </div>
                 </div>
 
@@ -205,22 +192,12 @@ export function Forum() {
                       height: "40px",
                     }}
                   >
-                    <div
-                      className="rounded-[50px] w-full h-full flex items-center justify-center cursor-pointer"
-                      style={{ backgroundColor: "#FFFFFF" }}
-                    >
+                    <div className="rounded-[50px] w-full h-full flex items-center justify-center cursor-pointer" style={{ backgroundColor: "#FFFFFF" }}>
                       <p className="text-black text-sm font-mono">cancelar</p>
                     </div>
                   </div>
 
-                  <Button
-                    btn="btn"
-                    btnType="btn-gradient"
-                    font="font-mono"
-                    text="text-small"
-                    style={{ width: "10%", height: "40px" }}
-                    type="button"
-                  >
+                  <Button btn="btn" btnType="btn-gradient" font="font-mono" text="text-small" style={{ width: "10%", height: "40px" }} type="button">
                     enviar resposta
                   </Button>
                 </div>

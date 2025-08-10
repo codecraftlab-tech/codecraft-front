@@ -4,10 +4,9 @@ import avatar from "@/assets/icons/UserIcon.png";
 import { capitalize } from "@/utils/format";
 import { useUser } from "@/hooks/useUser";
 import { ChangeEvent, useRef } from "react";
-import { User } from "@/interfaces/User";
 
-export function UserData({ user }: { user: User | null }) {
-  const { updateProfilePicture } = useUser();
+export function UserData() {
+  const { user, updateProfilePicture } = useUser();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleFileChange = async (e: ChangeEvent<HTMLInputElement>) => {

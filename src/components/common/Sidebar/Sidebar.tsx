@@ -11,13 +11,10 @@ import LogoPNG from "@/assets/Icons/Logo_PNG.png";
 import LogoutIcon from "@/assets/icons/LogoutIcon.png";
 import { Button } from "@/components/common/Button";
 import coroaPremium from "@/assets/icons/CoroaPremium2.png";
-import { User } from "@/interfaces/User";
+import { useUser } from "@/hooks/useUser";
 
-interface UserSideBarProps {
-  user: User | null;
-}
-
-export function Sidebar({ user }: UserSideBarProps) {
+export function Sidebar() {
+  const { user } = useUser();
   const location = useLocation();
   const isDashboard = location.pathname.startsWith("/dashboard");
   const [activeMenu, setActiveMenu] = useState<string | null>(isDashboard ? "dashboard" : null);
@@ -70,7 +67,7 @@ export function Sidebar({ user }: UserSideBarProps) {
       >
         {menuItems.map((item) => (
           <Link key={item.key} to={item.route} onClick={() => handleIconClick(item.key)}>
-            <img src={item.icon} alt={item.alt} className="w-[42px] h-[42px] object-contain cursor-pointer hover:scale-[1.2] transition-transform" />
+            {item.key === userName && user?.image ? <img src={`${user.image}?t=${Date.now()}`} alt={`${userName} avatar`} className="w-[42px] h-[42px] object-cover rounded-full cursor-pointer hover:scale-[1.2] transition-transform" /> : <img src={item.icon} alt={item.alt} className="w-[42px] h-[42px] object-contain cursor-pointer hover:scale-[1.2] transition-transform" />}
           </Link>
         ))}
         <div className="mt-auto pt-6 pb-10">

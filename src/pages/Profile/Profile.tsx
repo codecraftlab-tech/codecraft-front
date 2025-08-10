@@ -88,7 +88,7 @@ export function Profile() {
     >
       <Toaster />
       <div className="shadow-md fixed h-full">
-        <Sidebar user={user} />
+        <Sidebar />
       </div>
       <div className="flex-1 ml-30 px-6">
         <header className="py-4 shadow-sm mb-6 border-b border-gray-200 flex justify-end">
@@ -97,7 +97,7 @@ export function Profile() {
           </div>
         </header>
         <div className="max-h-screen grid grid-cols-2 gap-10">
-          <UserData user={user} />
+          <UserData />
           <div className="flex-1 just">
             <div className="flex justify-between items-center mb-6">
               <div>
