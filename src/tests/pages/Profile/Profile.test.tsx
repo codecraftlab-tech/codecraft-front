@@ -67,7 +67,7 @@ describe("Profile", () => {
     );
 
     render(
-      <AuthContext.Provider value={{ loggedInUser: null, setLoggedInUser: mockSetLoggedInUser, loading: false }}>
+      <AuthContext.Provider value={{ loggedInUser: null, setLoggedInUser: mockSetLoggedInUser, loading: false, fetchUser: async () => {} }}>
         <MemoryRouter>
           <Profile />
         </MemoryRouter>

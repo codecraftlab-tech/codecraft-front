@@ -4,14 +4,14 @@ import certificadoImg from "@/assets/icons/Certificado-icon.png";
 import configIcon from "@/assets/icons/Config-Icon.png";
 import conquistasIcon from "@/assets/icons/Conquista-Icon.png";
 import { SearchBar } from "@/components/common/SearchBar";
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { Achievement } from "@/components/Profile/Achievements";
 import { UserData } from "@/components/Profile/UserData";
 import { Certificates } from "@/components/Profile/Certificates";
 import { Config } from "@/components/Profile/Config";
-import { useUser } from "@/hooks/useUser";
 import { CompleteForm } from "@/components/Profile/CompleteForm";
 import { Toaster } from "react-hot-toast";
+import { AuthContext } from "@/contexts/AuthContext";
 
 export function Profile() {
   type ActiveTab = "conquistas" | "certificados" | "config" | null;
@@ -25,7 +25,8 @@ export function Profile() {
 
   const [activeTab, setActiveTab] = useState<ActiveTab>("conquistas");
   const [showCompleteForm, setShowCompleteForm] = useState(false);
-  const { user, loading, fetchUser } = useUser();
+  const { loggedInUser, fetchUser, loading } = useContext(AuthContext);
+  const user = loggedInUser?.user ?? null;
 
   const tabs: TabItem[] = [
     {

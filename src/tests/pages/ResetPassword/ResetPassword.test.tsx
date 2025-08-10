@@ -58,7 +58,7 @@ const loggedInUserMock = {
 
 const renderWithContext = () =>
   render(
-    <AuthContext.Provider value={{ loggedInUser: loggedInUserMock, setLoggedInUser: vi.fn(), loading: false }}>
+    <AuthContext.Provider value={{ loggedInUser: loggedInUserMock, setLoggedInUser: vi.fn(), loading: false, fetchUser: async () => {} }}>
       <MemoryRouter initialEntries={["/reset-password"]}>
         <ResetPassword />
       </MemoryRouter>

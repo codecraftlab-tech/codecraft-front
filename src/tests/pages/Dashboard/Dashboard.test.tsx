@@ -20,10 +20,7 @@ describe("Dashboard", () => {
         image: "https://example.com/avatar.png",
       },
       loading: false,
-      setUser: vi.fn(),
-      setLoading: vi.fn(),
       error: null,
-      fetchUser: vi.fn().mockResolvedValue(undefined),
       updateUser: vi.fn().mockResolvedValue(undefined),
       updateProfilePicture: vi.fn().mockResolvedValue(undefined),
     });
