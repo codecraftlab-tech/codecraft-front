@@ -1,4 +1,5 @@
 import * as yup from "yup";
+import { cpf } from "cpf-cnpj-validator";
 
 export const editUserSchema = yup.object().shape({
   name: yup
@@ -16,18 +17,22 @@ export const editUserSchema = yup.object().shape({
     .required("Data de nascimento é obrigatória")
     .test("valida-data", "Data inválida", (value) => {
       if (!value) return false;
-      const date = new Date(value);
-      return !isNaN(date.getTime());
-    })
-    .test("data-no-passado", "Data de nascimento deve ser no passado", (value) => {
-      if (!value) return false;
-      const date = new Date(value);
-      return date <= new Date();
+      const [year, month, day] = value.split("-").map(Number);
+      if (!year || !month || !day) return false;
+      const inputDate = new Date(year, month - 1, day);
+      if (isNaN(inputDate.getTime())) return false;
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      return inputDate < today;
     }),
   cpf: yup
     .string()
     .required("CPF é obrigatório")
-    .matches(/^\d{3}\.\d{3}\.\d{3}\-\d{2}$/, "CPF deve estar no formato 999.999.999-99"),
+    .matches(/^\d{3}\.\d{3}\.\d{3}\-\d{2}$/, "CPF deve estar no formato 999.999.999-99")
+    .test("cpf-valido", "CPF inválido", (value) => {
+      if (!value) return false;
+      return cpf.isValid(value);
+    }),
   phoneNumber: yup
     .string()
     .required("Telefone é obrigatório")
