@@ -1,5 +1,5 @@
-import * as yup from "yup";
 import { cpf } from "cpf-cnpj-validator";
+import { emailValidationYup as yup } from "@/utils/emailValidationYup";
 
 export const editUserSchema = yup.object().shape({
   name: yup
@@ -11,7 +11,7 @@ export const editUserSchema = yup.object().shape({
       const words = value.trim().split(/\s+/);
       return words.length >= 2;
     }),
-  email: yup.string().required("Email é obrigatório").email("Email inválido"),
+  email: yup.string().required("Email é obrigatório").email("Email inválido").emailDomain(),
   birthDate: yup
     .string()
     .required("Data de nascimento é obrigatória")

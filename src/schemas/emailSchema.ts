@@ -1,5 +1,5 @@
-import * as yup from "yup";
+import { emailValidationYup as yup } from "@/utils/emailValidationYup";
 
 export const emailSchema = yup.object({
-  email: yup.string().required("Email é obrigatório").email("Email inválido"),
+  email: yup.string().required("Email é obrigatório").email("Email inválido").emailDomain(),
 });
