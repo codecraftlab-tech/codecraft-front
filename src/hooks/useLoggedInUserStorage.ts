@@ -1,5 +1,6 @@
 import { LoggedInUser } from "@/interfaces/LoggedInUser";
 import { api } from "@/services/api";
+import { AxiosError } from "axios";
 import { useCallback, useState } from "react";
 import toast from "react-hot-toast";
 
@@ -23,9 +24,16 @@ export function useLoggedInUserStorage() {
 
       setLoggedInUser(updatedUser);
       localStorage.setItem("loggedInUser", JSON.stringify(updatedUser));
-    } catch (error) {
+    } catch (error: any) {
       console.error(error);
-      toast.error("Erro ao buscar usuário");
+      
+      let status = "";
+      if (error instanceof AxiosError && error.response) {
+        status = ` (status ${error.response.status})`;
+      }
+
+      const errorMessage = `Erro ao buscar usuário${status}`;
+      toast.error(errorMessage);
       setLoggedInUser(null);
       localStorage.removeItem("loggedInUser");
     } finally {

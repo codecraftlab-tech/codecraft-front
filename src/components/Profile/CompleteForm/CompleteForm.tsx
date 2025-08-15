@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { InputField } from "@/components/common/InputField";
 import { Button } from "@/components/common/Button";
 import { useForm } from "react-hook-form";
@@ -39,6 +39,20 @@ export function CompleteForm({ user, onUserUpdate, onClose }: CompleteFormProps)
   } = useForm<CompleteFormData>({
     resolver: yupResolver(editUserSchema),
   });
+
+  const handleCPFChange = useCallback(
+    (e: React.ChangeEvent<HTMLInputElement>) => {
+      setValue("cpf", formatCPF(e.target.value));
+    },
+    [setValue]
+  );
+
+  const handleGenericChange = useCallback(
+    (field: keyof CompleteFormData) => (e: React.ChangeEvent<HTMLInputElement>) => {
+      setValue(field, e.target.value);
+    },
+    [setValue]
+  );
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -87,26 +101,7 @@ export function CompleteForm({ user, onUserUpdate, onClose }: CompleteFormProps)
         <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-1" noValidate>
           {inputFields.map(({ name, label, type, placeholder }) => {
             const fieldValue = watch(name as keyof CompleteFormData) || "";
-            return (
-              <InputField
-                key={name}
-                className="bg-white"
-                label={label}
-                type={type}
-                placeholder={placeholder}
-                {...register(name as keyof CompleteFormData)}
-                value={name === "cpf" ? fieldValue : undefined}
-                onChange={(e) => {
-                  if (name === "cpf") {
-                    setValue("cpf", formatCPF(e.target.value));
-                  } else {
-                    setValue(name as keyof CompleteFormData, e.target.value);
-                  }
-                }}
-                error={!!errors[name as keyof CompleteFormData]}
-                errorMessage={errors[name as keyof CompleteFormData]?.message}
-              />
-            );
+            return <InputField key={name} className="bg-white" label={label} type={type} placeholder={placeholder} {...register(name as keyof CompleteFormData)} value={fieldValue} onChange={name === "cpf" ? handleCPFChange : handleGenericChange(name as keyof CompleteFormData)} error={!!errors[name as keyof CompleteFormData]} errorMessage={errors[name as keyof CompleteFormData]?.message} />;
           })}
           <div className="flex justify-center mt-3">
             <Button type="submit" btn="btn" btnType="btn-gradient" font="font-mono" text="text-base">

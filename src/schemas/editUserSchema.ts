@@ -12,7 +12,7 @@ export const editUserSchema = yup.object().shape({
       const words = value.trim().split(/\s+/);
       return words.length >= 2;
     }),
-  email: yup.string().required("Email é obrigatório").email("Email inválido").emailDomain(),
+  email: yup.string().required("Email é obrigatório").email("Email inválido").emailValid(),
   birthDate: yup.string().required("Data de nascimento é obrigatória").test("valida-data", "Data inválida", isValidBirthDate),
   cpf: yup
     .string()
