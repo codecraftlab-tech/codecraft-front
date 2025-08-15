@@ -4,9 +4,10 @@ import avatar from "@/assets/icons/UserIcon.png";
 import { capitalize } from "@/utils/format";
 import { useUser } from "@/hooks/useUser";
 import { ChangeEvent, useRef } from "react";
+import { Loading } from '@/components/common/Loading/Loading';
 
 export function UserData() {
-  const { user, updateProfilePicture } = useUser();
+  const { user, loading, updateProfilePicture } = useUser();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleFileChange = async (e: ChangeEvent<HTMLInputElement>) => {
@@ -19,7 +20,7 @@ export function UserData() {
     fileInputRef.current?.click();
   };
 
-  if (!user) return <p>Carregando perfil...</p>;
+  if (loading) return <Loading color="#ffffff" />;
 
   return (
     <>
