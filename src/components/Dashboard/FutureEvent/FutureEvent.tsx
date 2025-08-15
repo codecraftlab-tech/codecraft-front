@@ -11,7 +11,10 @@ export function FutureEvent({ title, location, eventDate, description, image }: 
 
   return (
     <div className="bg-white rounded-md shadow-md p-4 flex w-full min-h-[96px]">
-      <div className="bg-[#D9D9D9] w-38 h-28 self-center rounded-md flex-shrink-0 overflow-hidden">{image && <img src={image} alt={title} className="w-full h-full object-cover" />}</div>
+      <div className="bg-[#D9D9D9] w-38 h-28 self-center rounded-md flex-shrink-0 overflow-hidden flex items-center justify-center" {...(!image ? { "aria-label": "Imagem do evento indisponível", role: "img" } : {})}>
+        {image && <img src={image} alt={title} className="w-full h-full object-cover" />}
+        {!image && <span className="text-gray-500 text-xs">Sem imagem</span>}
+      </div>
 
       <div className="ml-4 flex flex-col justify-between flex-1 overflow-hidden">
         <h3 className="font-mono font-extrabold text-xl text-black line-clamp-2">{title}</h3>
