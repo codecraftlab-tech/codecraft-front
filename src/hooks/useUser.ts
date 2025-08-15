@@ -37,7 +37,7 @@ export function useUser() {
       return response.data;
     } catch (err: any) {
       setError(err.response?.data || "Erro ao atualizar usuário");
-      toast.error(error || "Erro ao atualizar usuário");
+      toast.error(err.response?.data || "Erro ao atualizar usuário");
       throw err;
     } finally {
       setLoading(false);
@@ -55,7 +55,6 @@ export function useUser() {
       });
 
       toast.success("Foto de perfil atualizada com sucesso!");
-
       await fetchUser();
     } catch (err: any) {
       toast.error(err.response?.data?.message || "Erro ao atualizar foto de perfil");

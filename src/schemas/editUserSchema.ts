@@ -1,5 +1,6 @@
 import { cpf } from "cpf-cnpj-validator";
 import { emailValidationYup as yup } from "@/utils/emailValidationYup";
+import { isValidBirthDate } from "@/utils/isValidBirthDate";
 
 export const editUserSchema = yup.object().shape({
   name: yup
@@ -12,19 +13,7 @@ export const editUserSchema = yup.object().shape({
       return words.length >= 2;
     }),
   email: yup.string().required("Email é obrigatório").email("Email inválido").emailDomain(),
-  birthDate: yup
-    .string()
-    .required("Data de nascimento é obrigatória")
-    .test("valida-data", "Data inválida", (value) => {
-      if (!value) return false;
-      const [year, month, day] = value.split("-").map(Number);
-      if (!year || !month || !day) return false;
-      const inputDate = new Date(year, month - 1, day);
-      if (isNaN(inputDate.getTime())) return false;
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-      return inputDate < today;
-    }),
+  birthDate: yup.string().required("Data de nascimento é obrigatória").test("valida-data", "Data inválida", isValidBirthDate),
   cpf: yup
     .string()
     .required("CPF é obrigatório")
