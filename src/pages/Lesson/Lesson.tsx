@@ -8,7 +8,7 @@ import { useUser } from "@/hooks/useUser";
 import { useUnit } from "@/hooks/useUnit";
 
 export function Lesson() {
-  const { user, loading } = useUser();
+  const { loading } = useUser();
   const { unit } = useUnit("550e8400-e29b-41d4-a716-446655440011");
 
   return loading ? (
@@ -18,7 +18,7 @@ export function Lesson() {
   ) : (
     <div className="min-h-screen flex bg-cover bg-center" style={{ backgroundImage: `url(${bgImage})` }}>
       <div className="shadow-md fixed h-full">
-        <Sidebar user={user} />
+        <Sidebar />
       </div>
 
       <div className="flex-1 ml-30 px-6 flex flex-col">

@@ -11,13 +11,10 @@ import LogoPNG from "@/assets/Icons/Logo_PNG.png";
 import LogoutIcon from "@/assets/icons/LogoutIcon.png";
 import { Button } from "@/components/common/Button";
 import coroaPremium from "@/assets/icons/CoroaPremium2.png";
-import { User } from "@/interfaces/User";
+import { useUser } from "@/hooks/useUser";
 
-interface UserSideBarProps {
-  user: User | null;
-}
-
-export function Sidebar({ user }: UserSideBarProps) {
+export function Sidebar() {
+  const { user } = useUser();
   const location = useLocation();
   const isDashboard = location.pathname.startsWith("/dashboard");
   const [activeMenu, setActiveMenu] = useState<string | null>(isDashboard ? "dashboard" : null);
@@ -68,11 +65,17 @@ export function Sidebar({ user }: UserSideBarProps) {
           clipPath: "polygon(0 0, calc(100% - 30px) 0, 100% 40px, 100% calc(100% - 40px), calc(100% - 30px) 100%, 0 100%)",
         }}
       >
-        {menuItems.map((item) => (
-          <Link key={item.key} to={item.route} onClick={() => handleIconClick(item.key)}>
-            <img src={item.icon} alt={item.alt} className="w-[42px] h-[42px] object-contain cursor-pointer hover:scale-[1.2] transition-transform" />
-          </Link>
-        ))}
+        {menuItems.map((item) => {
+          const isActiveRoute = location.pathname.startsWith(item.route);
+          return (
+            <div key={item.key} className={`w-full flex justify-center ${isActiveRoute ? "border-l-4 border-white" : ""}`}>
+              <Link to={item.route} onClick={() => handleIconClick(item.key)} className="flex items-center justify-center w-[42px] h-[42px]">
+                {item.key === userName && user?.image ? <img src={`${user.image}?t=${Date.now()}`} alt={`${userName} avatar`} className="w-[42px] h-[42px] object-cover rounded-full cursor-pointer hover:scale-[1.2] transition-transform" /> : <img src={item.icon} alt={item.alt} className="w-[42px] h-[42px] object-contain cursor-pointer hover:scale-[1.2] transition-transform" />}
+              </Link>
+            </div>
+          );
+        })}
+
         <div className="mt-auto pt-6 pb-10">
           <button onClick={handleLogOut}>
             <img src={LogoutIcon} alt="Logout Icon" className="w-[42px] h-[42px] object-contain cursor-pointer hover:scale-[1.2] transition-transform" />
@@ -95,17 +98,20 @@ export function Sidebar({ user }: UserSideBarProps) {
             </Link>
           </div>
           <div className="flex flex-col gap-6">
-            {menuItems.map(({ key, route, crown }) => (
-              <Link key={key} to={route} className="group font-mono text-xl font-extrabold h-10 flex items-center">
-                <div className="relative">
-                  <span className="cursor-pointer flex gap-2 items-center">
-                    {key.charAt(0).toUpperCase() + key.slice(1)}
-                    {crown && <img src={coroaPremium} alt="Coroa" className="w-6" />}
-                  </span>
-                  <span className="absolute left-1/2 -translate-x-1/2 bottom-0 w-0 h-0.5 bg-[var(--color-blue-light)] transition-all duration-500 group-hover:w-full" />
-                </div>
-              </Link>
-            ))}
+            {menuItems.map(({ key, route, crown }) => {
+              const isActive = location.pathname.startsWith(route);
+              return (
+                <Link key={key} to={route} className="group font-mono text-xl font-extrabold h-10 flex items-center">
+                  <div className="relative">
+                    <span className="cursor-pointer flex gap-2 items-center">
+                      {key.charAt(0).toUpperCase() + key.slice(1)}
+                      {crown && <img src={coroaPremium} alt="Coroa" className="w-6" />}
+                    </span>
+                    <span className={`absolute left-1/2 -translate-x-1/2 bottom-0 h-0.5 bg-[var(--color-blue-light)] transition-all duration-500 ${isActive ? "w-full" : "w-0 group-hover:w-full"}`} />
+                  </div>
+                </Link>
+              );
+            })}
           </div>
           <div className="mt-auto pt-10 w-full">
             <Button btn="btn" btnType="btn-gradient" font="font-mono" text="text-large" className="w-4/5" type="button" onClick={handleLogOut}>

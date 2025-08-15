@@ -41,7 +41,7 @@ function App() {
         <Route path="/forgot-password" element={<SimpleLayout />}>
           <Route index element={<ForgotPassword />} />
         </Route>
-         <Route path="/forum" element={<SimpleLayout />}>
+        <Route path="/forum" element={<SimpleLayout />}>
           <Route index element={<Forum />} />
         </Route>
         <Route path="/reset-password" element={<SimpleLayout />}>
@@ -65,10 +65,10 @@ function App() {
           <Route path="/selectcourse" element={<SimpleLayout />}>
             <Route index element={<SelectCourse />} />
           </Route>
-          <Route path="/lesson" element={<SimpleLayout />}>
+          <Route path="/lesson/:id" element={<SimpleLayout />}>
             <Route index element={<Lesson />} />
           </Route>
-          </Route>
+        </Route>
       </Routes>
     </>
   );

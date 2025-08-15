@@ -5,5 +5,6 @@ type SetLoggedInUser = (user: LoggedInUser | null) => void;
 export interface AuthContextType {
   loggedInUser: LoggedInUser | null;
   setLoggedInUser: SetLoggedInUser;
+  fetchUser: () => Promise<void>;
   loading: boolean;
 }

@@ -4,14 +4,14 @@ import certificadoImg from "@/assets/icons/Certificado-icon.png";
 import configIcon from "@/assets/icons/Config-Icon.png";
 import conquistasIcon from "@/assets/icons/Conquista-Icon.png";
 import { SearchBar } from "@/components/common/SearchBar";
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { Achievement } from "@/components/Profile/Achievements";
 import { UserData } from "@/components/Profile/UserData";
 import { Certificates } from "@/components/Profile/Certificates";
 import { Config } from "@/components/Profile/Config";
-import { useUser } from "@/hooks/useUser";
 import { CompleteForm } from "@/components/Profile/CompleteForm";
 import { Toaster } from "react-hot-toast";
+import { AuthContext } from "@/contexts/AuthContext";
 
 export function Profile() {
   type ActiveTab = "conquistas" | "certificados" | "config" | null;
@@ -25,7 +25,8 @@ export function Profile() {
 
   const [activeTab, setActiveTab] = useState<ActiveTab>("conquistas");
   const [showCompleteForm, setShowCompleteForm] = useState(false);
-  const { user, loading, fetchUser } = useUser();
+  const { loggedInUser, fetchUser, loading } = useContext(AuthContext);
+  const user = loggedInUser?.user ?? null;
 
   const tabs: TabItem[] = [
     {
@@ -88,7 +89,7 @@ export function Profile() {
     >
       <Toaster />
       <div className="shadow-md fixed h-full">
-        <Sidebar user={user} />
+        <Sidebar />
       </div>
       <div className="flex-1 ml-30 px-6">
         <header className="py-4 shadow-sm mb-6 border-b border-gray-200 flex justify-end">
@@ -97,7 +98,7 @@ export function Profile() {
           </div>
         </header>
         <div className="max-h-screen grid grid-cols-2 gap-10">
-          <UserData user={user} />
+          <UserData />
           <div className="flex-1 just">
             <div className="flex justify-between items-center mb-6">
               <div>

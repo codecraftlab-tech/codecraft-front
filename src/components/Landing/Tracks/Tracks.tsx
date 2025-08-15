@@ -15,6 +15,7 @@ import games from "@/assets/icons/Jogos.png";
 import ia from "@/assets/icons/IA.png";
 import { Button } from "@/components/common/Button";
 import { TrackCard } from "../TrackCard";
+import { Link } from "react-router-dom";
 
 const tracks: TrackProps[] = [
   { name: "Algoritmos", quantity: 7, color: "bg-purple-100", icon: algoritmos },
@@ -41,19 +42,9 @@ const tracks: TrackProps[] = [
 
 export function Tracks(): React.JSX.Element {
   return (
-    <section
-      data-testid="app-tracks"
-      style={{ backgroundImage: `url(${background})` }}
-      className="min-h-screen text-white pb-17"
-    >
-      <img
-        src={divisor}
-        alt="Divisor de dobra"
-        className="w-[230.81px] h-[58.5px] mx-auto block"
-      />
-      <h1 className="text-heading-3 md:text-heading-2 font-bold font-mono text-center mb-10 pt-20">
-        Conheça nossas Trilhas
-      </h1>
+    <section data-testid="app-tracks" style={{ backgroundImage: `url(${background})` }} className="min-h-screen text-white pb-17">
+      <img src={divisor} alt="Divisor de dobra" className="w-[230.81px] h-[58.5px] mx-auto block" />
+      <h1 className="text-heading-3 md:text-heading-2 font-bold font-mono text-center mb-10 pt-20">Conheça nossos Cursos</h1>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
         {tracks.map((track, index) => (
@@ -61,14 +52,11 @@ export function Tracks(): React.JSX.Element {
         ))}
       </div>
       <div className="flex justify-center pt-10 pb-20 font-mono text-heading-6">
-        <Button
-          btn="btn"
-          btnType="btn-gradient"
-          font="font-mono"
-          text="text-large"
-        >
-          Explorar Trilhas
-        </Button>
+        <Link to="/discovertrail">
+          <Button btn="btn" btnType="btn-gradient" font="font-mono" text="text-large">
+            Explorar Trilhas
+          </Button>
+        </Link>
       </div>
     </section>
   );

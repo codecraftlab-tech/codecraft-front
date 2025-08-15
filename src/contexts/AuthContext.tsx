@@ -1,37 +1,23 @@
-import { createContext, useState, useEffect } from "react";
-import { LoggedInUser } from "@/interfaces/LoggedInUser";
+import { createContext, useEffect } from "react";
 import { AuthContextType } from "@/interfaces/AuthContextType";
 import { AuthProviderProps } from "@/interfaces/AuthProviderProps";
+import { useLoggedInUserStorage } from "@/hooks/useLoggedInUserStorage";
 
 export const AuthContext = createContext<AuthContextType>({
   loggedInUser: null,
   setLoggedInUser: () => {
     throw new Error("setLoggedInUser deve ser usado dentro de um AuthContextProvider");
   },
+  fetchUser: async () => {},
   loading: true,
 });
 
 export function AuthContextComponent({ children }: AuthProviderProps) {
-  const [loggedInUser, setLoggedInUser] = useState<LoggedInUser | null>(null);
-  const [loading, setLoading] = useState(true);
+  const { loggedInUser, setLoggedInUser, fetchUser, loading } = useLoggedInUserStorage();
 
   useEffect(() => {
-    const storedUser = localStorage.getItem("loggedInUser");
+    fetchUser();
+  }, [fetchUser]);
 
-    if (storedUser) {
-      try {
-        const parsedUser: LoggedInUser = JSON.parse(storedUser);
-
-        if (parsedUser?.token) {
-          setLoggedInUser(parsedUser);
-        }
-      } catch {
-        console.warn("Erro ao fazer parse do usuário armazenado.");
-        setLoggedInUser(null);
-      }
-    }
-    setLoading(false);
-  }, []);
-
-  return <AuthContext.Provider value={{ loggedInUser, setLoggedInUser, loading }}>{children}</AuthContext.Provider>;
+  return <AuthContext.Provider value={{ loggedInUser, setLoggedInUser, fetchUser, loading }}>{children}</AuthContext.Provider>;
 }
