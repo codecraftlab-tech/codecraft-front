@@ -27,6 +27,7 @@ const renderWithContext = () =>
         loggedInUser: loggedInUserMock,
         setLoggedInUser: setLoggedInUserMock,
         loading: false,
+        fetchUser: async () => {},
       }}
     >
       <BrowserRouter>

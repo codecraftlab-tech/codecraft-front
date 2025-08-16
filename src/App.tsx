@@ -68,7 +68,7 @@ function App() {
           <Route path="/lesson" element={<SimpleLayout />}>
             <Route index element={<Lesson />} />
           </Route>
-          </Route>
+        </Route>
       </Routes>
     </>
   );

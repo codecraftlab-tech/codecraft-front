@@ -65,7 +65,9 @@ export function Config() {
                   </label>
                   <div className="flex items-center gap-4">
                     <input id="email" type="email" placeholder="Digite seu e-mail" className="flex-1 bg-white border border-gray-300 rounded-full px-4 py-2 font-mono focus:outline-none focus:ring-2 focus:ring-blue-500" {...registerEmail("email")} />
-                    <button className="bg-gradient-to-r from-[#1f64bf] to-[#39bfa7] text-white font-mono font-bold rounded-full px-6 py-2 cursor-pointer">Alterar</button>
+                    <button className="bg-gradient-to-r from-[#1f64bf] to-[#39bfa7] opacity-50 cursor-not-allowed text-white font-mono font-bold rounded-full px-6 py-2" disabled>
+                      Alterar
+                    </button>
                     {errorsEmail.email && <p className="text-red-600 font-mono text-sm ml-4 whitespace-nowrap">{errorsEmail.email.message}</p>}
                   </div>
                 </form>

@@ -8,11 +8,8 @@ import cuboapagado from "@/assets/icons/cuboapagado.png";
 import unityIcon from "@/assets/icons/unity.png";
 import cssicon from "@/assets/icons/CSS2.png";
 import { ArrowUp } from "lucide-react";
-import { useUser } from "@/hooks/useUser";
 
 export function YourTracks() {
-  const { user } = useUser();
-
   const handleLogOut = () => {
     console.log("continuar clicado");
   };
@@ -31,7 +28,7 @@ export function YourTracks() {
   return (
     <div className="min-h-screen flex bg-cover bg-center" style={{ backgroundImage: `url(${bgImage})` }}>
       <div className="shadow-md fixed h-full z-10">
-        <Sidebar user={user} />
+        <Sidebar />
       </div>
 
       <div className="flex-1 ml-35 px-6">

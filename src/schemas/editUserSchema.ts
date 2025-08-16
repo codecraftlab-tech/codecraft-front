@@ -1,4 +1,6 @@
-import * as yup from "yup";
+import { cpf } from "cpf-cnpj-validator";
+import { emailValidationYup as yup } from "@/utils/emailValidationYup";
+import { isValidBirthDate } from "@/utils/isValidBirthDate";
 
 export const editUserSchema = yup.object().shape({
   name: yup
@@ -10,24 +12,16 @@ export const editUserSchema = yup.object().shape({
       const words = value.trim().split(/\s+/);
       return words.length >= 2;
     }),
-  email: yup.string().required("Email é obrigatório").email("Email inválido"),
-  birthDate: yup
-    .string()
-    .required("Data de nascimento é obrigatória")
-    .test("valida-data", "Data inválida", (value) => {
-      if (!value) return false;
-      const date = new Date(value);
-      return !isNaN(date.getTime());
-    })
-    .test("data-no-passado", "Data de nascimento deve ser no passado", (value) => {
-      if (!value) return false;
-      const date = new Date(value);
-      return date <= new Date();
-    }),
+  email: yup.string().required("Email é obrigatório").email("Email inválido").emailValid(),
+  birthDate: yup.string().required("Data de nascimento é obrigatória").test("valida-data", "Data inválida", isValidBirthDate),
   cpf: yup
     .string()
     .required("CPF é obrigatório")
-    .matches(/^\d{3}\.\d{3}\.\d{3}\-\d{2}$/, "CPF deve estar no formato 999.999.999-99"),
+    .matches(/^\d{3}\.\d{3}\.\d{3}\-\d{2}$/, "CPF deve estar no formato 999.999.999-99")
+    .test("cpf-valido", "CPF inválido", (value) => {
+      if (!value) return false;
+      return cpf.isValid(value);
+    }),
   phoneNumber: yup
     .string()
     .required("Telefone é obrigatório")

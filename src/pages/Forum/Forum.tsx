@@ -3,7 +3,6 @@ import { SearchBar } from "@/components/common/SearchBar";
 import { Sidebar } from "@/components/common/Sidebar/Sidebar";
 import bgImage from "@/assets/images/particles-bg.png";
 import userIcon from "@/assets/icons/userIcon.png";
-import { useUser } from "@/hooks/useUser";
 import { ArrowUp, ThumbsUp } from "lucide-react";
 import { Button } from "@/components/common/Button";
 import { useTopics } from "@/hooks/usetopics";
@@ -22,7 +21,6 @@ export interface ForumTopic {
 }
 
 export function Forum() {
-  const { user } = useUser();
   const { topics, loading, error } = useTopics();
   const [enrichedTopics, setEnrichedTopics] = useState<ForumTopic[]>([]);
   const [currentView, setCurrentView] = useState<"inicio" | "participar" | "comentarios" | "respostaEnviada">("inicio");
@@ -62,7 +60,7 @@ export function Forum() {
   return (
     <div className="min-h-screen flex bg-cover bg-center" style={{ backgroundImage: `url(${bgImage})` }}>
       <div className="shadow-md fixed h-full">
-        <Sidebar user={user} />
+        <Sidebar />
       </div>
 
       <div className="flex-1 ml-40 flex flex-col">
