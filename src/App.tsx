@@ -16,6 +16,7 @@ import { NotFound } from "./pages/NotFound";
 import { SelectCourse } from "./pages/SelectCourse/SelectCourse";
 import { Forum } from "./pages/Forum/Forum";
 import { Lesson } from "./pages/Lesson";
+import { Leveling } from "./pages/Leveling";
 
 function App() {
   return (
@@ -68,7 +69,10 @@ function App() {
           <Route path="/lesson" element={<SimpleLayout />}>
             <Route index element={<Lesson />} />
           </Route>
-        </Route>
+          <Route path="/leveling" element={<SimpleLayout />}>
+            <Route index element={<Leveling />} />
+          </Route>
+          </Route>
       </Routes>
     </>
   );
