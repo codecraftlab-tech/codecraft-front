@@ -77,6 +77,11 @@ export function AuthenticationFactor() {
 
   const codeDigits = codeValue.padEnd(6, " ").split("");
 
+  useEffect(() => {
+    const firstInput = document.getElementById("code-0") as HTMLInputElement;
+    firstInput?.focus();
+  }, []);
+
   return (
     <>
       <Header />

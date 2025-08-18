@@ -6,22 +6,25 @@ import { DailyLogin } from "@/components/Dashboard/DailyLogin";
 import { DailyMissions } from "@/components/Dashboard/DailyMissions";
 import coroaPremium from "@/assets/icons/CoroaPremium2.png";
 import { UserWelcome } from "@/components/Dashboard/UserWelcome";
-import { useUser } from "@/hooks/useUser";
 import { Calendar } from "@/components/Dashboard/Calendar/Calendar";
 import { FutureEvent } from "@/components/Dashboard/FutureEvent/FutureEvent";
 import { TutorCard } from "@/components/Dashboard/TutorCard/TutorCard";
 import { useEvents } from "@/hooks/useEvents";
+import { Loading } from "@/components/common/Loading/Loading";
+import { useLoggedInUserStorage } from "@/hooks/useLoggedInUserStorage";
+import { useEffect } from "react";
 
 export function Dashboard() {
-  const { user, loading } = useUser();
+  const { loggedInUser, loading, fetchUser } = useLoggedInUserStorage();
   const { events, loading: eventsLoading, error: eventsError } = useEvents();
+  const user = loggedInUser?.user ?? null;
+
+  useEffect(() => {
+    fetchUser();
+  }, [fetchUser]);
 
   if (loading) {
-    return (
-      <div>
-        <p className="text-black">Carregando perfil...</p>
-      </div>
-    );
+    return <Loading color="#39BFA7" />;
   }
 
   return (

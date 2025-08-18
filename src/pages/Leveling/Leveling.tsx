@@ -71,7 +71,6 @@ export function Leveling() {
         }, 300);
     };
 
-    const totalAnswered = Object.keys(answers).length;
     const progress = ((Object.keys(answers).length) / questions.length) * 100;
 
     return (

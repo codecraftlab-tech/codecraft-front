@@ -3,12 +3,15 @@ import codeCoin from "@/assets/icons/code-coin.png";
 import avatar from "@/assets/icons/UserIcon.png";
 import { capitalize } from "@/utils/format";
 import { useUser } from "@/hooks/useUser";
-import { ChangeEvent, useRef } from "react";
-import { Loading } from '@/components/common/Loading/Loading';
+import { ChangeEvent, useEffect, useRef } from "react";
+import { Loading } from "@/components/common/Loading/Loading";
+import { useLoggedInUserStorage } from "@/hooks/useLoggedInUserStorage";
 
 export function UserData() {
-  const { user, loading, updateProfilePicture } = useUser();
+  const { updateProfilePicture } = useUser();
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const { loggedInUser, loading, fetchUser } = useLoggedInUserStorage();
+  const user = loggedInUser?.user ?? null;
 
   const handleFileChange = async (e: ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
@@ -19,6 +22,10 @@ export function UserData() {
   const triggerFileSelect = () => {
     fileInputRef.current?.click();
   };
+
+  useEffect(() => {
+    fetchUser();
+  }, [fetchUser]);
 
   if (loading) return <Loading color="#ffffff" />;
 
