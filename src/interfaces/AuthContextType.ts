@@ -1,6 +1,6 @@
 import { LoggedInUser } from "./LoggedInUser";
 
-type SetLoggedInUser = (user: LoggedInUser | null) => void;
+type SetLoggedInUser = (user: LoggedInUser | null | ((prev: LoggedInUser | null) => LoggedInUser | null)) => void;
 
 export interface AuthContextType {
   loggedInUser: LoggedInUser | null;

@@ -2,11 +2,15 @@ import { render, screen } from "@testing-library/react";
 import { describe, it, expect } from "vitest";
 import "@testing-library/jest-dom/vitest";
 import { CallToAction } from "@/components/Landing/CallToAction";
+import { MemoryRouter } from "react-router-dom";
 
 describe("CallToAction", () => {
   it("Deve renderizar o componente com título, botões e estatísticas", () => {
-    render(<CallToAction />);
-
+    render(
+      <MemoryRouter>
+        <CallToAction />
+      </MemoryRouter>
+    );
     const heading = screen.getByRole("heading", {
       name: /aprenda programação de forma engajadora, personalizada e eficiente/i,
     });
@@ -22,14 +26,7 @@ describe("CallToAction", () => {
     });
     expect(botaoContato).toBeInTheDocument();
 
-    const estatisticas = [
-      "50+",
-      "Trilhas de Aprendizado",
-      "100+",
-      "Tutores Especializados",
-      "5000+",
-      "Avaliações Positivas",
-    ];
+    const estatisticas = ["50+", "Trilhas de Aprendizado", "100+", "Tutores Especializados", "5000+", "Avaliações Positivas"];
 
     estatisticas.forEach((texto) => {
       expect(screen.getByText(texto)).toBeInTheDocument();
