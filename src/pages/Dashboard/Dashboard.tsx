@@ -77,7 +77,7 @@ export function Dashboard() {
             {!eventsLoading && !eventsError && (
               <div className="flex flex-col gap-6">
                 {events.slice(0, 2).map((event) => (
-                  <FutureEvent key={event.id} id={event.id} title={event.title} location={event.location} eventDate={event.eventDate} description={event.description} image={event.image} createdAt={event.createdAt} />
+                  <FutureEvent key={event.id} id={event.id} title={event.title} location={event.location} eventDate={event.eventDate} description={event.description} image={event.image} createdAt={event.createdAt} link={event.link} />
                 ))}
               </div>
             )}

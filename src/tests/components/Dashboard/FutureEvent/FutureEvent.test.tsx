@@ -11,6 +11,7 @@ describe("FutureEvent", () => {
     location: "São Paulo",
     eventDate: "2025-08-20T10:00:00Z",
     createdAt: "2025-08-01T10:00:00Z",
+    link: "https://example.com/event",
   };
 
   it("Deve renderizar o título, local e data formatada", () => {

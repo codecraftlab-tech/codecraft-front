@@ -6,4 +6,5 @@ export interface Event {
   location: string;
   eventDate: string;
   createdAt: string;
+  link: string;
 }
