@@ -1,7 +1,7 @@
 import { Button } from "@/components/common/Button";
 import codeCoin from "@/assets/icons/code-coin.png";
 import avatar from "@/assets/icons/UserIcon.png";
-import { capitalize } from "@/utils/format";
+import { capitalize } from "@/utils/capitalize";
 import { useUser } from "@/hooks/useUser";
 import { ChangeEvent, useContext, useRef } from "react";
 import { Loading } from "@/components/common/Loading/Loading";
