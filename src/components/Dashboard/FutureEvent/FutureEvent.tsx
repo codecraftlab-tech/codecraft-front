@@ -1,7 +1,6 @@
 import { Event } from "@/interfaces/Event";
 
 export function FutureEvent({ title, location, eventDate, description, image, link }: Event) {
-  console.log(link);
   const formatDate = (isoString: string) => {
     const date = new Date(isoString);
     return date.toLocaleDateString("pt-BR", {
