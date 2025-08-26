@@ -12,36 +12,45 @@ export function QuestionPanel({ questionIds }: { questionIds: string[] }) {
     setSelectedAnswers((prev) => ({ ...prev, [question.id]: answerId }));
 
     const answer = question.answersPage.content.find((a) => a.id === answerId);
-    if (answer?.isCorrect) {
-      toast.success("Resposta correta!");
-    } else {
-      toast.error("Resposta incorreta.");
-    }
+    if (answer?.isCorrect) toast.success("Resposta correta!");
+    else toast.error("Resposta incorreta.");
   };
 
   if (loading) return <Loading color="#39BFA7" />;
 
   return (
     <div className="mt-6">
-      <h3 className="text-heading-5 font-bold mt-8">❓ Questões</h3>
       {questions.length === 0 ? (
         <p className="text-gray-500 mt-2 italic">Nenhuma questão disponível.</p>
       ) : (
-        <ul className="space-y-6 mt-4">
+        <ul className="space-y-6">
           {questions.map((q, idx) => {
             const selected = selectedAnswers[q.id];
             return (
-              <li key={q.id} className="bg-gray-100 p-4 rounded-xl text-black">
-                <p className="font-bold mb-2">
-                  {idx + 1}. {q.statement}
-                </p>
-                <ul className="space-y-2 ml-4">
-                  {q.answersPage.content.map((a) => (
-                    <li key={a.id} className={`flex items-center gap-2 p-1 rounded cursor-pointer transition ${selected === a.id ? (a.isCorrect ? "bg-green-100 text-green-800 font-semibold" : "bg-red-100 text-red-800 font-semibold") : "hover:bg-gray-200"}`} onClick={() => handleSelect(q, a.id)}>
-                      <input type="radio" name={`question-${q.id}`} checked={selected === a.id} readOnly />
-                      <span>{a.content}</span>
-                    </li>
-                  ))}
+              <li key={q.id} className="relative bg-white p-6 rounded-lg">
+                <span className="absolute top-2 right-2 text-xl text-[#F27B13] font-inter">
+                  {idx + 1}/{questions.length}
+                </span>
+
+                <p className="font-mono font-bold text-3xl mt-14 mb-8">{q.statement}</p>
+
+                <ul className="space-y-2">
+                  {q.answersPage.content.map((a) => {
+                    const isSelected = selected === a.id;
+                    const isCorrect = a.isCorrect;
+
+                    return (
+                      <li
+                        key={a.id}
+                        className={`flex items-center gap-3 p-3 rounded-sm cursor-pointer transition 
+                ${isSelected ? (isCorrect ? "bg-[#9CD941] font-semibold" : "bg-[#EF9A9A] font-semibold") : "bg-[#A3C2F3] hover:opacity-80"}`}
+                        onClick={() => handleSelect(q, a.id)}
+                      >
+                        <input type="radio" name={`question-${q.id}`} checked={isSelected} readOnly className="accent-blue-500" />
+                        <span className="text-black">{a.content}</span>
+                      </li>
+                    );
+                  })}
                 </ul>
               </li>
             );

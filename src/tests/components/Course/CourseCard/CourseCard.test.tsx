@@ -12,6 +12,10 @@ describe("CourseCard", () => {
     description: "Descrição do curso de teste",
     category: "Categoria de Teste",
     workload: 40,
+    isActive: true,
+    unitsPage: {
+      content: [],
+    },
   };
 
   beforeEach(() => {
@@ -40,13 +44,13 @@ describe("CourseCard", () => {
 
   it("O link deve apontar para a rota correta", () => {
     const link = screen.getByRole("link");
-    expect(link).toHaveAttribute("href", `/lesson/${course.id}`);
+    expect(link).toHaveAttribute("href", `/course/${course.id}`);
   });
 
   it("Deve renderizar a imagem fallback quando não fornecida", () => {
     render(
       <MemoryRouter>
-        <CourseCard id="2" title="Outro Curso" img={undefined} description="Descrição do outro curso" category="Categoria Teste" workload={20} />
+        <CourseCard id="2" title="Outro Curso" img={undefined} description="Descrição do outro curso" category="Categoria Teste" workload={20} isActive={true} unitsPage={{ content: [] }} />
       </MemoryRouter>
     );
 
