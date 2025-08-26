@@ -14,4 +14,6 @@ export interface DropdownProps<T> {
   textColor: string;
   hoverColor: string;
   titleColor: string;
+  onClose: () => void;
+  withDividers?: boolean;
 }

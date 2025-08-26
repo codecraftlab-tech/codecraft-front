@@ -1,7 +1,5 @@
-import { Lesson } from "./Lesson";
-
 export interface LessonPanelProps {
-  lesson: Lesson | null;
+  lessonId: string;
   onPrevLesson: () => void;
   onNextLesson: () => void;
   disablePrev: boolean;

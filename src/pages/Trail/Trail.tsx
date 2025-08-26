@@ -10,7 +10,6 @@ import { useParams } from "react-router-dom";
 export function Trail() {
   const { id } = useParams<{ id: string }>();
   const { trail, loading, error } = useTrail(id!);
-  console.log(trail);
 
   if (loading) return <Loading color="#39BFA7" />;
   if (error) return <p className="text-red-500 text-center">{error}</p>;

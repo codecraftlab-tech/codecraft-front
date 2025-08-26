@@ -84,6 +84,7 @@ export function Course() {
                         currentIndex={selectedLessonIndex}
                         isOpen={isLessonDropdownOpen}
                         onToggle={() => setIsLessonDropdownOpen((prev) => !prev)}
+                        onClose={() => setIsLessonDropdownOpen(false)}
                         onSelect={(index) => {
                           setSelectedLessonIndex(index);
                           setIsLessonDropdownOpen(false);
@@ -92,8 +93,8 @@ export function Course() {
                         icon={Monitor}
                         bgColor="#F27B13"
                         dropdownColor="#F7963D"
-                        textColor="#FFFFFF"
-                        hoverColor="#F27B13"
+                        textColor="#000000"
+                        hoverColor="#FFFFFF"
                         titleColor="#FFFFFF"
                       />
 
@@ -103,6 +104,7 @@ export function Course() {
                         currentIndex={selectedUnitIndex}
                         isOpen={isUnitDropdownOpen}
                         onToggle={() => setIsUnitDropdownOpen((prev) => !prev)}
+                        onClose={() => setIsUnitDropdownOpen(false)}
                         onSelect={(index) => {
                           setSelectedUnitIndex(index);
                           setSelectedUnitId(course.unitsPage!.content[index].id);
@@ -115,10 +117,11 @@ export function Course() {
                         textColor="#FFFFFF"
                         hoverColor="#F27B13"
                         titleColor=""
+                        withDividers
                       />
                     </div>
 
-                    {currentLesson ? <LessonPanel lesson={currentLesson ?? null} onPrevLesson={() => setSelectedLessonIndex((prev) => prev - 1)} onNextLesson={() => setSelectedLessonIndex((prev) => prev + 1)} disablePrev={selectedLessonIndex === 0} disableNext={selectedLessonIndex === lessons.length - 1} /> : <p className="text-center text-black bg-white h-full font-mono p-4">Nenhuma lição disponível neste módulo.</p>}
+                    {currentLesson ? <LessonPanel lessonId={currentLesson.id} onPrevLesson={() => setSelectedLessonIndex((prev) => Math.max(prev - 1, 0))} onNextLesson={() => setSelectedLessonIndex((prev) => Math.min(prev + 1, lessons.length - 1))} disablePrev={selectedLessonIndex === 0} disableNext={selectedLessonIndex === lessons.length - 1} /> : <p className="text-center text-black bg-white h-full font-mono p-4">Nenhuma lição disponível neste módulo.</p>}
                   </>
                 )}
               </div>
