@@ -1,4 +1,4 @@
-import { Lesson } from "@/interfaces/Lesson";
+import { Lesson } from "@/interfaces/LessonPanelProps";
 import { useState } from "react";
 import toast from "react-hot-toast";
 

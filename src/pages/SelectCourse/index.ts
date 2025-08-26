@@ -1,1 +1,0 @@
-export { SelectCourse } from "./SelectCourse";

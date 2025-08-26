@@ -20,7 +20,7 @@ export function CourseCard({ id, title, img }: Course) {
         </div>
       </div>
       <div className="mt-4 w-full flex justify-center">
-        <Link to={`/lesson/${id}`} className="block transition-transform hover:scale-105">
+        <Link to={`/course/${id}`} className="block transition-transform hover:scale-105">
           <img src={img || CubeIcon} alt={title} className="w-50 h-50" />
         </Link>
       </div>

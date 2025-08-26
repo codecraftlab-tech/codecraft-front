@@ -1,3 +1,5 @@
+import { Unit } from "./Unit";
+
 export interface Course {
   id: string;
   title: string;
@@ -5,4 +7,8 @@ export interface Course {
   category: string;
   workload: number;
   img?: string;
+  isActive: boolean;
+  unitsPage: {
+    content: Unit[];
+  };
 }

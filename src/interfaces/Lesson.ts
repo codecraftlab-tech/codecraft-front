@@ -3,17 +3,13 @@ export interface Lesson {
   title: string;
   content: string;
   urlVideo: string | null;
-  materials: { name: string; url: string }[];
-  questions: {
-    id: string;
-    statement: string;
-    status: string;
-    questionType: string;
-    level: string;
-    answers: {
+  questionsPage: {
+    content: {
       id: string;
-      text: string;
-      isCorrect: boolean;
+      statement: string;
+      status: boolean;
+      questionType: string;
+      level: string;
     }[];
-  }[];
+  };
 }
