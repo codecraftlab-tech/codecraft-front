@@ -59,10 +59,10 @@ export function LessonPanel({ lessonId, onPrevLesson, onNextLesson, disablePrev,
 
       <div className="flex-1 relative pt-6 px-8 text-black bg-white text-left font-mono rounded-xl overflow-auto">{loading || !slides.length ? <Loading color="#39BFA7" /> : currentSlide.type === "lesson" ? <LessonContent lessonId={currentSlide.data.id} /> : <QuestionPanel questionIds={currentSlide.data.questionIds} />}</div>
       <div className="absolute bottom-4 right-4 flex gap-2">
-        <Button btn="btn" btnType="btn-gradient" font="font-mono" text="text-large" type="button" style={{ padding: "10px 10px" }} onClick={handlePrev} disabled={currentSlideIndex === 0 ? disablePrev : false}>
+        <Button btn="btn" btnType="btn-gradient" font="font-mono" text="text-large" type="button" aria-label="Anterior" style={{ padding: "10px 10px" }} onClick={handlePrev} disabled={currentSlideIndex === 0 ? disablePrev : false}>
           <ArrowLeft size={24} />
         </Button>
-        <Button btn="btn" btnType="btn-gradient-2" font="font-mono" text="text-large" type="button" style={{ padding: "10px 10px" }} onClick={handleNext} disabled={currentSlideIndex === slides.length - 1 ? disableNext : false}>
+        <Button btn="btn" btnType="btn-gradient-2" font="font-mono" text="text-large" type="button" aria-label="Próximo" style={{ padding: "10px 10px" }} onClick={handleNext} disabled={currentSlideIndex === slides.length - 1 ? disableNext : false}>
           <ArrowRight size={24} />
         </Button>
       </div>

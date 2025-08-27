@@ -2,16 +2,7 @@ import { useState, useEffect } from "react";
 import toast from "react-hot-toast";
 import { api } from "@/services/api";
 import { Trail } from "@/interfaces/Trail";
-
-interface TrailsResponse {
-  content: Trail[];
-  pageNumber: number;
-  pageSize: number;
-  totalElements: number;
-  totalPages: number;
-  first: boolean;
-  last: boolean;
-}
+import { TrailsResponse } from "@/interfaces/TrailsResponse";
 
 export function useTrails() {
   const [trails, setTrails] = useState<Trail[]>([]);
