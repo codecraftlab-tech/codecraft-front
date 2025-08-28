@@ -44,10 +44,6 @@ export function Course() {
     }
   }, [unit]);
 
-  if (loading) {
-    return <Loading color="#39BFA7" />;
-  }
-
   const currentLesson = lessons[selectedLessonIndex];
 
   const handlePrevLesson = () => {
@@ -67,7 +63,7 @@ export function Course() {
   };
 
   return loading ? (
-    <Loading color="#F27B13" />
+    <Loading color="#39BFA7" />
   ) : (
     <div className="min-h-screen flex bg-cover bg-center" style={{ backgroundImage: `url(${bgImage})` }}>
       <div className="shadow-md fixed h-full">

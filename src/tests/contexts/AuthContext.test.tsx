@@ -68,7 +68,7 @@ describe("AuthContextComponent", () => {
   });
 
   it("Deve setar loggedInUser como null se localStorage tiver JSON inválido", () => {
-    vi.spyOn(localStorage, "getItem").mockImplementation(() => "{ inválido json }");
+    vi.spyOn(localStorage, "getItem").mockImplementation(() => "{ invalid json }");
     renderWithConsumer();
     expect(receivedUser).toBe(null);
   });

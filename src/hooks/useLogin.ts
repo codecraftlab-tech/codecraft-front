@@ -4,6 +4,7 @@ import toast from "react-hot-toast";
 import { api } from "@/services/api";
 import { LoginFormData } from "@/interfaces/LoginFormData";
 import { AuthContext } from "@/contexts/AuthContext";
+import { User } from "@/interfaces/User";
 
 export function useLogin() {
   const [isLoading, setIsLoading] = useState(false);
@@ -25,7 +26,7 @@ export function useLogin() {
 
       if (trustedToken && response.status === 200) {
         const newToken = response.data.token || response.data.response;
-        const updatedUser = loggedInUser ? { ...loggedInUser, token: newToken } : { token: newToken, user: {} as any };
+        const updatedUser = loggedInUser ? { ...loggedInUser, token: newToken } : { token: newToken, user: {} as User };
         setLoggedInUser(updatedUser);
         localStorage.setItem("loggedInUser", JSON.stringify(updatedUser));
         navigate("/dashboard");
