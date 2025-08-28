@@ -1,45 +1,55 @@
-import { Lesson } from "@/interfaces/Lesson";
 import { useState } from "react";
 import toast from "react-hot-toast";
+import { useQuestions } from "@/hooks/useQuestions";
+import { Question } from "@/interfaces/Question";
+import { Loading } from "@/components/common/Loading";
 
-export function QuestionPanel({ questions }: { questions: Lesson["questions"] }) {
+export function QuestionPanel({ questionIds }: { questionIds: string[] }) {
+  const { questions, loading } = useQuestions(questionIds);
   const [selectedAnswers, setSelectedAnswers] = useState<{ [questionId: string]: string }>({});
 
-  const handleSelect = (question: Lesson["questions"][0], answerId: string) => {
+  const handleSelect = (question: Question, answerId: string) => {
     setSelectedAnswers((prev) => ({ ...prev, [question.id]: answerId }));
 
-    const answer = question.answers.find((a) => a.id === answerId);
-
-    if (answer?.isCorrect) {
-      toast.success("Resposta correta!");
-    } else {
-      toast.error("Resposta incorreta.");
-    }
+    const answer = question.answersPage.content.find((a) => a.id === answerId);
+    if (answer?.isCorrect) toast.success("Resposta correta!");
+    else toast.error("Resposta incorreta.");
   };
+
+  function getAnswerClass(isSelected: boolean, isCorrect: boolean) {
+    if (isSelected) {
+      return isCorrect ? "bg-[#9CD941] font-semibold" : "bg-[#EF9A9A] font-semibold";
+    }
+    return "bg-[#A3C2F3] hover:opacity-80";
+  }
+
+  if (loading) return <Loading color="#39BFA7" />;
 
   return (
     <div className="mt-6">
-      <h3 className="text-heading-5 font-bold mt-8">❓ Questões</h3>
-
-      {questions?.length > 0 ? (
-        <ul className="space-y-6 mt-4">
-          {questions.map((question, qIdx) => {
-            const selectedAnswerId = selectedAnswers[question.id];
-
+      {questions.length === 0 ? (
+        <p className="text-gray-500 mt-2 italic">Nenhuma questão disponível.</p>
+      ) : (
+        <ul className="space-y-6">
+          {questions.map((q, idx) => {
+            const selected = selectedAnswers[q.id];
             return (
-              <li key={question.id} className="bg-gray-100 p-4 rounded-xl text-black">
-                <p className="font-bold mb-2">
-                  {qIdx + 1}. {question.statement}
-                </p>
+              <li key={q.id} className="relative bg-white p-6 rounded-lg">
+                <span className="absolute top-2 right-2 text-xl text-[#F27B13] font-inter">
+                  {idx + 1}/{questions.length}
+                </span>
 
-                <ul className="space-y-2 ml-4">
-                  {question.answers.map((answer) => {
-                    const isSelected = selectedAnswerId === answer.id;
+                <p className="font-mono font-bold text-3xl mt-14 mb-8">{q.statement}</p>
+
+                <ul className="space-y-2">
+                  {q.answersPage.content.map((a) => {
+                    const isSelected = selected === a.id;
+                    const isCorrect = a.isCorrect;
 
                     return (
-                      <li key={answer.id} className={`flex items-center gap-2 p-1 rounded cursor-pointer transition ${isSelected ? (answer.isCorrect ? "bg-green-100 text-green-800 font-semibold" : "bg-red-100 text-red-800 font-semibold") : "hover:bg-gray-200"}`} onClick={() => handleSelect(question, answer.id)}>
-                        <input type="radio" name={`question-${question.id}`} checked={isSelected} readOnly />
-                        <span>{answer.text}</span>
+                      <li key={a.id} className={`flex items-center gap-3 p-3 rounded-sm cursor-pointer transition ${getAnswerClass(isSelected, isCorrect)}`} onClick={() => handleSelect(q, a.id)}>
+                        <input type="radio" name={`question-${q.id}`} checked={isSelected} readOnly className="accent-blue-500" />
+                        <span className="text-black">{a.content}</span>
                       </li>
                     );
                   })}
@@ -48,8 +58,6 @@ export function QuestionPanel({ questions }: { questions: Lesson["questions"] })
             );
           })}
         </ul>
-      ) : (
-        <p className="text-gray-500 mt-2 italic">Nenhuma questão disponível para esta lição.</p>
       )}
     </div>
   );

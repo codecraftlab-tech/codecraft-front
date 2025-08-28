@@ -4,5 +4,13 @@ export interface Unit {
   id: string;
   title: string;
   description: string;
-  lessons: Lesson[];
+  minimumDuration: string;
+  questionsQuantity: number;
+  moduleOrder: number;
+  level: number;
+  courseId: string;
+  isActive: boolean;
+  lessonsPage: {
+    content: Lesson[];
+  };
 }

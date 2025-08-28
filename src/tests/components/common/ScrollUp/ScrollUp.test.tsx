@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import userEvent from "@testing-library/user-event";
 import { ScrollUp } from "@/components/Landing/ScrollUp";
-import { act } from "react-dom/test-utils";
+import { act } from "react";
 
 describe("ScrollUp", () => {
   let scrollY = 0;
@@ -39,10 +39,9 @@ describe("ScrollUp", () => {
 
     expect(button).toHaveClass("opacity-0");
 
-    await act(() => {
+    await act(async () => {
       scrollY = 300;
       window.dispatchEvent(new Event("scroll"));
-      return Promise.resolve();
     });
 
     expect(button).toHaveClass("opacity-100");
@@ -53,18 +52,16 @@ describe("ScrollUp", () => {
     render(<ScrollUp />);
     const button = screen.getByRole("button", { name: /voltar ao topo/i });
 
-    await act(() => {
+    await act(async () => {
       scrollY = 300;
       window.dispatchEvent(new Event("scroll"));
-      return Promise.resolve();
     });
 
     expect(button).toHaveClass("opacity-100");
 
-    await act(() => {
+    await act(async () => {
       scrollY = 150;
       window.dispatchEvent(new Event("scroll"));
-      return Promise.resolve();
     });
 
     expect(button).toHaveClass("opacity-0");
@@ -76,8 +73,10 @@ describe("ScrollUp", () => {
     render(<ScrollUp />);
     const button = screen.getByRole("button", { name: /voltar ao topo/i });
 
-    window.scrollY = 250;
-    window.dispatchEvent(new Event("scroll"));
+    await act(async () => {
+      scrollY = 250;
+      window.dispatchEvent(new Event("scroll"));
+    });
 
     await user.click(button);
     expect(window.scrollTo).toHaveBeenCalledWith({

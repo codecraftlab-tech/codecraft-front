@@ -29,6 +29,10 @@ export function useAuthCode() {
       setLoggedInUser(response.data);
       localStorage.setItem("loggedInUser", JSON.stringify(response.data));
 
+      if (response.data.trustedToken) {
+        localStorage.setItem("trustedToken", response.data.trustedToken);
+      }
+
       if (origin === "signup") {
         navigate("/profile");
       } else if (origin === "login") {

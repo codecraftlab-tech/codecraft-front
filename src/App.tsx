@@ -10,12 +10,12 @@ import { Profile } from "./pages/Profile";
 import { ForgotPassword } from "./pages/ForgotPassword";
 import { ResetPassword } from "./pages/ResetPassword";
 import { PrivateRoute } from "@/components/common/PrivateRoute";
-import { DiscoverTracks } from "./pages/DiscoverTracks/DiscoverTracks";
-import { YourTracks } from "./pages/YourTracks/YourTracks";
+import { Trails } from "./pages/Trails";
+import { YourTracks } from "./pages/YourTracks";
 import { NotFound } from "./pages/NotFound";
-import { SelectCourse } from "./pages/SelectCourse/SelectCourse";
+import { Trail } from "./pages/Trail";
 import { Forum } from "./pages/Forum/Forum";
-import { Lesson } from "./pages/Lesson";
+import { Course } from "./pages/Course";
 import { Leveling } from "./pages/Leveling";
 
 function App() {
@@ -51,28 +51,28 @@ function App() {
           <Route path="/dashboard" element={<SimpleLayout />}>
             <Route index element={<Dashboard />} />
           </Route>
-          <Route path="/discovertrail" element={<SimpleLayout />}>
-            <Route index element={<DiscoverTracks />} />
+          <Route path="/trails" element={<SimpleLayout />}>
+            <Route index element={<Trails />} />
           </Route>
           <Route path="/profile" element={<SimpleLayout />}>
             <Route index element={<Profile />} />
           </Route>
-          <Route path="/yourtracks" element={<SimpleLayout />}>
+          <Route path="/trails" element={<SimpleLayout />}>
             <Route index element={<YourTracks />} />
           </Route>
-          <Route path="/selectcourse" element={<SimpleLayout />}>
-            <Route index element={<SelectCourse />} />
+          <Route path="/trail/:id" element={<SimpleLayout />}>
+            <Route index element={<Trail />} />
           </Route>
           <Route path="/forum" element={<SimpleLayout />}>
-          <Route index element={<Forum />} />
-        </Route>
-          <Route path="/lesson/:id" element={<SimpleLayout />}>
-            <Route index element={<Lesson />} />
+            <Route index element={<Forum />} />
+          </Route>
+          <Route path="/course/:id" element={<SimpleLayout />}>
+            <Route index element={<Course />} />
           </Route>
           <Route path="/leveling" element={<SimpleLayout />}>
             <Route index element={<Leveling />} />
           </Route>
-          </Route>
+        </Route>
       </Routes>
     </>
   );

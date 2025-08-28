@@ -14,37 +14,16 @@ describe("Footer", () => {
   });
 
   it("Deve renderizar o componente Footer com elementos principais", () => {
-    const footerText = screen.getByText(
-      /A maior plataforma adaptativa para ensino de programação!/i
-    );
+    const footerText = screen.getByText(/A maior plataforma adaptativa para ensino de programação!/i);
     expect(footerText).toBeInTheDocument();
 
-    const socialIcons = [
-      "Facebook",
-      "Instagram",
-      "LinkedIn",
-      "Twitter",
-      "YouTube",
-    ];
+    const socialIcons = ["Facebook", "Instagram", "LinkedIn", "Twitter", "YouTube"];
     socialIcons.forEach((icon) => {
       const iconElement = screen.getByAltText(`Ícone do ${icon}`);
       expect(iconElement).toBeInTheDocument();
     });
 
-    const allLinks = [
-      "Desenvolvimento",
-      "HTML",
-      "Java",
-      "CSS",
-      "Sobre",
-      "Torne-se instrutor",
-      "Contato",
-      "Carreira",
-      "Central de ajuda",
-      "Perguntas frequentes",
-      "Termos e condições",
-      "Política de privacidade",
-    ];
+    const allLinks = ["Desenvolvimento", "HTML", "Java", "CSS", "Sobre", "Torne-se instrutor", "Contato", "Carreira", "Central de ajuda", "Perguntas frequentes", "Termos e condições", "Política de privacidade"];
     allLinks.forEach((linkText) => {
       const link = screen.getByText(linkText);
       expect(link).toBeInTheDocument();
@@ -52,9 +31,9 @@ describe("Footer", () => {
 
     expect(screen.getByAltText("App Store")).toBeInTheDocument();
     expect(screen.getByAltText("Play Store")).toBeInTheDocument();
-    expect(
-      screen.getByText(/© 2024 - CodeCraft. Todos os direitos reservados/i)
-    ).toBeInTheDocument();
+
+    const currentYear = new Date().getFullYear();
+    expect(screen.getByText(`© ${currentYear} - CodeCraft. Todos os direitos reservados`)).toBeInTheDocument();
   });
 
   it("Deve alterar o ícone ao passar o mouse (hover) em uma rede social", () => {
@@ -63,12 +42,10 @@ describe("Footer", () => {
 
     fireEvent.mouseEnter(facebookIcon);
     const hoverSrc = facebookIcon.getAttribute("src");
-
     expect(hoverSrc).not.toBe(defaultSrc);
 
     fireEvent.mouseLeave(facebookIcon);
     const afterLeaveSrc = facebookIcon.getAttribute("src");
-
     expect(afterLeaveSrc).toBe(defaultSrc);
   });
 });

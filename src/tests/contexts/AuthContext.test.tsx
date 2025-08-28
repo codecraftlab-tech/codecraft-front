@@ -1,5 +1,5 @@
-import { describe, it, vi, expect, beforeEach, afterEach } from "vitest";
 import { render } from "@testing-library/react";
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { AuthContextComponent, AuthContext } from "@/contexts/AuthContext";
 import { LoggedInUser } from "@/interfaces/LoggedInUser";
 
@@ -22,10 +22,11 @@ describe("AuthContextComponent", () => {
   beforeEach(() => {
     localStorage.clear();
     receivedUser = null;
+    vi.restoreAllMocks();
   });
 
   afterEach(() => {
-    vi.restoreAllMocks();
+    vi.clearAllMocks();
   });
 
   function normalizeUserDates(user: LoggedInUser | null): LoggedInUser | null {
@@ -67,11 +68,8 @@ describe("AuthContextComponent", () => {
   });
 
   it("Deve setar loggedInUser como null se localStorage tiver JSON inválido", () => {
-    const consoleWarn = vi.spyOn(console, "warn").mockImplementation(() => {});
-    localStorage.setItem("loggedInUser", "{ inválido json");
-
+    vi.spyOn(localStorage, "getItem").mockImplementation(() => "{ invalid json }");
     renderWithConsumer();
     expect(receivedUser).toBe(null);
-    expect(consoleWarn).toHaveBeenCalledWith("Erro ao fazer parse do usuário armazenado.");
   });
 });

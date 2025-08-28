@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useContext } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import UserIcon from "@/assets/icons/UserIcon.png";
 import DashIcon from "@/assets/icons/DashIcon.png";
@@ -11,10 +11,12 @@ import LogoPNG from "@/assets/Icons/Logo_PNG.png";
 import LogoutIcon from "@/assets/icons/LogoutIcon.png";
 import { Button } from "@/components/common/Button";
 import coroaPremium from "@/assets/icons/CoroaPremium2.png";
-import { useUser } from "@/hooks/useUser";
+import { AuthContext } from "@/contexts/AuthContext";
+import { Loading } from "../Loading/Loading";
 
 export function Sidebar() {
-  const { user } = useUser();
+  const { loggedInUser, loading } = useContext(AuthContext);
+  const user = loggedInUser?.user ?? null;
   const location = useLocation();
   const isDashboard = location.pathname.startsWith("/dashboard");
   const [activeMenu, setActiveMenu] = useState<string | null>(isDashboard ? "dashboard" : null);
@@ -26,7 +28,7 @@ export function Sidebar() {
   const menuItems = [
     { key: userName, icon: UserIcon, alt: "User Icon", route: "/profile", crown: false },
     { key: "dashboard", icon: DashIcon, alt: "Dashboard Icon", route: "/dashboard", crown: false },
-    { key: "trilhas", icon: TrilhaIcon, alt: "Trilha Icon", route: "/discovertrail", crown: false },
+    { key: "trilhas", icon: TrilhaIcon, alt: "Trilha Icon", route: "/trails", crown: false },
     { key: "fórum", icon: ForumIcon, alt: "Forum Icon", route: "/forum", crown: false },
     { key: "Bate-Papo", icon: ChatIcon, alt: "Chat Icon", route: "/chat", crown: false },
     { key: "calendário", icon: CalendarIcon, alt: "Calendar Icon", route: "/calendar", crown: true },
@@ -54,6 +56,8 @@ export function Sidebar() {
     if (activeMenu) document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [activeMenu]);
+
+  if (loading) return <Loading color="#ffffff" />;
 
   return (
     <div className="relative flex">

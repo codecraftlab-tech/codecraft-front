@@ -11,17 +11,13 @@ import { FutureEvent } from "@/components/Dashboard/FutureEvent/FutureEvent";
 import { TutorCard } from "@/components/Dashboard/TutorCard/TutorCard";
 import { useEvents } from "@/hooks/useEvents";
 import { Loading } from "@/components/common/Loading/Loading";
-import { useLoggedInUserStorage } from "@/hooks/useLoggedInUserStorage";
-import { useEffect } from "react";
+import { useContext } from "react";
+import { AuthContext } from "@/contexts/AuthContext";
 
 export function Dashboard() {
-  const { loggedInUser, loading, fetchUser } = useLoggedInUserStorage();
+  const { loggedInUser, loading } = useContext(AuthContext);
   const { events, loading: eventsLoading, error: eventsError } = useEvents();
   const user = loggedInUser?.user ?? null;
-
-  useEffect(() => {
-    fetchUser();
-  }, [fetchUser]);
 
   if (loading) {
     return <Loading color="#39BFA7" />;
@@ -81,7 +77,7 @@ export function Dashboard() {
             {!eventsLoading && !eventsError && (
               <div className="flex flex-col gap-6">
                 {events.slice(0, 2).map((event) => (
-                  <FutureEvent key={event.id} id={event.id} title={event.title} location={event.location} eventDate={event.eventDate} description={event.description} image={event.image} createdAt={event.createdAt} />
+                  <FutureEvent key={event.id} id={event.id} title={event.title} location={event.location} eventDate={event.eventDate} description={event.description} image={event.image} createdAt={event.createdAt} link={event.link} />
                 ))}
               </div>
             )}

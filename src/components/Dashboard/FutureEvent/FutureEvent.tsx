@@ -1,6 +1,6 @@
 import { Event } from "@/interfaces/Event";
 
-export function FutureEvent({ title, location, eventDate, description, image }: Event) {
+export function FutureEvent({ title, location, eventDate, description, image, link }: Event) {
   const formatDate = (isoString: string) => {
     const date = new Date(isoString);
     return date.toLocaleDateString("pt-BR", {
@@ -17,7 +17,9 @@ export function FutureEvent({ title, location, eventDate, description, image }: 
       </div>
 
       <div className="ml-4 flex flex-col justify-between flex-1 overflow-hidden">
-        <h3 className="font-mono font-extrabold text-xl text-black line-clamp-2">{title}</h3>
+        <a href={link} target="_blank" rel="noopener noreferrer" className="w-fit group relative">
+          <h3 className="font-mono font-extrabold text-xl text-black line-clamp-2 after:content-[' '] after:absolute after:left-0 after:-bottom-0 after:w-0 after:h-[2px] after:bg-black after:transition-all after:duration-300 group-hover:after:w-full">{title}</h3>
+        </a>
         <p className="font-inter text-md text-[#6E7485] mt-1">
           {location} - {formatDate(eventDate)}
         </p>
