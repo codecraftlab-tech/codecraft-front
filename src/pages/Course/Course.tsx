@@ -50,6 +50,22 @@ export function Course() {
 
   const currentLesson = lessons[selectedLessonIndex];
 
+  const handlePrevLesson = () => {
+    setSelectedLessonIndex((prev) => Math.max(prev - 1, 0));
+  };
+
+  const handleNextLesson = () => {
+    setSelectedLessonIndex((prev) => Math.min(prev + 1, lessons.length - 1));
+  };
+
+  const renderLessonPanel = () => {
+    if (!currentLesson) {
+      return <p className="text-center text-black bg-white h-full font-mono p-4">Nenhuma lição disponível neste módulo.</p>;
+    }
+
+    return <LessonPanel lessonId={currentLesson.id} onPrevLesson={handlePrevLesson} onNextLesson={handleNextLesson} disablePrev={selectedLessonIndex === 0} disableNext={selectedLessonIndex === lessons.length - 1} />;
+  };
+
   return loading ? (
     <Loading color="#F27B13" />
   ) : (
@@ -121,7 +137,7 @@ export function Course() {
                       />
                     </div>
 
-                    {currentLesson ? <LessonPanel lessonId={currentLesson.id} onPrevLesson={() => setSelectedLessonIndex((prev) => Math.max(prev - 1, 0))} onNextLesson={() => setSelectedLessonIndex((prev) => Math.min(prev + 1, lessons.length - 1))} disablePrev={selectedLessonIndex === 0} disableNext={selectedLessonIndex === lessons.length - 1} /> : <p className="text-center text-black bg-white h-full font-mono p-4">Nenhuma lição disponível neste módulo.</p>}
+                    {renderLessonPanel()}
                   </>
                 )}
               </div>

@@ -16,6 +16,13 @@ export function QuestionPanel({ questionIds }: { questionIds: string[] }) {
     else toast.error("Resposta incorreta.");
   };
 
+  function getAnswerClass(isSelected: boolean, isCorrect: boolean) {
+    if (isSelected) {
+      return isCorrect ? "bg-[#9CD941] font-semibold" : "bg-[#EF9A9A] font-semibold";
+    }
+    return "bg-[#A3C2F3] hover:opacity-80";
+  }
+
   if (loading) return <Loading color="#39BFA7" />;
 
   return (
@@ -40,12 +47,7 @@ export function QuestionPanel({ questionIds }: { questionIds: string[] }) {
                     const isCorrect = a.isCorrect;
 
                     return (
-                      <li
-                        key={a.id}
-                        className={`flex items-center gap-3 p-3 rounded-sm cursor-pointer transition 
-                ${isSelected ? (isCorrect ? "bg-[#9CD941] font-semibold" : "bg-[#EF9A9A] font-semibold") : "bg-[#A3C2F3] hover:opacity-80"}`}
-                        onClick={() => handleSelect(q, a.id)}
-                      >
+                      <li key={a.id} className={`flex items-center gap-3 p-3 rounded-sm cursor-pointer transition ${getAnswerClass(isSelected, isCorrect)}`} onClick={() => handleSelect(q, a.id)}>
                         <input type="radio" name={`question-${q.id}`} checked={isSelected} readOnly className="accent-blue-500" />
                         <span className="text-black">{a.content}</span>
                       </li>
