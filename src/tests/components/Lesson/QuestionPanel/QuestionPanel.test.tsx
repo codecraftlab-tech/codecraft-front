@@ -43,10 +43,33 @@ describe("QuestionPanel", () => {
     expect(screen.getByText("Resposta 1")).toBeInTheDocument();
   });
 
-  it("chama toast ao selecionar resposta correta ou incorreta", () => {
+  it("chama toast.success ao selecionar resposta correta", () => {
     const successMock = vi.fn();
-    const errorMock = vi.fn();
     (toast.success as Mock) = successMock;
+
+    mockUseQuestions.mockReturnValue({
+      questions: [
+        {
+          id: "q1",
+          statement: "Pergunta 1?",
+          answersPage: {
+            content: [
+              { id: "a1", content: "Correta", isCorrect: true },
+              { id: "a2", content: "Incorreta", isCorrect: false },
+            ],
+          },
+        },
+      ],
+      loading: false,
+    });
+
+    render(<QuestionPanel questionIds={["q1"]} />);
+    fireEvent.click(screen.getByText("Correta"));
+    expect(successMock).toHaveBeenCalled();
+  });
+
+  it("chama toast.error ao selecionar resposta incorreta", () => {
+    const errorMock = vi.fn();
     (toast.error as Mock) = errorMock;
 
     mockUseQuestions.mockReturnValue({
@@ -66,10 +89,6 @@ describe("QuestionPanel", () => {
     });
 
     render(<QuestionPanel questionIds={["q1"]} />);
-
-    fireEvent.click(screen.getByText("Correta"));
-    expect(successMock).toHaveBeenCalled();
-
     fireEvent.click(screen.getByText("Incorreta"));
     expect(errorMock).toHaveBeenCalled();
   });
