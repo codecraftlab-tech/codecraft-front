@@ -50,22 +50,11 @@ export function QuestionPanel({ questionIds }: { questionIds: string[] }) {
                   {q.answersPage.content.map((a) => {
                     const isSelected = selected === a.id;
                     const isCorrect = a.isCorrect;
-                    const isDisabled = !!selected && !isSelected; // se já respondeu e não é a escolhida
+                    const isDisabled = !!selected && !isSelected;
 
                     return (
-                      <li
-                        key={a.id}
-                        className={`flex items-center gap-3 p-3 rounded-sm cursor-pointer transition ${getAnswerClass(isSelected, isCorrect, isDisabled)}`}
-                        onClick={() => !selected && handleSelect(q, a.id)} // só deixa clicar se não respondeu ainda
-                      >
-                        <input
-                          type="radio"
-                          name={`question-${q.id}`}
-                          checked={isSelected}
-                          readOnly
-                          disabled={!!selected} // desabilita o input quando já respondeu
-                          className="accent-blue-500"
-                        />
+                      <li key={a.id} className={`flex items-center gap-3 p-3 rounded-sm cursor-pointer transition ${getAnswerClass(isSelected, isCorrect, isDisabled)}`} onClick={() => !selected && handleSelect(q, a.id)}>
+                        <input type="radio" name={`question-${q.id}`} checked={isSelected} readOnly disabled={!!selected} className="accent-blue-500" />
                         <span className="text-black">{a.content}</span>
                       </li>
                     );
