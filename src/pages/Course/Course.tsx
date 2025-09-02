@@ -84,7 +84,7 @@ export function Course() {
               <ArrowLeft size={32} />
             </button>
             <h2 className="font-extrabold font-mono text-heading-3">{course?.title.toUpperCase()}</h2>
-            <Link to={`/forum/${course?.id}`} className="bg-[#F27B13] text-white ml-auto font-mono px-4 py-2 rounded cursor-pointer flex items-center hover:bg-[#F7963D]">
+            <Link to={`/forum/${course?.id}`} className="bg-[#F27B13] text-white ml-auto font-mono font-bold px-4 py-2 rounded cursor-pointer flex items-center hover:bg-[#F7963D]">
               Fórum do Curso
             </Link>
           </div>
