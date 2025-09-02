@@ -12,6 +12,7 @@ import { useUnit } from "@/hooks/useUnit";
 import { Dropdown } from "@/components/Lesson/Dropdown";
 import { Monitor, Book } from "lucide-react";
 import { Lesson } from "@/interfaces/Lesson";
+import { Link } from "react-router-dom";
 
 export function Course() {
   const { id } = useParams<{ id: string }>();
@@ -83,6 +84,9 @@ export function Course() {
               <ArrowLeft size={32} />
             </button>
             <h2 className="font-extrabold font-mono text-heading-3">{course?.title.toUpperCase()}</h2>
+            <Link to={`/forum/${course?.id}`} className="bg-[#F27B13] text-white ml-auto font-mono px-4 py-2 rounded cursor-pointer flex items-center hover:bg-[#F7963D]">
+              Fórum do Curso
+            </Link>
           </div>
           <div className="flex flex-1 gap-6 bg-gray-200">
             <div className="w-3/5 h-full">
