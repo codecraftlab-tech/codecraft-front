@@ -1,0 +1,1 @@
+export { CoursesCard } from "./CoursesCard";

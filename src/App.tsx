@@ -17,6 +17,7 @@ import { Trail } from "./pages/Trail";
 import { Forum } from "./pages/Forum/Forum";
 import { Course } from "./pages/Course";
 import { Leveling } from "./pages/Leveling";
+import { Courses } from "./pages/Courses";
 
 function App() {
   return (
@@ -57,7 +58,7 @@ function App() {
           <Route path="/profile" element={<SimpleLayout />}>
             <Route index element={<Profile />} />
           </Route>
-          <Route path="/trails" element={<SimpleLayout />}>
+          <Route path="/yourtracks" element={<SimpleLayout />}>
             <Route index element={<YourTracks />} />
           </Route>
           <Route path="/trail/:id" element={<SimpleLayout />}>
@@ -65,6 +66,9 @@ function App() {
           </Route>
           <Route path="/forum" element={<SimpleLayout />}>
             <Route index element={<Forum />} />
+          </Route>
+          <Route path="/courses" element={<SimpleLayout />}>
+            <Route index element={<Courses />} />
           </Route>
           <Route path="/course/:id" element={<SimpleLayout />}>
             <Route index element={<Course />} />

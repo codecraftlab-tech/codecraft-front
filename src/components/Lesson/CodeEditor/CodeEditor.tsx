@@ -2,10 +2,13 @@ import { useState } from "react";
 import Editor from "@monaco-editor/react";
 import { Button } from "@/components/common/Button";
 import arrowRight from "@/assets/icons/arrow-right.svg";
+import { Toaster } from "react-hot-toast";
+import { useRunCode } from "@/hooks/useRunCode";
 
 export function CodeEditor() {
   const [code, setCode] = useState("");
   const [language, setLanguage] = useState("javascript");
+  const { runCode, result, loading } = useRunCode();
 
   const languages = [
     { value: "javascript", label: "JavaScript" },
@@ -15,28 +18,19 @@ export function CodeEditor() {
     { value: "csharp", label: "C#" },
   ];
 
-  // criar um hook para lidar com a execução do código
   const handleRunCode = async () => {
-    try {
-      const response = await fetch("/api/run-code", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ code, language }),
-      });
-      if (!response.ok) {
-        throw new Error(`Error: ${response.status} ${response.statusText}`);
-      }
-      const data = await response.json();
-      // alterar o state abaixo caso n queira sobrescrever o código
-      setCode(data.result);
-    } catch (error) {
-      console.error("Failed to run code:", error);
-      alert("An error occurred while running the code. Please try again.");
+    const data = await runCode("3fa85f64-5717-4562-b3fc-2c963f66afa6", "Exemplo de questão", code);
+
+    if (data) {
+      console.log("Saída do terminal:", data.terminalOutput);
+      console.log("Está correto?", data.isCorrect);
+      console.log("Dica:", data.tip);
     }
   };
 
   return (
     <div className="h-full flex flex-col bg-white text-white rounded-lg shadow">
+      <Toaster />
       <div className="p-2 bg-gray-200">
         <select id="language-select" value={language} onChange={(e) => setLanguage(e.target.value)} className="bg-[#F7963D] font-bold p-2 rounded cursor-pointer">
           {languages.map(({ value, label }) => (
@@ -63,7 +57,7 @@ export function CodeEditor() {
       <div className="my-6 flex justify-end gap-4 mr-10">
         <button type="submit" className="relative p-[2px] rounded-full bg-gradient-to-r from-orange-500 via-green-400 to-blue-600 cursor-pointer" onClick={handleRunCode}>
           <span className="rounded-full bg-white px-4 py-2 font-mono text-lg text-black flex items-center gap-2 font-bold">
-            Run Code
+            {loading ? "Running..." : "Run Code"}
             <img src={arrowRight} alt="arrow icon" className="w-4 h-4" />
           </span>
         </button>
@@ -71,6 +65,22 @@ export function CodeEditor() {
           Submit
         </Button>
       </div>
+
+      {result && (
+        <div className="p-4 text-black">
+          <p>
+            <strong>Output:</strong> {result.terminalOutput}
+          </p>
+          <p>
+            <strong>Correct:</strong> {result.isCorrect ? "✅" : "❌"}
+          </p>
+          {result.tip && (
+            <p>
+              <strong>Dica:</strong> {result.tip}
+            </p>
+          )}
+        </div>
+      )}
     </div>
   );
 }
