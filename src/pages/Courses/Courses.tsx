@@ -43,7 +43,7 @@ export function Courses() {
               <h2 className="text-heading-2 font-extrabold mb-2 font-mono">Cursos</h2>
               <p className="text-gray-600 font-inter text-heading-6">Navegue pelos cursos e decida por onde quer começar!</p>
             </div>
-            <div className="flex gap-4 items-center">
+            <div className="flex gap-6 items-center">
               <div className="relative flex-1">
                 <div className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400">
                   <FiSearch className="h-5 w-5" />
@@ -64,7 +64,7 @@ export function Courses() {
           </div>
           {(loading || trailLoading) && <Loading color="#39BFA7" />}
           {(error || trailError) && <p className="text-red-500">{error || trailError}</p>}
-          {!loading && !trailLoading && !error && !trailError && <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 justify-items-center">{filteredCourses.length > 0 ? filteredCourses.map((course, index) => <CoursesCard key={index} id={course.id} title={course.title} hours={course.workload} icon={CubeIcon} />) : <p className="text-gray-500 col-span-full">Nenhum curso encontrado 😕</p>}</div>}
+          {!loading && !trailLoading && !error && !trailError && <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 justify-items-center mt-16">{filteredCourses.length > 0 ? filteredCourses.map((course, index) => <CoursesCard key={index} id={course.id} title={course.title} hours={course.workload} icon={CubeIcon} />) : <p className="text-gray-500 col-span-full">Nenhum curso encontrado 😕</p>}</div>}
         </section>
       </div>
     </div>
