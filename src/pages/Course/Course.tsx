@@ -28,6 +28,9 @@ export function Course() {
   const [selectedLessonIndex, setSelectedLessonIndex] = useState(0);
   const [isLessonDropdownOpen, setIsLessonDropdownOpen] = useState(false);
 
+  const [isQuestionPanel, setIsQuestionPanel] = useState(false);
+  const [currentQuestionId, setCurrentQuestionId] = useState<string | null>(null);
+
   useEffect(() => {
     if (course?.unitsPage?.content.length) {
       setSelectedUnitId(course.unitsPage.content[0].id);
@@ -60,7 +63,7 @@ export function Course() {
       return <p className="text-center text-black bg-white h-full font-mono p-4">Nenhuma lição disponível neste módulo.</p>;
     }
 
-    return <LessonPanel lessonId={currentLesson.id} onPrevLesson={handlePrevLesson} onNextLesson={handleNextLesson} disablePrev={selectedLessonIndex === 0} disableNext={selectedLessonIndex === lessons.length - 1} />;
+    return <LessonPanel lessonId={currentLesson.id} onPrevLesson={handlePrevLesson} onSlideChange={setIsQuestionPanel} onNextLesson={handleNextLesson} disablePrev={selectedLessonIndex === 0} disableNext={selectedLessonIndex === lessons.length - 1} onQuestionSelect={setCurrentQuestionId} />;
   };
 
   return loading ? (
@@ -70,14 +73,12 @@ export function Course() {
       <div className="shadow-md fixed h-full">
         <Sidebar />
       </div>
-
       <div className="flex-1 ml-30 px-6 flex flex-col">
         <header className="py-4 shadow-sm mb-6 border-b border-gray-200 flex justify-end">
           <div className="w-md">
             <SearchBar />
           </div>
         </header>
-
         <div className="flex flex-col flex-1 bg-white">
           <div className="flex gap-4 p-4">
             <button className="cursor-pointer" onClick={() => window.history.back()} aria-label="Go back">
@@ -94,26 +95,6 @@ export function Course() {
                 {course && (
                   <>
                     <div className="flex">
-                      <Dropdown
-                        label="Lições"
-                        items={lessons}
-                        currentIndex={selectedLessonIndex}
-                        isOpen={isLessonDropdownOpen}
-                        onToggle={() => setIsLessonDropdownOpen((prev) => !prev)}
-                        onClose={() => setIsLessonDropdownOpen(false)}
-                        onSelect={(index) => {
-                          setSelectedLessonIndex(index);
-                          setIsLessonDropdownOpen(false);
-                        }}
-                        getItemLabel={(lesson) => lesson.title}
-                        icon={Monitor}
-                        bgColor="#F27B13"
-                        dropdownColor="#F7963D"
-                        textColor="#000000"
-                        hoverColor="#FFFFFF"
-                        titleColor="#FFFFFF"
-                      />
-
                       <Dropdown
                         label="Módulos"
                         items={course.unitsPage?.content ?? []}
@@ -135,15 +116,33 @@ export function Course() {
                         titleColor=""
                         withDividers
                       />
+                      <Dropdown
+                        label="Lições"
+                        items={lessons}
+                        currentIndex={selectedLessonIndex}
+                        isOpen={isLessonDropdownOpen}
+                        onToggle={() => setIsLessonDropdownOpen((prev) => !prev)}
+                        onClose={() => setIsLessonDropdownOpen(false)}
+                        onSelect={(index) => {
+                          setSelectedLessonIndex(index);
+                          setIsLessonDropdownOpen(false);
+                        }}
+                        getItemLabel={(lesson) => lesson.title}
+                        icon={Monitor}
+                        bgColor="#F27B13"
+                        dropdownColor="#F7963D"
+                        textColor="#000000"
+                        hoverColor="#FFFFFF"
+                        titleColor="#FFFFFF"
+                      />
                     </div>
-
                     {renderLessonPanel()}
                   </>
                 )}
               </div>
             </div>
             <div className="w-2/5 h-full">
-              <CodeEditor />
+              <CodeEditor disabled={!isQuestionPanel} questionId={currentQuestionId ?? undefined} />
             </div>
           </div>
         </div>

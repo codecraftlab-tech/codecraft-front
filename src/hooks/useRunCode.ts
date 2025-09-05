@@ -1,12 +1,7 @@
 import { useState } from "react";
 import toast from "react-hot-toast";
 import { api } from "@/services/api";
-
-interface RunCodeResponse {
-  isCorrect: boolean;
-  terminalOutput: string;
-  tip: string;
-}
+import { RunCodeResponse } from "@/interfaces/RunCodeResponse";
 
 export function useRunCode() {
   const [loading, setLoading] = useState(false);

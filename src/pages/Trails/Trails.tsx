@@ -7,6 +7,7 @@ import { useTrails } from "@/hooks/useTrails";
 import { Loading } from "@/components/common/Loading";
 import { TrailCard } from "@/components/Trail/TrailCard";
 import cabecaCamaleao from "@/assets/images/cabeca-camaleao.png";
+import { Link } from "react-router-dom";
 
 export function Trails() {
   const { trails, loading } = useTrails();
@@ -32,6 +33,7 @@ export function Trails() {
   }
 
   const visibleTrails = trails.slice(startIndex, startIndex + itemsPerPage);
+  const selectedTrail = selectedIndex !== null ? visibleTrails[selectedIndex] : null;
 
   return (
     <div className="min-h-screen flex bg-cover bg-center" style={{ backgroundImage: `url(${bgImage})` }}>
@@ -84,9 +86,18 @@ export function Trails() {
 
           <div className="mt-16 flex justify-center px-6 w-full gap-8">
             <img className="w-36 h-36 object-contain" src={cabecaCamaleao} alt="cabeca camaleao" />
-            <div className="relative bg-[#F2F2F2] rounded-[15px] w-full max-w-2xl p-6 text-center flex items-center justify-center">
+            <div className="relative bg-[#F2F2F2] rounded-[15px] w-full max-w-2xl p-6 text-center flex flex-col items-center justify-center">
               <p className="text-base text-black font-mono font-bold leading-relaxed">{hoveredIndex !== null ? visibleTrails[hoveredIndex].description : "Aprenda a criar interfaces modernas e interativas para a web. Escolha uma trilha acima para saber mais!"}</p>
               <div className="absolute left-[-12px] bottom-1 -translate-y-1/2 w-0 h-0 border-t-[12px] border-t-transparent border-b-[12px] border-b-transparent border-r-[12px] border-r-[#F2F2F2]"></div>
+              <Link
+                to={selectedTrail ? `/trail/${selectedTrail.id}` : "#"}
+                className={`absolute mt-40 px-8 py-2 rounded-full text-white font-mono text-xl font-extrabold  ${selectedTrail ? "bg-gradient-to-r from-sky-500 to-teal-400" : "bg-gray-400 cursor-not-allowed"}`}
+                onClick={(e) => {
+                  if (!selectedTrail) e.preventDefault();
+                }}
+              >
+                Começar Jornada
+              </Link>
             </div>
           </div>
         </div>

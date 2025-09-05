@@ -3,8 +3,9 @@ import toast from "react-hot-toast";
 import { useQuestions } from "@/hooks/useQuestions";
 import { Question } from "@/interfaces/Question";
 import { Loading } from "@/components/common/Loading";
+import { QuestionPanelProps } from "@/interfaces/QuestionPanelProps";
 
-export function QuestionPanel({ questionIds }: { questionIds: string[] }) {
+export function QuestionPanel({ questionIds, onQuestionSelect }: QuestionPanelProps) {
   const { questions, loading } = useQuestions(questionIds);
   const [selectedAnswers, setSelectedAnswers] = useState<{ [questionId: string]: string }>({});
 
@@ -12,6 +13,7 @@ export function QuestionPanel({ questionIds }: { questionIds: string[] }) {
     if (selectedAnswers[question.id]) return;
 
     setSelectedAnswers((prev) => ({ ...prev, [question.id]: answerId }));
+    onQuestionSelect?.(question.id);
 
     const answer = question.answersPage.content.find((a) => a.id === answerId);
     if (answer?.isCorrect) toast.success("Resposta correta!");
