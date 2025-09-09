@@ -73,7 +73,7 @@ function App() {
           <Route path="/course/:id" element={<SimpleLayout />}>
             <Route index element={<Course />} />
           </Route>
-          <Route path="/leveling" element={<SimpleLayout />}>
+          <Route path="/leveling/:id" element={<SimpleLayout />}>
             <Route index element={<Leveling />} />
           </Route>
         </Route>
