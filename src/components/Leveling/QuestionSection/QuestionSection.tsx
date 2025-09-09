@@ -18,12 +18,15 @@ export function QuestionSection({ question, selectedAnswerId, onAnswer }: Questi
       <li className="relative bg-white p-6 rounded-lg">
         <p className="font-mono font-bold text-3xl mt-2 mb-6">{question.statament}</p>
         <ul className="space-y-2">
-          {question.alternatives.map((alt) => {
+          {question.alternatives.map((alt, index) => {
             const isCorrect = alt.isCorrect;
             const altClass = getAnswerClass(alt.id, isCorrect);
+            const letter = String.fromCharCode(65 + index);
             return (
-              <li key={alt.id} className={`flex items-center gap-3 p-3 rounded-sm transition ${altClass}`} onClick={() => !selectedAnswerId && onAnswer(alt.id, isCorrect)}>
-                <span className="text-black">{alt.text}</span>
+              <li key={alt.id} className={`flex items-center p-4 font-inter text-xl rounded-sm transition ${altClass}`} onClick={() => !selectedAnswerId && onAnswer(alt.id, isCorrect)}>
+                <span className="text-black">
+                  {letter}) {alt.text}
+                </span>
               </li>
             );
           })}

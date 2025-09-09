@@ -5,18 +5,26 @@ import { LessonPanel } from "@/components/Lesson/LessonPanel";
 import { CodeEditor } from "@/components/Lesson/CodeEditor";
 import { ArrowLeft } from "lucide-react";
 import { useCourse } from "@/hooks/useCourse";
-import { useParams } from "react-router-dom";
+import { useParams, useSearchParams } from "react-router-dom";
 import { Loading } from "@/components/common/Loading";
 import { useEffect, useState } from "react";
 import { useUnit } from "@/hooks/useUnit";
 import { Dropdown } from "@/components/Lesson/Dropdown";
 import { Monitor, Book } from "lucide-react";
 import { Lesson } from "@/interfaces/Lesson";
-import { Link } from "react-router-dom";
+import { Button } from "@/components/common/Button";
+
+enum Levels {
+  BEGINNER = 1,
+  BASIC = 2,
+  INTERMEDIATE = 3,
+  ADVANCED = 4,
+}
 
 export function Course() {
   const { id } = useParams<{ id: string }>();
   const { course, loading } = useCourse(id!);
+  const [searchParams] = useSearchParams();
 
   const [selectedUnitIndex, setSelectedUnitIndex] = useState(0);
   const [isUnitDropdownOpen, setIsUnitDropdownOpen] = useState(false);
@@ -32,11 +40,26 @@ export function Course() {
   const [currentQuestionId, setCurrentQuestionId] = useState<string | null>(null);
 
   useEffect(() => {
-    if (course?.unitsPage?.content.length) {
-      setSelectedUnitId(course.unitsPage.content[0].id);
-      setSelectedUnitIndex(0);
+    if (!course?.unitsPage?.content.length) return;
+
+    const levelParam = searchParams.get("level");
+    if (levelParam) {
+      const numericLevel = parseInt(levelParam, 10);
+      const stringLevel = Object.keys(Levels).find((key) => Levels[key as keyof typeof Levels] === numericLevel);
+
+      if (stringLevel) {
+        const targetIndex = course.unitsPage.content.findIndex((u) => (u.level as unknown as string).toUpperCase() === stringLevel);
+        if (targetIndex !== -1) {
+          setSelectedUnitId(course.unitsPage.content[targetIndex].id);
+          setSelectedUnitIndex(targetIndex);
+          return;
+        }
+      }
     }
-  }, [course]);
+
+    setSelectedUnitId(course.unitsPage.content[0].id);
+    setSelectedUnitIndex(0);
+  }, [course, searchParams]);
 
   useEffect(() => {
     if (unit?.lessonsPage?.content) {
@@ -85,9 +108,11 @@ export function Course() {
               <ArrowLeft size={32} />
             </button>
             <h2 className="font-extrabold font-mono text-heading-3">{course?.title.toUpperCase()}</h2>
-            <Link to={`/forum/${course?.id}`} className="bg-[#F27B13] text-white ml-auto font-mono font-bold px-4 py-2 rounded cursor-pointer flex items-center hover:bg-[#F7963D]">
-              Fórum do Curso
-            </Link>
+            <div className="ml-auto">
+              <Button btn="btn" btnType="btn-gradient" font="font-mono" text="text-large" style={{ padding: "10px 30px" }} url={`/forum/${course?.id}`}>
+                Fórum do Curso
+              </Button>
+            </div>
           </div>
           <div className="flex flex-1 gap-6 bg-gray-200">
             <div className="w-3/5 h-full">

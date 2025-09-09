@@ -44,7 +44,7 @@ describe("CourseCard", () => {
 
   it("O link deve apontar para a rota correta", () => {
     const link = screen.getByRole("link");
-    expect(link).toHaveAttribute("href", `/course/${course.id}`);
+    expect(link).toHaveAttribute("href", `/leveling/${course.id}`);
   });
 
   it("Deve renderizar a imagem fallback quando não fornecida", () => {
