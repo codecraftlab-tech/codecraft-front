@@ -3,22 +3,29 @@ import toast from "react-hot-toast";
 import { useQuestions } from "@/hooks/useQuestions";
 import { Question } from "@/interfaces/Question";
 import { Loading } from "@/components/common/Loading";
+import { QuestionPanelProps } from "@/interfaces/QuestionPanelProps";
 
-export function QuestionPanel({ questionIds }: { questionIds: string[] }) {
+export function QuestionPanel({ questionIds, onQuestionSelect }: QuestionPanelProps) {
   const { questions, loading } = useQuestions(questionIds);
   const [selectedAnswers, setSelectedAnswers] = useState<{ [questionId: string]: string }>({});
 
   const handleSelect = (question: Question, answerId: string) => {
+    if (selectedAnswers[question.id]) return;
+
     setSelectedAnswers((prev) => ({ ...prev, [question.id]: answerId }));
+    onQuestionSelect?.(question.id);
 
     const answer = question.answersPage.content.find((a) => a.id === answerId);
     if (answer?.isCorrect) toast.success("Resposta correta!");
     else toast.error("Resposta incorreta.");
   };
 
-  function getAnswerClass(isSelected: boolean, isCorrect: boolean) {
+  function getAnswerClass(isSelected: boolean, isCorrect: boolean, isDisabled: boolean) {
     if (isSelected) {
       return isCorrect ? "bg-[#9CD941] font-semibold" : "bg-[#EF9A9A] font-semibold";
+    }
+    if (isDisabled) {
+      return "bg-[#A3C2F3] opacity-70";
     }
     return "bg-[#A3C2F3] hover:opacity-80";
   }
@@ -45,10 +52,11 @@ export function QuestionPanel({ questionIds }: { questionIds: string[] }) {
                   {q.answersPage.content.map((a) => {
                     const isSelected = selected === a.id;
                     const isCorrect = a.isCorrect;
+                    const isDisabled = !!selected && !isSelected;
 
                     return (
-                      <li key={a.id} className={`flex items-center gap-3 p-3 rounded-sm cursor-pointer transition ${getAnswerClass(isSelected, isCorrect)}`} onClick={() => handleSelect(q, a.id)}>
-                        <input type="radio" name={`question-${q.id}`} checked={isSelected} readOnly className="accent-blue-500" />
+                      <li key={a.id} className={`flex items-center gap-3 p-3 rounded-sm cursor-pointer transition ${getAnswerClass(isSelected, isCorrect, isDisabled)}`} onClick={() => !selected && handleSelect(q, a.id)}>
+                        <input type="radio" name={`question-${q.id}`} checked={isSelected} readOnly disabled={!!selected} className="accent-blue-500" />
                         <span className="text-black">{a.content}</span>
                       </li>
                     );

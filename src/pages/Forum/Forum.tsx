@@ -5,7 +5,7 @@ import bgImage from "@/assets/images/particles-bg.png";
 import userIcon from "@/assets/icons/userIcon.png";
 import { ArrowUp, ThumbsUp } from "lucide-react";
 import { Button } from "@/components/common/Button";
-import { useTopics } from "@/hooks/useTopics";
+import { useTopics } from "@/hooks/usetopics";
 import { useCourses } from "@/hooks/useCourses";
 import { useUser } from "@/hooks/useUser";
 import { useComment } from "@/hooks/useComment";

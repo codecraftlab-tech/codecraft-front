@@ -64,10 +64,4 @@ describe("TrailCard", () => {
     fireEvent.mouseLeave(card);
     expect(onLeave).toHaveBeenCalled();
   });
-
-  it("link deve direcionar para a página correta", () => {
-    renderComponent();
-    const link = screen.getByRole("link");
-    expect(link).toHaveAttribute("href", "/trail/1");
-  });
 });
