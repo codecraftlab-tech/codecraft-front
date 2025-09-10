@@ -32,41 +32,44 @@ export function QuestionPanel({ questionIds, onQuestionSelect }: QuestionPanelPr
 
   if (loading) return <Loading color="#39BFA7" />;
 
+  if (!questions || questions.length === 0) {
+    return (
+      <div className="mt-6">
+        <p className="text-gray-500 mt-2 italic">Nenhuma questão disponível.</p>
+      </div>
+    );
+  }
+
   return (
     <div className="mt-6">
-      {questions.length === 0 ? (
-        <p className="text-gray-500 mt-2 italic">Nenhuma questão disponível.</p>
-      ) : (
-        <ul className="space-y-6">
-          {questions.map((q, idx) => {
-            const selected = selectedAnswers[q.id];
-            return (
-              <li key={q.id} className="relative bg-white p-6 rounded-lg">
-                <span className="absolute top-2 right-2 text-xl text-[#F27B13] font-inter">
-                  {idx + 1}/{questions.length}
-                </span>
-
-                <p className="font-mono font-bold text-3xl mt-14 mb-8">{q.statement}</p>
-
-                <ul className="space-y-2">
-                  {q.answersPage.content.map((a) => {
-                    const isSelected = selected === a.id;
-                    const isCorrect = a.isCorrect;
-                    const isDisabled = !!selected && !isSelected;
-
-                    return (
-                      <li key={a.id} className={`flex items-center gap-3 p-3 rounded-sm cursor-pointer transition ${getAnswerClass(isSelected, isCorrect, isDisabled)}`} onClick={() => !selected && handleSelect(q, a.id)}>
-                        <input type="radio" name={`question-${q.id}`} checked={isSelected} readOnly disabled={!!selected} className="accent-blue-500" />
-                        <span className="text-black">{a.content}</span>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </li>
-            );
-          })}
-        </ul>
-      )}
+      <ul className="space-y-6">
+        {questions.map((q, idx) => {
+          const selected = selectedAnswers[q.id];
+          return (
+            <li key={q.id} className="relative bg-white p-6 rounded-lg">
+              <span className="absolute top-2 right-2 text-xl text-[#F27B13] font-inter">
+                {idx + 1}/{questions.length}
+              </span>
+              <p className="font-mono font-bold text-3xl mt-14 mb-8">{q.statement}</p>
+              <ul className="space-y-2">
+                {q.answersPage.content.map((a, index) => {
+                  const isSelected = selected === a.id;
+                  const isCorrect = a.isCorrect;
+                  const isDisabled = !!selected && !isSelected;
+                  const letter = String.fromCharCode(65 + index);
+                  return (
+                    <li key={a.id} className={`flex items-center p-4 font-inter text-xl rounded-sm cursor-pointer transition ${getAnswerClass(isSelected, isCorrect, isDisabled)}`} onClick={() => !selected && handleSelect(q, a.id)}>
+                      <span className="text-black">
+                        {letter}) {a.content}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </li>
+          );
+        })}
+      </ul>
     </div>
   );
 }

@@ -14,19 +14,19 @@ describe("QuestionPanel", () => {
     vi.clearAllMocks();
   });
 
-  it("exibe Loading quando estiver carregando", () => {
+  it("exibe Loading quando estiver carregando", async () => {
     mockUseQuestions.mockReturnValue({ questions: [], loading: true });
     render(<QuestionPanel questionIds={["q1"]} />);
     expect(screen.getByLabelText("Carregando")).toBeInTheDocument();
   });
 
-  it("exibe mensagem quando não houver questões", () => {
+  it("exibe mensagem quando não houver questões", async () => {
     mockUseQuestions.mockReturnValue({ questions: [], loading: false });
     render(<QuestionPanel questionIds={["q1"]} />);
-    expect(screen.getByText("Nenhuma questão disponível.")).toBeInTheDocument();
+    expect(await screen.findByText("Nenhuma questão disponível.")).toBeInTheDocument();
   });
 
-  it("renderiza as questões e respostas corretamente", () => {
+  it("renderiza as questões e respostas corretamente", async () => {
     mockUseQuestions.mockReturnValue({
       questions: [
         {
@@ -39,13 +39,14 @@ describe("QuestionPanel", () => {
     });
 
     render(<QuestionPanel questionIds={["q1"]} />);
-    expect(screen.getByText("Pergunta 1?")).toBeInTheDocument();
-    expect(screen.getByText("Resposta 1")).toBeInTheDocument();
+    expect(await screen.findByText("Pergunta 1?")).toBeInTheDocument();
+    expect(await screen.findByText("A) Resposta 1")).toBeInTheDocument();
   });
 
-  it("chama toast.success ao selecionar resposta correta", () => {
+  it("chama toast.success e onQuestionSelect ao selecionar resposta correta", async () => {
     const successMock = vi.fn();
     (toast.success as Mock) = successMock;
+    const onQuestionSelect = vi.fn();
 
     mockUseQuestions.mockReturnValue({
       questions: [
@@ -63,12 +64,13 @@ describe("QuestionPanel", () => {
       loading: false,
     });
 
-    render(<QuestionPanel questionIds={["q1"]} />);
-    fireEvent.click(screen.getByText("Correta"));
-    expect(successMock).toHaveBeenCalled();
+    render(<QuestionPanel questionIds={["q1"]} onQuestionSelect={onQuestionSelect} />);
+    fireEvent.click(await screen.findByText("A) Correta"));
+    expect(successMock).toHaveBeenCalledWith("Resposta correta!");
+    expect(onQuestionSelect).toHaveBeenCalledWith("q1");
   });
 
-  it("chama toast.error ao selecionar resposta incorreta", () => {
+  it("chama toast.error ao selecionar resposta incorreta", async () => {
     const errorMock = vi.fn();
     (toast.error as Mock) = errorMock;
 
@@ -89,7 +91,35 @@ describe("QuestionPanel", () => {
     });
 
     render(<QuestionPanel questionIds={["q1"]} />);
-    fireEvent.click(screen.getByText("Incorreta"));
-    expect(errorMock).toHaveBeenCalled();
+    fireEvent.click(await screen.findByText("B) Incorreta"));
+    expect(errorMock).toHaveBeenCalledWith("Resposta incorreta.");
+  });
+
+  it("não permite selecionar mais de uma resposta por questão", async () => {
+    const errorMock = vi.fn();
+    (toast.error as Mock) = errorMock;
+
+    mockUseQuestions.mockReturnValue({
+      questions: [
+        {
+          id: "q1",
+          statement: "Pergunta 1?",
+          answersPage: {
+            content: [
+              { id: "a1", content: "Correta", isCorrect: true },
+              { id: "a2", content: "Incorreta", isCorrect: false },
+            ],
+          },
+        },
+      ],
+      loading: false,
+    });
+
+    render(<QuestionPanel questionIds={["q1"]} />);
+    fireEvent.click(await screen.findByText("B) Incorreta"));
+    fireEvent.click(await screen.findByText("A) Correta"));
+
+    expect(errorMock).toHaveBeenCalledTimes(1);
+    expect(toast.success).not.toHaveBeenCalled();
   });
 });

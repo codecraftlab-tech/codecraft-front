@@ -43,10 +43,14 @@ describe("TrailCard", () => {
     expect(img).toHaveAttribute("alt", "Trilha Teste");
   });
 
-  it("deve aplicar estilo de seleção quando isSelected é true", () => {
+  it("deve aplicar classes de seleção quando isSelected é true", () => {
     renderComponent(true);
-    const card = screen.getByText("Trilha Teste").parentElement?.parentElement;
-    expect(card).toHaveStyle("background: linear-gradient(45deg, #F27B13, #39BFA7, #1F64BF)");
+
+    const title = screen.getByText("Trilha Teste");
+    expect(title).toHaveClass("text-[#39BFA7]");
+
+    const container = title.parentElement?.parentElement;
+    expect(container).toHaveClass("border-[#39BFA7]");
   });
 
   it("deve chamar onClick ao clicar no card", () => {

@@ -53,7 +53,7 @@ describe("Trails", () => {
     mockUseTrails.mockReturnValue({ trails: mockTrails, loading: false });
     renderTrails();
 
-    expect(screen.getAllByTestId("trail-card")).toHaveLength(3); 
+    expect(screen.getAllByTestId("trail-card")).toHaveLength(mockTrails.length);
     expect(screen.getByText("Trilha 1")).toBeInTheDocument();
     expect(screen.getByText("Trilha 2")).toBeInTheDocument();
     expect(screen.getByText("Trilha 3")).toBeInTheDocument();
