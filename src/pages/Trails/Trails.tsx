@@ -8,56 +8,59 @@ import { Loading } from "@/components/common/Loading";
 import { TrailCard } from "@/components/Trail/TrailCard";
 import cabecaCamaleao from "@/assets/images/cabeca-camaleao.png";
 import { Link } from "react-router-dom";
+import { useKeenSlider } from "keen-slider/react";
+import "keen-slider/keen-slider.min.css";
 
 export function Trails() {
   const { trails, loading } = useTrails();
-  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
-  const [startIndex, setStartIndex] = useState(0);
-  const itemsPerPage = 3;
+  const [selectedTrailId, setSelectedTrailId] = useState<string | null>(null);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [maxSlide, setMaxSlide] = useState(0);
 
-  const handleSelect = (index: number) => {
-    setSelectedIndex(index === selectedIndex ? null : index);
-  };
+  const [sliderRef, slider] = useKeenSlider<HTMLDivElement>({
+    slides: { perView: 3, spacing: 24 },
+    mode: "free-snap",
+    slideChanged(s) {
+      setCurrentSlide(s.track.details.rel);
+      setMaxSlide(s.track.details.maxIdx);
+    },
+    created(s) {
+      setMaxSlide(s.track.details.maxIdx);
+    },
+  });
 
-  const handlePrev = () => {
-    setStartIndex((prev) => Math.max(prev - itemsPerPage, 0));
-  };
-
-  const handleNext = () => {
-    setStartIndex((prev) => Math.min(prev + itemsPerPage, trails.length - itemsPerPage));
+  const handleSelect = (trailId: string) => {
+    setSelectedTrailId((prev) => (prev === trailId ? null : trailId));
   };
 
   if (loading) {
     return <Loading color="#ffffff" />;
   }
 
-  const visibleTrails = trails.slice(startIndex, startIndex + itemsPerPage);
-  const selectedTrail = selectedIndex !== null ? visibleTrails[selectedIndex] : null;
+  const selectedTrail = selectedTrailId ? trails.find((t) => t.id === selectedTrailId) : null;
+  const isFirst = currentSlide === 0;
+  const isLast = currentSlide === maxSlide;
 
   return (
     <div className="min-h-screen flex bg-cover bg-center" style={{ backgroundImage: `url(${bgImage})` }}>
       <div className="shadow-md fixed h-full z-10">
         <Sidebar />
       </div>
-
       <div className="flex-1 ml-35 px-6">
         <header className="py-4 shadow-sm mb-18 border-b border-gray-200 flex justify-end w-full">
           <div className="w-md">
             <SearchBar />
           </div>
         </header>
-
         <div className="mt-20 flex flex-col items-center justify-center text-center">
           <h1 className="text-5xl font-bold text-white font-mono">Explorar trilhas</h1>
           <p className="text-[16px] text-white mt-3 font-inter">Escolha por onde quer começar!</p>
-
-          <div className="mt-12 flex items-center justify-center gap-6 flex-wrap relative">
+          <div className="mt-12 flex items-center justify-center gap-6 relative w-full max-w-5xl">
             <button
-              onClick={handlePrev}
-              disabled={startIndex === 0}
-              className={`p-3 rounded-full text-white shadow-md transition-all duration-300 transform cursor-pointer hover:scale-110
-    ${startIndex === 0 ? "opacity-50 cursor-not-allowed hover:scale-100" : ""}`}
+              onClick={() => slider.current?.prev()}
+              disabled={isFirst}
+              className={`absolute left-[-50px] top-1/2 -translate-y-1/2 p-3 rounded-full text-white shadow-md transition-all duration-300 transform ${isFirst ? "opacity-40 cursor-not-allowed" : "cursor-pointer hover:scale-110"}`}
               aria-label="Anterior"
               style={{
                 backgroundImage: "linear-gradient(90deg, #1f64bf, #39bfa7)",
@@ -65,16 +68,17 @@ export function Trails() {
             >
               <ArrowUp className="w-5 h-5 transform rotate-[270deg]" />
             </button>
-
-            {visibleTrails.map((trail, index) => (
-              <TrailCard key={trail.id} trail={trail} isSelected={selectedIndex === index} onClick={() => handleSelect(index)} onHover={() => setHoveredIndex(index)} onLeave={() => setHoveredIndex(null)} />
-            ))}
-
+            <div ref={sliderRef} className="keen-slider flex flex-row">
+              {trails.map((trail, index) => (
+                <div key={trail.id} className="keen-slider__slide relative flex justify-center">
+                  <TrailCard trail={trail} isSelected={selectedTrailId === trail.id} onClick={() => handleSelect(trail.id)} onHover={() => setHoveredIndex(index)} onLeave={() => setHoveredIndex(null)} />
+                </div>
+              ))}
+            </div>
             <button
-              onClick={handleNext}
-              disabled={startIndex + itemsPerPage >= trails.length}
-              className={`p-3 rounded-full text-white shadow-md transition-all duration-300 transform cursor-pointer hover:scale-110
-    ${startIndex + itemsPerPage >= trails.length ? "opacity-50 cursor-not-allowed hover:scale-100" : ""}`}
+              onClick={() => slider.current?.next()}
+              disabled={isLast}
+              className={`absolute right-[-50px] top-1/2 -translate-y-1/2 p-3 rounded-full text-white shadow-md transition-all duration-300 transform ${isLast ? "opacity-40 cursor-not-allowed" : "cursor-pointer hover:scale-110"}`}
               aria-label="Próximo"
               style={{
                 backgroundImage: "linear-gradient(90deg, #39BFA7, #F27B13)",
@@ -83,15 +87,14 @@ export function Trails() {
               <ArrowUp className="w-5 h-5 transform rotate-90" />
             </button>
           </div>
-
           <div className="mt-16 flex justify-center px-6 w-full gap-8">
             <img className="w-36 h-36 object-contain" src={cabecaCamaleao} alt="cabeca camaleao" />
             <div className="relative bg-[#F2F2F2] rounded-[15px] w-full max-w-2xl p-6 text-center flex flex-col items-center justify-center">
-              <p className="text-base text-black font-mono font-bold leading-relaxed">{hoveredIndex !== null ? visibleTrails[hoveredIndex].description : "Aprenda a criar interfaces modernas e interativas para a web. Escolha uma trilha acima para saber mais!"}</p>
+              <p className="text-base text-black font-mono font-bold leading-relaxed">{selectedTrail ? selectedTrail.description : hoveredIndex !== null ? trails[hoveredIndex].description : "Aprenda a criar interfaces modernas e interativas para a web. Escolha uma trilha acima para saber mais!"}</p>
               <div className="absolute left-[-12px] bottom-1 -translate-y-1/2 w-0 h-0 border-t-[12px] border-t-transparent border-b-[12px] border-b-transparent border-r-[12px] border-r-[#F2F2F2]"></div>
               <Link
                 to={selectedTrail ? `/trail/${selectedTrail.id}` : "#"}
-                className={`absolute mt-40 px-8 py-2 rounded-full text-white font-mono text-xl font-extrabold  ${selectedTrail ? "bg-gradient-to-r from-sky-500 to-teal-400" : "bg-gray-400 cursor-not-allowed"}`}
+                className={`absolute mt-40 px-8 py-2 rounded-full text-white font-mono text-xl font-extrabold ${selectedTrail ? "bg-gradient-to-r from-sky-500 to-teal-400" : "bg-gray-400 cursor-not-allowed"}`}
                 onClick={(e) => {
                   if (!selectedTrail) e.preventDefault();
                 }}

@@ -73,13 +73,8 @@ export function Course() {
 
   const currentLesson = lessons[selectedLessonIndex];
 
-  const handlePrevLesson = () => {
-    setSelectedLessonIndex((prev) => Math.max(prev - 1, 0));
-  };
-
-  const handleNextLesson = () => {
-    setSelectedLessonIndex((prev) => Math.min(prev + 1, lessons.length - 1));
-  };
+  const handlePrevLesson = () => setSelectedLessonIndex((prev) => Math.max(prev - 1, 0));
+  const handleNextLesson = () => setSelectedLessonIndex((prev) => Math.min(prev + 1, lessons.length - 1));
 
   const renderLessonPanel = () => {
     if (!currentLesson) {
@@ -89,21 +84,23 @@ export function Course() {
     return <LessonPanel lessonId={currentLesson.id} onPrevLesson={handlePrevLesson} onSlideChange={setIsQuestionPanel} onNextLesson={handleNextLesson} disablePrev={selectedLessonIndex === 0} disableNext={selectedLessonIndex === lessons.length - 1} onQuestionSelect={setCurrentQuestionId} />;
   };
 
-  return loading ? (
-    <Loading color="#39BFA7" />
-  ) : (
-    <div className="min-h-screen flex bg-cover bg-center" style={{ backgroundImage: `url(${bgImage})` }}>
+  if (loading) return <Loading color="#39BFA7" />;
+
+  return (
+    <div className="h-screen flex bg-cover bg-center" style={{ backgroundImage: `url(${bgImage})` }}>
       <div className="shadow-md fixed h-full">
         <Sidebar />
       </div>
-      <div className="flex-1 ml-30 px-6 flex flex-col">
-        <header className="py-4 shadow-sm mb-6 border-b border-gray-200 flex justify-end">
+
+      <div className="flex-1 ml-30 px-6 flex flex-col min-h-0">
+        <header className="py-4 shadow-sm mb-6 border-b border-gray-200 flex justify-end flex-shrink-0">
           <div className="w-md">
             <SearchBar />
           </div>
         </header>
-        <div className="flex flex-col flex-1 bg-white">
-          <div className="flex gap-4 p-4">
+
+        <div className="flex flex-1 flex-col min-h-0 bg-white">
+          <div className="flex gap-4 p-4 flex-shrink-0">
             <button className="cursor-pointer" onClick={() => window.history.back()} aria-label="Go back">
               <ArrowLeft size={32} />
             </button>
@@ -114,60 +111,63 @@ export function Course() {
               </Button>
             </div>
           </div>
-          <div className="flex flex-1 gap-6 bg-gray-200">
-            <div className="w-3/5 h-full">
-              <div className="h-full flex flex-col">
-                {course && (
-                  <>
-                    <div className="flex">
-                      <Dropdown
-                        label="Módulos"
-                        items={course.unitsPage?.content ?? []}
-                        currentIndex={selectedUnitIndex}
-                        isOpen={isUnitDropdownOpen}
-                        onToggle={() => setIsUnitDropdownOpen((prev) => !prev)}
-                        onClose={() => setIsUnitDropdownOpen(false)}
-                        onSelect={(index) => {
-                          setSelectedUnitIndex(index);
-                          setSelectedUnitId(course.unitsPage!.content[index].id);
-                          setIsUnitDropdownOpen(false);
-                        }}
-                        getItemLabel={(unit) => unit.title}
-                        icon={Book}
-                        bgColor=""
-                        dropdownColor="#020C27"
-                        textColor="#FFFFFF"
-                        hoverColor="#F27B13"
-                        titleColor=""
-                        withDividers
-                      />
-                      <Dropdown
-                        label="Lições"
-                        items={lessons}
-                        currentIndex={selectedLessonIndex}
-                        isOpen={isLessonDropdownOpen}
-                        onToggle={() => setIsLessonDropdownOpen((prev) => !prev)}
-                        onClose={() => setIsLessonDropdownOpen(false)}
-                        onSelect={(index) => {
-                          setSelectedLessonIndex(index);
-                          setIsLessonDropdownOpen(false);
-                        }}
-                        getItemLabel={(lesson) => lesson.title}
-                        icon={Monitor}
-                        bgColor="#F27B13"
-                        dropdownColor="#F7963D"
-                        textColor="#000000"
-                        hoverColor="#FFFFFF"
-                        titleColor="#FFFFFF"
-                      />
-                    </div>
-                    {renderLessonPanel()}
-                  </>
-                )}
-              </div>
+
+          <div className="flex flex-1 gap-6 min-h-0 bg-gray-200 overflow-hidden">
+            <div className="w-3/5 flex flex-col min-h-0">
+              {course && (
+                <>
+                  <div className="flex flex-shrink-0">
+                    <Dropdown
+                      label="Módulos"
+                      items={course.unitsPage?.content ?? []}
+                      currentIndex={selectedUnitIndex}
+                      isOpen={isUnitDropdownOpen}
+                      onToggle={() => setIsUnitDropdownOpen((prev) => !prev)}
+                      onClose={() => setIsUnitDropdownOpen(false)}
+                      onSelect={(index) => {
+                        setSelectedUnitIndex(index);
+                        setSelectedUnitId(course.unitsPage!.content[index].id);
+                        setIsUnitDropdownOpen(false);
+                      }}
+                      getItemLabel={(unit) => unit.title}
+                      icon={Book}
+                      bgColor=""
+                      dropdownColor="#020C27"
+                      textColor="#FFFFFF"
+                      hoverColor="#F27B13"
+                      titleColor=""
+                      withDividers
+                    />
+                    <Dropdown
+                      label="Lições"
+                      items={lessons}
+                      currentIndex={selectedLessonIndex}
+                      isOpen={isLessonDropdownOpen}
+                      onToggle={() => setIsLessonDropdownOpen((prev) => !prev)}
+                      onClose={() => setIsLessonDropdownOpen(false)}
+                      onSelect={(index) => {
+                        setSelectedLessonIndex(index);
+                        setIsLessonDropdownOpen(false);
+                      }}
+                      getItemLabel={(lesson) => lesson.title}
+                      icon={Monitor}
+                      bgColor="#F27B13"
+                      dropdownColor="#F7963D"
+                      textColor="#000000"
+                      hoverColor="#FFFFFF"
+                      titleColor="#FFFFFF"
+                    />
+                  </div>
+
+                  <div className="flex-1 min-h-0 overflow-auto">{renderLessonPanel()}</div>
+                </>
+              )}
             </div>
-            <div className="w-2/5 h-full">
-              <CodeEditor disabled={!isQuestionPanel} questionId={currentQuestionId ?? undefined} />
+
+            <div className="w-2/5 flex flex-col min-h-0">
+              <div className="flex-1 min-h-0">
+                <CodeEditor disabled={!isQuestionPanel} questionId={currentQuestionId ?? undefined} />
+              </div>
             </div>
           </div>
         </div>
