@@ -23,7 +23,7 @@ describe("TestFinishedModal", () => {
       </MemoryRouter>
     );
 
-    expect(screen.getByText(`Você desbloqueou o nível ${finalLevel}!`)).toBeInTheDocument();
+    expect(screen.getByText(/Você desbloqueou o nível básico!/i)).toBeInTheDocument();
     expect(screen.getByText(/Preparamos uma trilha personalizada/i)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Começar Jornada/i })).toHaveAttribute("href", `/course/${courseId}?level=${finalLevel}`);
 
