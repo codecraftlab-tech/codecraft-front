@@ -6,6 +6,7 @@ import { MainLayout } from "./layouts/Main/MainLayout";
 import { Signup } from "./pages/SignUp/SignUp";
 import { AuthenticationFactor } from "./pages/AuthenticationFactor/AuthenticationFactor";
 import { Dashboard } from "./pages/Dashboard";
+import { DashboardTutor } from "./pages/DashboardTutor/DashboardTutor";
 import { Profile } from "./pages/Profile";
 import { ForgotPassword } from "./pages/ForgotPassword";
 import { ResetPassword } from "./pages/ResetPassword";
@@ -37,6 +38,9 @@ function App() {
         <Route path="/signup" element={<SimpleLayout />}>
           <Route index element={<Signup />} />
         </Route>
+        <Route path="/DashboardTutor" element={<SimpleLayout />}>
+          <Route index element={<DashboardTutor />} />
+        </Route>
         <Route path="/verify-code" element={<SimpleLayout />}>
           <Route index element={<AuthenticationFactor />} />
         </Route>
@@ -66,6 +70,9 @@ function App() {
           </Route>
           <Route path="/forum" element={<SimpleLayout />}>
             <Route index element={<Forum />} />
+          </Route>
+          <Route path="/DashboardTutor" element={<SimpleLayout />}>
+           <Route index element={<DashboardTutor />} />
           </Route>
           <Route path="/courses" element={<SimpleLayout />}>
             <Route index element={<Courses />} />
