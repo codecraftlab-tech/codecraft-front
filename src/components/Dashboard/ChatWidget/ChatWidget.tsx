@@ -1,0 +1,95 @@
+import { useContext, useState } from "react";
+import { Search } from "lucide-react";
+import { AuthContext } from "@/contexts/AuthContext";
+
+interface MessagePreview {
+  id: number;
+  name: string;
+  date: string;
+  time: string;
+  text: string;
+  unreadCount: number;
+}
+
+const mockMessages: MessagePreview[] = [
+  {
+    id: 1,
+    name: "Francisco Lima",
+    date: "15/06/2025",
+    time: "09:16",
+    text: "Professor, estou com dificuldade para entender...",
+    unreadCount: 1,
+  },
+  {
+    id: 2,
+    name: "Matheus Ommar",
+    date: "15/06/2025",
+    time: "15:30",
+    text: "Notei que ainda tenho dificuldade com funções...",
+    unreadCount: 2,
+  },
+  {
+    id: 3,
+    name: "João Felipe",
+    date: "12/06/2025",
+    time: "16:00",
+    text: "Gostaria de receber um feedback sobre o meu...",
+    unreadCount: 1,
+  },
+];
+
+export function ChatWidget() {
+  const [isOpen, setIsOpen] = useState(false);
+  const [search, setSearch] = useState("");
+  const { loggedInUser } = useContext(AuthContext);
+  const user = loggedInUser?.user ?? null;
+
+  const filteredMessages = mockMessages.filter((msg) => msg.name.toLowerCase().includes(search.toLowerCase()));
+
+  return (
+    <div className="fixed bottom-0 right-4 w-[490px] z-50">
+      {/* Cabeçalho (minimizado / expandido) */}
+      <div className="bg-[#F27B13] text-white px-4 py-2 rounded-t-lg flex justify-between items-center cursor-pointer" onClick={() => setIsOpen(!isOpen)}>
+        <div className="flex items-center gap-4">
+          <img src={user!.image} alt={user?.name || "Avatar"} className="w-8 h-8 rounded-full object-cover" />
+          <span className="font-bold font-mono text-xl">Mensagens</span>
+        </div>
+        <span className="transform transition-transform">{isOpen ? "▼" : "▲"}</span>
+      </div>
+
+      {isOpen && (
+        <div className="bg-white rounded-b-lg flex flex-col h-[420px]">
+          <div className="p-4 border-b border-gray-300">
+            <div className="flex font-inter items-center bg-gray-100 rounded-full px-3 py-1">
+              <input type="text" placeholder="Pesquisar mensagens" className="ml-2 bg-transparent outline-none flex-1 text-md" value={search} onChange={(e) => setSearch(e.target.value)} />
+              <Search size={18} className="text-gray-500" />
+            </div>
+          </div>
+
+          <div className="flex-1 overflow-y-auto">
+            {filteredMessages.length > 0 ? (
+              filteredMessages.map((msg) => (
+                <div key={msg.id} className="flex items-center gap-3 px-4 py-3 border-b border-gray-300 hover:bg-gray-50 cursor-pointer">
+                  <img src={user!.image} alt={user?.name || "Avatar"} className="w-12 h-12 rounded-full object-cover" />
+                  <div className="flex-1">
+                    <div className="flex gap-4 font-mono text-md">
+                      <span className="font-semibold">{msg.name}</span>
+                      <div className="text-[#797979] text-xs font-inter flex items-center gap-2">
+                        <span>{msg.date},</span>
+                        <span>{msg.time}</span>
+                      </div>
+                    </div>
+                    <p className="text-gray-600 font-inter text-xs line-clamp-1">{msg.text}</p>
+                  </div>
+                  {msg.unreadCount > 0 && <span className="bg-[#1F64BF] text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">{msg.unreadCount}</span>}
+                </div>
+              ))
+            ) : (
+              <div className="flex items-center justify-center h-full text-gray-400 text-sm">Nenhuma mensagem encontrada!</div>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
