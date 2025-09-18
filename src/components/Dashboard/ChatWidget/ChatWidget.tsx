@@ -80,7 +80,7 @@ export function ChatWidget() {
       </div>
 
       {isOpen && (
-        <div className="bg-white rounded-b-lg flex flex-col h-[520px]">
+        <div className="bg-white rounded-b-lg flex flex-col justify-end h-[520px]">
           {selectedChat ? (
             <ChatConversation chatId={selectedChat} />
           ) : (
