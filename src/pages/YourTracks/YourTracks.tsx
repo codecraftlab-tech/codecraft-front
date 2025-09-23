@@ -3,18 +3,31 @@ import { Button } from "@/components/common/Button";
 import { Sidebar } from "@/components/common/Sidebar/Sidebar";
 import bgImage from "@/assets/images/particles-bg.png";
 import livrosCamaleao from "@/assets/icons/livros-camaleao-SVG.svg";
-import pythonIcon from "@/assets/icons/python.svg";
-import cuboapagado from "@/assets/icons/cuboapagado.png";
-import unityIcon from "@/assets/icons/unity.png";
-import cssicon from "@/assets/icons/CSS2.png";
 import { ArrowUp } from "lucide-react";
+import { useEnrollment } from "@/hooks/useEnrollment";
+import { YourTracksCard } from "@/components/YourTracks/YourTracksCard";
+import { useTrails } from "@/hooks/useTrails";
+import { useCourses } from "@/hooks/useCourses";
+import { Link } from "react-router-dom";
 
 export function YourTracks() {
-  const handleLogOut = () => {
-    console.log("continuar clicado");
-  };
+  const { enrollments, loading: loadingEnrollments } = useEnrollment();
+  const { trails, loading: loadingTrails } = useTrails();
+  const { courses: fastCourses, loading: loadingFastCourses } = useCourses();
 
-  const trails = [
+  const totalFastCourseSlots = 2;
+  const fastCoursesToRender = fastCourses.slice(0, totalFastCourseSlots);
+  const emptyFastCourseSlots = totalFastCourseSlots - fastCoursesToRender.length;
+
+  const totalCourseSlots = 4;
+  const coursesToRender = enrollments.slice(0, totalCourseSlots);
+  const emptySlots = totalCourseSlots - coursesToRender.length;
+
+  const totalTrailSlots = 2;
+  const trailsToRender = trails.slice(0, totalTrailSlots);
+  const emptyTrailSlots = totalTrailSlots - trailsToRender.length;
+
+  const trailss = [
     {
       name: "Front-end",
       img: livrosCamaleao,
@@ -48,14 +61,13 @@ export function YourTracks() {
         <div className="mt-10 flex justify-center gap-6 px-4 w-full">
           <div className="w-1/2">
             <h3 className="text-white text-3xl font-bold text-center font-mono mb-4">Suas trilhas ativas</h3>
-
             <div className="relative w-full flex items-center justify-center">
               <button className="absolute left-[40px] p-3 rounded-full text-white shadow-md transition-all transform hover:scale-110" style={{ backgroundImage: "linear-gradient(90deg, #1f64bf, #39bfa7)" }}>
                 <ArrowUp className="w-6 h-6 transform rotate-[270deg]" />
               </button>
 
               <div className="bg-[#F2F2F233] rounded-xl w-[70%] h-[50%] flex items-center justify-center px-6 py-6 shadow-md">
-                {trails.map((trail, index) => (
+                {trailss.map((trail, index) => (
                   <div key={index} className="flex w-full h-full items-center gap-6">
                     <img src={trail.img} alt={trail.name} className="w-[55%] h-auto object-contain" />
                     <div className="flex-1 flex flex-col justify-center">
@@ -72,7 +84,7 @@ export function YourTracks() {
                       <p className="text-white font-inter mb-6" style={{ fontSize: 16 }}>
                         progresso: {trail.progresso}
                       </p>
-                      <Button btn="btn" btnType="btn-gradient" font="font-mono" text="text-small" className="w-[50%] py-1 text-xs" type="button" onClick={handleLogOut}>
+                      <Button btn="btn" btnType="btn-gradient" font="font-mono" text="text-small" className="w-[50%] py-1 text-xs" type="button">
                         Continuar
                       </Button>
                     </div>
@@ -84,36 +96,27 @@ export function YourTracks() {
                 <ArrowUp className="w-6 h-6 transform rotate-90" />
               </button>
             </div>
-
             <div className="mt-12 mb-20">
               <h3 className="text-white text-3xl font-bold font-mono mb-2 text-left">Novas trilhas para você!</h3>
-              <span className="text-[#F27B13] underline text-sm cursor-pointer mb-6 font-inter block text-left" role="button" tabIndex={0}>
+              <Link to="/trails" className="text-[#F27B13] underline text-sm cursor-pointer mb-6 font-inter block text-left">
                 Ver todos
-              </span>
-
-              <div className="grid grid-cols-2 gap-6">
-                <div className="bg-white rounded-xl h-44 shadow-md flex items-center px-6 gap-6">
-                  <img src={cuboapagado} alt="DevOps" className="w-36 h-36 object-contain" />
-                  <div className="flex flex-col justify-center">
-                    <h4 className="text-lg font-semibold font-mono text-gray-800">DevOps</h4>
-                    <span className="text-sm text-gray-600 mb-3">145h</span>
-                    <Button btn="btn" btnType="btn-gradient" font="font-mono" text="text-small" style={{ width: "50%", height: "40px" }} type="button">
+              </Link>
+              {loadingTrails ? (
+                <div className="col-span-2 text-white text-center">Carregando...</div>
+              ) : (
+                <div className="grid grid-cols-2 gap-6">
+                  {trailsToRender.map((trail) => (
+                    <YourTracksCard key={trail.id} trailId={trail.id}>
                       Começar
-                    </Button>
-                  </div>
+                    </YourTracksCard>
+                  ))}
+                  {[...Array(emptyTrailSlots)].map((_, i) => (
+                    <div key={`empty-trail-${i}`} className="bg-white rounded-xl h-32 shadow-md flex items-center px-4 gap-4 justify-center text-gray-600 font-mono text-sm">
+                      Explore novas trilhas
+                    </div>
+                  ))}
                 </div>
-
-                <div className="bg-white rounded-xl h-44 shadow-md flex items-center px-6 gap-6">
-                  <img src={cuboapagado} alt="Jogos" className="w-36 h-36 object-contain" />
-                  <div className="flex flex-col justify-center">
-                    <h4 className="text-lg font-semibold font-mono text-gray-800">Jogos</h4>
-                    <span className="text-sm text-gray-600 mb-3">89h</span>
-                    <Button btn="btn" btnType="btn-gradient" font="font-mono" text="text-small" style={{ width: "50%", height: "40px" }} type="button">
-                      Começar
-                    </Button>
-                  </div>
-                </div>
-              </div>
+              )}
             </div>
           </div>
 
@@ -124,46 +127,44 @@ export function YourTracks() {
             </span>
 
             <div className="grid grid-cols-2 gap-6">
-              <div className="bg-white rounded-xl h-32 shadow-md flex items-center px-4 gap-4">
-                <img src={pythonIcon} alt="Python" className="w-20 h-20 object-contain" />
-                <div className="flex flex-col justify-center">
-                  <h4 className="text-lg font-semibold font-mono text-gray-800">Python</h4>
-                  <span className="text-sm text-gray-600">48h</span>
-                </div>
-              </div>
-              <div className="bg-white rounded-xl h-32 shadow-md flex items-center px-4 gap-4 justify-center text-gray-600 font-mono text-sm">inscreva-se em mais cursos</div>
-              <div className="bg-white rounded-xl h-32 shadow-md flex items-center px-4 gap-4 justify-center text-gray-600 font-mono text-sm">inscreva-se em mais cursos</div>
-              <div className="bg-white rounded-xl h-32 shadow-md flex items-center px-4 gap-4 justify-center text-gray-600 font-mono text-sm">inscreva-se em mais cursos</div>
+              {loadingEnrollments ? (
+                <div className="col-span-2 text-center text-white">Carregando...</div>
+              ) : (
+                <>
+                  {coursesToRender.map((enrollment) => (
+                    <YourTracksCard key={enrollment.id} courseId={enrollment.courseId} showButton={false} />
+                  ))}
+                  {[...Array(emptySlots)].map((_, i) => (
+                    <div key={`empty-${i}`} className="bg-white rounded-xl h-32 shadow-md flex items-center px-4 gap-4 justify-center text-gray-600 font-mono text-sm">
+                      Inscreva-se em mais cursos
+                    </div>
+                  ))}
+                </>
+              )}
             </div>
 
             <div className="mt-17 mb-20">
               <h3 className="text-white text-3xl font-bold font-mono mb-2 text-left">Cursos rápidos</h3>
-              <span className="text-[#F27B13] underline text-sm cursor-pointer mb-6 font-inter block text-left" role="button" tabIndex={0}>
+              <Link to="/courses" className="text-[#F27B13] underline text-sm cursor-pointer mb-6 font-inter block text-left">
                 Ver todos
-              </span>
-
+              </Link>
               <div className="grid grid-cols-2 gap-6">
-                <div className="bg-white rounded-xl h-44 shadow-md flex items-center px-6 gap-6">
-                  <img src={unityIcon} alt="Unity" className="w-28 h-28 object-contain" />
-                  <div className="flex flex-col justify-center">
-                    <h4 className="text-lg font-semibold font-mono text-gray-800">Unity</h4>
-                    <span className="text-sm text-gray-600 mb-3">30h</span>
-                    <Button btn="btn" btnType="btn-gradient" font="font-mono" text="text-small" style={{ width: "50%", height: "40px" }} type="button">
-                      Começar
-                    </Button>
-                  </div>
-                </div>
-
-                <div className="bg-white rounded-xl h-44 shadow-md flex items-center px-6 gap-6">
-                  <img src={cssicon} alt="CSS2" className="w-28 h-28 object-contain" />
-                  <div className="flex flex-col justify-center">
-                    <h4 className="text-lg font-semibold font-mono text-gray-800">CSS2</h4>
-                    <span className="text-sm text-gray-600 mb-3">20h</span>
-                    <Button btn="btn" btnType="btn-gradient" font="font-mono" text="text-small" style={{ width: "50%", height: "40px" }} type="button">
-                      Começar
-                    </Button>
-                  </div>
-                </div>
+                {loadingFastCourses ? (
+                  <div className="col-span-2 text-white text-center">Carregando...</div>
+                ) : (
+                  <>
+                    {fastCoursesToRender.map((course) => (
+                      <YourTracksCard key={course.id} courseId={course.id}>
+                        Matricular
+                      </YourTracksCard>
+                    ))}
+                    {[...Array(emptyFastCourseSlots)].map((_, i) => (
+                      <div key={`empty-fast-course-${i}`} className="bg-white rounded-xl h-32 shadow-md flex items-center px-4 gap-4 justify-center text-gray-600 font-mono text-sm">
+                        Explore novos cursos
+                      </div>
+                    ))}
+                  </>
+                )}
               </div>
             </div>
           </div>

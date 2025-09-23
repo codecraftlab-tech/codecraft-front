@@ -7,16 +7,20 @@ import { useTrails } from "@/hooks/useTrails";
 import { Loading } from "@/components/common/Loading";
 import { TrailCard } from "@/components/Trail/TrailCard";
 import cabecaCamaleao from "@/assets/images/cabeca-camaleao.png";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useKeenSlider } from "keen-slider/react";
 import "keen-slider/keen-slider.min.css";
+import { useEnrollment } from "@/hooks/useEnrollment";
 
 export function Trails() {
   const { trails, loading } = useTrails();
+  const { enrollInTrail } = useEnrollment();
+  const navigate = useNavigate();
   const [selectedTrailId, setSelectedTrailId] = useState<string | null>(null);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [maxSlide, setMaxSlide] = useState(0);
+  const [loadingEnroll, setLoadingEnroll] = useState(false);
 
   const [sliderRef, slider] = useKeenSlider<HTMLDivElement>({
     slides: { perView: 3, spacing: 24 },
@@ -41,6 +45,24 @@ export function Trails() {
   const selectedTrail = selectedTrailId ? trails.find((t) => t.id === selectedTrailId) : null;
   const isFirst = currentSlide === 0;
   const isLast = currentSlide === maxSlide;
+
+  const handleStartTrail = async (e: React.MouseEvent) => {
+    if (!selectedTrail) {
+      e.preventDefault();
+      return;
+    }
+
+    e.preventDefault();
+    setLoadingEnroll(true);
+
+    try {
+      await enrollInTrail(selectedTrail.id);
+      navigate(`/trail/${selectedTrail.id}`);
+    } catch {
+    } finally {
+      setLoadingEnroll(false);
+    }
+  };
 
   return (
     <div className="min-h-screen flex bg-cover bg-center" style={{ backgroundImage: `url(${bgImage})` }}>
@@ -92,14 +114,8 @@ export function Trails() {
             <div className="relative bg-[#F2F2F2] rounded-[15px] w-full max-w-2xl p-6 text-center flex flex-col items-center justify-center">
               <p className="text-base text-black font-mono font-bold leading-relaxed">{selectedTrail ? selectedTrail.description : hoveredIndex !== null ? trails[hoveredIndex].description : "Aprenda a criar interfaces modernas e interativas para a web. Escolha uma trilha acima para saber mais!"}</p>
               <div className="absolute left-[-12px] bottom-1 -translate-y-1/2 w-0 h-0 border-t-[12px] border-t-transparent border-b-[12px] border-b-transparent border-r-[12px] border-r-[#F2F2F2]"></div>
-              <Link
-                to={selectedTrail ? `/trail/${selectedTrail.id}` : "#"}
-                className={`absolute mt-40 px-8 py-2 rounded-full text-white font-mono text-xl font-extrabold ${selectedTrail ? "bg-gradient-to-r from-sky-500 to-teal-400" : "bg-gray-400 cursor-not-allowed"}`}
-                onClick={(e) => {
-                  if (!selectedTrail) e.preventDefault();
-                }}
-              >
-                Começar Jornada
+              <Link to={selectedTrail ? `/trail/${selectedTrail.id}` : "#"} className={`absolute mt-40 px-8 py-2 rounded-full text-white font-mono text-xl font-extrabold ${selectedTrail ? "bg-gradient-to-r from-sky-500 to-teal-400" : "bg-gray-400 cursor-not-allowed"}`} onClick={handleStartTrail}>
+                {loadingEnroll ? "Matriculando..." : "Começar Jornada"}
               </Link>
             </div>
           </div>

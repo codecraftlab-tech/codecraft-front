@@ -1,61 +1,21 @@
 import { render, screen, fireEvent } from "@testing-library/react";
-import { describe, it, vi, beforeEach, expect, Mock } from "vitest";
+import { describe, it, vi, beforeEach, expect } from "vitest";
 import { BrowserRouter } from "react-router-dom";
 import { CoursesCard } from "@/components/Courses/CoursesCard";
 
-vi.mock("@/hooks/useCourse", () => ({
-  useCourse: vi.fn(),
-}));
-vi.mock("@/hooks/useEnrollment", () => ({
-  useEnrollment: vi.fn(),
-}));
-vi.mock("@/hooks/useUnit", () => ({
-  useUnit: vi.fn(),
-}));
-
-import { useCourse } from "@/hooks/useCourse";
-import { useEnrollment } from "@/hooks/useEnrollment";
-import { useUnit } from "@/hooks/useUnit";
-
 describe("CoursesCard", () => {
-  const mockEnroll = vi.fn();
-
-  const defaultCourse = {
-    course: {
-      unitsPage: {
-        content: [{ id: "unit-1" }],
-      },
-    },
-    loading: false,
-  };
-
-  const defaultUnit = {
-    unit: {
-      lessonsPage: {
-        content: [{ id: "lesson-1" }],
-      },
-    },
-    loading: false,
-  };
-
-  const defaultEnrollment = {
-    enroll: mockEnroll,
-    loading: false,
-  };
-
-  beforeEach(() => {
-    vi.clearAllMocks();
-    (useCourse as Mock).mockReturnValue(defaultCourse);
-    (useUnit as Mock).mockReturnValue(defaultUnit);
-    (useEnrollment as Mock).mockReturnValue(defaultEnrollment);
-  });
+  const mockOnEnroll = vi.fn();
 
   const renderComponent = (props = {}) =>
     render(
       <BrowserRouter>
-        <CoursesCard id="course-1" title="Curso Teste" hours={10} icon="icon.png" {...props} />
+        <CoursesCard id="course-1" title="Curso Teste" hours={10} icon="icon.png" isEnrolled={false} isLoading={false} onEnroll={mockOnEnroll} {...props} />
       </BrowserRouter>
     );
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
 
   it("deve renderizar título e horas", () => {
     renderComponent();
@@ -70,34 +30,39 @@ describe("CoursesCard", () => {
     expect(img).toHaveAttribute("alt", "Curso Teste");
   });
 
-  it("deve renderizar botão 'Matricular' quando tudo está carregado", () => {
+  it("deve renderizar botão 'Matricular' quando não está inscrito nem carregando", () => {
     renderComponent();
     expect(screen.getByRole("button", { name: "Matricular" })).toBeInTheDocument();
   });
 
-  it("deve desabilitar o botão se não houver lessonId", () => {
-    (useUnit as Mock).mockReturnValue({ unit: null, loading: false });
-    renderComponent();
-    const button = screen.getByRole("button");
-    expect(button).toBeDisabled();
-  });
-
-  it("deve mostrar 'Carregando...' quando está carregando curso ou unidade", () => {
-    (useCourse as Mock).mockReturnValue({ course: null, loading: true });
-    renderComponent();
+  it("deve mostrar 'Carregando...' quando está carregando", () => {
+    renderComponent({ isLoading: true });
     expect(screen.getByRole("button")).toHaveTextContent("Carregando...");
   });
 
-  it("deve mostrar 'Matriculando...' quando está matriculando", () => {
-    (useEnrollment as Mock).mockReturnValue({ ...defaultEnrollment, loading: true });
-    renderComponent();
-    expect(screen.getByRole("button")).toHaveTextContent("Matriculando...");
+  it("deve mostrar 'Matriculado' quando já está inscrito", () => {
+    renderComponent({ isEnrolled: true });
+    expect(screen.getByRole("button")).toHaveTextContent("Matriculado");
   });
 
-  it("deve chamar enroll ao clicar no botão quando lessonId existir", () => {
+  it("deve chamar onEnroll ao clicar no botão se não estiver inscrito", () => {
     renderComponent();
     const button = screen.getByRole("button", { name: "Matricular" });
     fireEvent.click(button);
-    expect(mockEnroll).toHaveBeenCalledWith("course-1", "lesson-1");
+    expect(mockOnEnroll).toHaveBeenCalledWith("course-1");
+  });
+
+  it("não deve chamar onEnroll se já estiver inscrito", () => {
+    renderComponent({ isEnrolled: true });
+    const button = screen.getByRole("button", { name: "Matriculado" });
+    fireEvent.click(button);
+    expect(mockOnEnroll).not.toHaveBeenCalled();
+  });
+
+  it("não deve chamar onEnroll se estiver carregando", () => {
+    renderComponent({ isLoading: true });
+    const button = screen.getByRole("button", { name: "Carregando..." });
+    fireEvent.click(button);
+    expect(mockOnEnroll).not.toHaveBeenCalled();
   });
 });

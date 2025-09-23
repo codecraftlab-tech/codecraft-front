@@ -6,10 +6,11 @@ import { useCourses } from "@/hooks/useCourses";
 import CubeIcon from "@/assets/icons/Cuboapagado.png";
 import { Loading } from "@/components/common/Loading";
 import { FiSearch } from "react-icons/fi";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTrails } from "@/hooks/useTrails";
 import { useTrail } from "@/hooks/useTrail";
 import { Toaster } from "react-hot-toast";
+import { useEnrollment } from "@/hooks/useEnrollment";
 
 export function Courses() {
   const { courses, loading, error } = useCourses();
@@ -19,6 +20,23 @@ export function Courses() {
   const { trail, loading: trailLoading, error: trailError } = useTrail(selectedTrailId);
   const displayedCourses = selectedTrailId ? trail?.courses?.content || [] : courses;
   const filteredCourses = displayedCourses.filter((course) => course.title.toLowerCase().includes(searchTerm.toLowerCase()));
+  const { enrollments, enrollInCourse, loading: enrolling } = useEnrollment();
+  const [localEnrollments, setLocalEnrollments] = useState(enrollments);
+
+  useEffect(() => {
+    setLocalEnrollments(enrollments);
+  }, [enrollments]);
+
+  const handleEnroll = async (courseId: string) => {
+    if (localEnrollments.some((e) => e.courseId === courseId)) return;
+
+    try {
+      const newEnrollment = await enrollInCourse(courseId);
+      setLocalEnrollments((prev) => [...prev, newEnrollment]);
+    } catch (err) {
+      console.error("Erro ao matricular:", err);
+    }
+  };
 
   return (
     <div
@@ -64,7 +82,7 @@ export function Courses() {
           </div>
           {(loading || trailLoading) && <Loading color="#39BFA7" />}
           {(error || trailError) && <p className="text-red-500">{error || trailError}</p>}
-          {!loading && !trailLoading && !error && !trailError && <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 justify-items-center mt-16">{filteredCourses.length > 0 ? filteredCourses.map((course, index) => <CoursesCard key={index} id={course.id} title={course.title} hours={course.workload} icon={CubeIcon} />) : <p className="text-gray-500 col-span-full">Nenhum curso encontrado 😕</p>}</div>}
+          {!loading && !trailLoading && !error && !trailError && <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 justify-items-center mt-16">{filteredCourses.length > 0 ? filteredCourses.map((course, index) => <CoursesCard key={index} id={course.id} title={course.title} hours={course.workload} icon={CubeIcon} isLoading={enrolling} isEnrolled={localEnrollments.some((e) => e.courseId === course.id)} onEnroll={handleEnroll} />) : <p className="text-gray-500 col-span-full">Nenhum curso encontrado 😕</p>}</div>}
         </section>
       </div>
     </div>
