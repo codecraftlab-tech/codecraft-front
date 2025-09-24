@@ -54,7 +54,7 @@ export function YourTracksCard({ courseId, trailId, showButton = true, children 
         {workload && <span className="text-sm text-gray-600">{workload}h</span>}
         {showButton && (
           <button onClick={handleContinue} className="mt-2 mx-4 py-2 rounded-full bg-gradient-to-r from-[#1f64bf] to-[#39bfa7] text-white text-xl font-mono font-extrabold cursor-pointer hover:opacity-90">
-            {enrolling ? "Matriculando..." : children || "Continuar"}
+            {enrolling ? "Carregando..." : children || "Continuar"}
           </button>
         )}
       </div>

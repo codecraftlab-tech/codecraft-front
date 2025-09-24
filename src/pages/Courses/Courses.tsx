@@ -82,7 +82,7 @@ export function Courses() {
           </div>
           {(loading || trailLoading) && <Loading color="#39BFA7" />}
           {(error || trailError) && <p className="text-red-500">{error || trailError}</p>}
-          {!loading && !trailLoading && !error && !trailError && <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 justify-items-center mt-16">{filteredCourses.length > 0 ? filteredCourses.map((course, index) => <CoursesCard key={index} id={course.id} title={course.title} hours={course.workload} icon={CubeIcon} isLoading={enrolling} isEnrolled={localEnrollments.some((e) => e.courseId === course.id)} onEnroll={handleEnroll} />) : <p className="text-gray-500 col-span-full">Nenhum curso encontrado 😕</p>}</div>}
+          {!loading && !trailLoading && !error && !trailError && <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 justify-items-center mt-16">{filteredCourses.length > 0 ? filteredCourses.map((course, index) => <CoursesCard key={index} id={course.id} title={course.title} hours={course.workload} icon={CubeIcon} isLoading={enrolling} isEnrolled={localEnrollments.some((e) => e.courseId === course.id)} onEnroll={handleEnroll} />) : <p className="bg-white py-20 px-40 font-inter rounded-2xl text-gray-500 col-span-full">Nenhum curso encontrado.</p>}</div>}
         </section>
       </div>
     </div>

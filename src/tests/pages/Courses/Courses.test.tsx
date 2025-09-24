@@ -119,6 +119,6 @@ describe("Courses component", () => {
     const input = screen.getByPlaceholderText("Buscar curso") as HTMLInputElement;
 
     fireEvent.change(input, { target: { value: "XYZ" } });
-    expect(screen.getByText("Nenhum curso encontrado 😕")).toBeInTheDocument();
+    expect(screen.getByText("Nenhum curso encontrado.")).toBeInTheDocument();
   });
 });

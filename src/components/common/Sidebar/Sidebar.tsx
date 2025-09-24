@@ -31,7 +31,7 @@ export function Sidebar() {
   const menuItems = [
     { key: userName, icon: UserIcon, alt: "User Icon", route: "/profile", crown: false },
     { key: "dashboard", icon: DashIcon, alt: "Dashboard Icon", route: "/dashboard", crown: false },
-    { key: "trilhas", icon: TrilhaIcon, alt: "Trilha Icon", route: hasEnrollments ? "/yourtracks" : "/trails", crown: false },
+    { key: "trilhas", icon: TrilhaIcon, alt: "Trilha Icon", route: hasEnrollments ? "/your-tracks" : "/trails", crown: false },
     { key: "fórum", icon: ForumIcon, alt: "Forum Icon", route: "/forum", crown: false },
     { key: "Bate-Papo", icon: ChatIcon, alt: "Chat Icon", route: "/chat", crown: false },
     { key: "calendário", icon: CalendarIcon, alt: "Calendar Icon", route: "/calendar", crown: true },
