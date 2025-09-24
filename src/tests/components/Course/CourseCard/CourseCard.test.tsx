@@ -1,8 +1,9 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, fireEvent } from "@testing-library/react";
 import { describe, it, expect, beforeEach } from "vitest";
-import { CourseCard } from "@/components/Course/CourseCard";
 import { MemoryRouter } from "react-router-dom";
 import CubeIcon from "@/assets/icons/Cuboapagado.png";
+import StarIcon from "@/assets/icons/ESTRELA.png";
+import { CourseCard } from "@/components/Course/CourseCard";
 
 describe("CourseCard", () => {
   const course = {
@@ -33,18 +34,13 @@ describe("CourseCard", () => {
   it("Deve renderizar o ícone StarIcon", () => {
     const icon = screen.getByAltText("Ícone");
     expect(icon).toBeInTheDocument();
-    expect(icon).toHaveAttribute("src");
+    expect(icon).toHaveAttribute("src", StarIcon);
   });
 
   it("Deve renderizar a imagem do curso quando fornecida", () => {
     const img = screen.getByAltText(course.title);
     expect(img).toBeInTheDocument();
     expect(img).toHaveAttribute("src", course.img);
-  });
-
-  it("O link deve apontar para a rota correta", () => {
-    const link = screen.getByRole("link");
-    expect(link).toHaveAttribute("href", `/leveling/${course.id}`);
   });
 
   it("Deve renderizar a imagem fallback quando não fornecida", () => {
@@ -57,5 +53,13 @@ describe("CourseCard", () => {
     const img = screen.getByAltText("Outro Curso");
     expect(img).toBeInTheDocument();
     expect(img).toHaveAttribute("src", CubeIcon);
+  });
+
+  it("Deve abrir o modal ao clicar na imagem do curso", () => {
+    const button = screen.getByRole("button");
+    fireEvent.click(button);
+
+    const modal = screen.getByText(/começar/i);
+    expect(modal).toBeInTheDocument();
   });
 });

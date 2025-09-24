@@ -13,6 +13,7 @@ import { useEvents } from "@/hooks/useEvents";
 import { Loading } from "@/components/common/Loading/Loading";
 import { useContext } from "react";
 import { AuthContext } from "@/contexts/AuthContext";
+import { ChatWidget } from "@/components/Dashboard/ChatWidget";
 
 export function Dashboard() {
   const { loggedInUser, loading } = useContext(AuthContext);
@@ -81,6 +82,10 @@ export function Dashboard() {
                 ))}
               </div>
             )}
+          </div>
+
+          <div>
+            <ChatWidget />
           </div>
         </div>
       </div>
