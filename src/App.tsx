@@ -7,6 +7,7 @@ import { Signup } from "./pages/SignUp/SignUp";
 import { AuthenticationFactor } from "./pages/AuthenticationFactor/AuthenticationFactor";
 import { Dashboard } from "./pages/Dashboard";
 import { DashboardTutor } from "./pages/DashboardTutor/DashboardTutor";
+import { DashboardAdmin } from "./pages/DashboardAdmin/DashboardAdmin";
 import { Profile } from "./pages/Profile";
 import { ForgotPassword } from "./pages/ForgotPassword";
 import { ResetPassword } from "./pages/ResetPassword";
@@ -19,6 +20,7 @@ import { Forum } from "./pages/Forum/Forum";
 import { Course } from "./pages/Course";
 import { Leveling } from "./pages/Leveling";
 import { Courses } from "./pages/Courses";
+
 
 function App() {
   return (
@@ -38,8 +40,11 @@ function App() {
         <Route path="/signup" element={<SimpleLayout />}>
           <Route index element={<Signup />} />
         </Route>
-        <Route path="/DashboardTutor" element={<SimpleLayout />}>
+        <Route path="/dashboardtutor" element={<SimpleLayout />}>
           <Route index element={<DashboardTutor />} />
+        </Route>
+        <Route path="/dashboardadmin" element={<SimpleLayout />}>
+          <Route index element={<DashboardAdmin />} />
         </Route>
         <Route path="/verify-code" element={<SimpleLayout />}>
           <Route index element={<AuthenticationFactor />} />

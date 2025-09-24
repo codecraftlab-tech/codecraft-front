@@ -173,51 +173,87 @@ export function Forum() {
           
           {currentView === "inicio" && (
             <>
-              <div className="sticky top-[20%] left-0 w-full flex items-center justify-start px-12 z-10" style={{ height: "13%", backgroundColor: "#FFFFFF" }}>
+              <div
+                className="sticky top-[20%] left-0 w-full flex items-center justify-start px-12 z-10"
+                style={{ height: "13%", backgroundColor: "#FFFFFF" }}
+              >
                 <div className="grid grid-cols-[3fr_2fr_2fr_1fr] w-[85%] justify-start items-center text-3xl font-semibold text-black">
-                  <span>Tópico</span>
-                  <span>Autor</span>
-                  <span>Última mensagem</span>
-                  <span>Comentários</span>
+                  <span>Curso</span>
+                  <span>Tópicos Ativos</span>
+                  <span>Última Atividade</span>
+                  <span>Participantes</span>
                 </div>
               </div>
 
               <div className="flex-1 flex flex-col w-full overflow-y-auto">
                 {isLoading && <p className="text-center text-lg p-10">Carregando dados...</p>}
                 {error && <p className="text-center text-lg p-10 text-red-600">{error}</p>}
-                {!isLoading && !error && topics.map((item, index) => (
-                  <div key={item.id} className="w-full flex items-center justify-start px-6" style={{ minHeight: "100px", backgroundColor: index % 2 === 0 ? "#D9D9D980" : "#FFFFFF" }}>
+                
+                {/* MOCKADOS */}
+                {[
+                  {
+                    id: "1",
+                    courseName: "Lógica de Programação",
+                    activeTopics: 12,
+                    lastUser: "Ana Silva",
+                    lastUserImage: userIcon,
+                    lastDate: "17/09/2025 14:20",
+                    participants: 34,
+                  },
+                  {
+                    id: "2",
+                    courseName: "Estruturas de Dados",
+                    activeTopics: 8,
+                    lastUser: "Carlos Souza",
+                    lastUserImage: userIcon,
+                    lastDate: "17/09/2025 09:55",
+                    participants: 27,
+                  },
+                ].map((item, index) => (
+                  <div
+                    key={item.id}
+                    className="w-full flex items-center justify-start px-6"
+                    style={{
+                      minHeight: "100px",
+                      backgroundColor: index % 2 === 0 ? "#D9D9D980" : "#FFFFFF",
+                    }}
+                  >
                     <div className="grid grid-cols-[3fr_2fr_2fr_1fr] w-[85%] justify-start items-center text-black">
-                      <span className="text-xl font-medium pr-4">{item.title}</span>
+                      {/* Curso */}
+                      <span className="text-xl font-medium pr-4">{item.courseName}</span>
+
+                      {/* Tópicos Ativos */}
+                      <span className="text-xl font-medium pl-4">{item.activeTopics}</span>
+
+                      {/* Última Atividade */}
                       <div className="flex items-center text-base space-x-2 pl-2">
-                        <img src={item.authorImage || userIcon} alt="autor" className="w-8 h-8 rounded-full object-cover" />
+                        <img
+                          src={item.lastUserImage || userIcon}
+                          alt="última atividade"
+                          className="w-8 h-8 rounded-full object-cover"
+                        />
                         <div className="flex flex-col">
-                          <span>{item.author || "Usuário"}</span>
-                          <span className="opacity-70 text-sm mt-1">{item.authorDate}</span>
-                        </div>
-                      </div>
-                      <div className="flex items-center text-base space-x-2 pl-2">
-                        <img src={item.lastUserImage || userIcon} alt="autor da última mensagem" className="w-8 h-8 rounded-full object-cover" />
-                        <div className="flex flex-col">
-                          <span>{item.lastUser || "Usuário"}</span>
+                          <span>{item.lastUser}</span>
                           <span className="opacity-70 text-sm mt-1">{item.lastDate}</span>
                         </div>
                       </div>
-                      <span className="text-xl font-medium pl-12">{item.comments}</span>
+
+                      {/* Participantes */}
+                      <span className="text-xl font-medium pl-12">{item.participants}</span>
                     </div>
                     <div className="flex items-center space-x-4 ml-auto">
-                      <div className="flex items-center cursor-pointer transition-transform duration-200 active:scale-110" onClick={() => handleLike(item.id)}>
-                        <ThumbsUp 
-                          className={`w-6 h-6 ${!item.likedByUser ? 'text-gray-500' : ''}`}
-                          style={{ 
-                            fill: item.likedByUser ? 'url(#like-gradient)' : 'none',
-                            stroke: item.likedByUser ? 'url(#like-gradient)' : 'currentColor'
-                          }}
-                        />
-                        <span className="ml-1 text-black">{item.likes}</span>
-                      </div>
-                      <Button btn="btn" btnType="btn-gradient" font="font-mono" text="text-small" style={{ width: "120px", height: "45px" }} type="button" onClick={() => { setSelectedTopic(item); setCurrentView("participar"); }}>
-                        participar
+                      <Button
+                        btn="btn"
+                        btnType="btn-gradient"
+                        font="font-mono"
+                        text="text-small"
+                        style={{ width: "120px", height: "45px" }}
+                        type="button"
+                        onClick={() => {
+                          console.log("Entrar no curso:", item.courseName);
+                        }}
+                      >
+                        entrar
                       </Button>
                     </div>
                   </div>
@@ -341,28 +377,33 @@ export function Forum() {
                      <label className="mb-1 font-semibold">Primeira mensagem</label>
                      <textarea 
                        placeholder="Comece a discussão..." 
-                       className="w-full p-2 h-56 border border-black rounded-[16px] resize-none"
+                       className="w-full p-2 border border-black rounded-[16px]" 
+                       style={{ minHeight: "150px", resize: "none" }}
                        value={newTopicComment}
                        onChange={(e) => setNewTopicComment(e.target.value)}
                      />
                    </div>
                  </div>
-                 <div className="mt-4 flex justify-center">
+                 <div className="mt-6 flex justify-end space-x-3">
+                   <div className="rounded-[50px] p-[3px] transition-all duration-300 hover:opacity-90" style={{ background: "linear-gradient(90deg, #F27B13, #39BFA7, #1F64BF)", width: "120px", height: "40px" }}>
+                     <div className="rounded-[50px] w-full h-full flex items-center justify-center cursor-pointer" style={{ backgroundColor: "#FFFFFF" }} onClick={() => setIsCreateOpen(false)}>
+                       <p className="text-black text-sm font-mono">cancelar</p>
+                     </div>
+                   </div>
                    <Button 
                      btn="btn" 
                      btnType="btn-gradient" 
                      font="font-mono" 
                      text="text-small" 
-                     style={{ width: "40%", height: "45px" }} 
-                     type="button" 
+                     style={{ width: "120px", height: "40px" }} 
+                     type="button"
                      onClick={handleCreateTopic}
                      disabled={isSubmitting}
                    >
-                     {isSubmitting ? "Enviando..." : "Criar Tópico"}
+                     {isSubmitting ? "Criando..." : "criar"}
                    </Button>
                  </div>
                </div>
-               <style>{`@keyframes scaleIn { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }`}</style>
              </div>
            )}
         </div>
