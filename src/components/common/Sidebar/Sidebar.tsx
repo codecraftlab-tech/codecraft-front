@@ -13,6 +13,7 @@ import { Button } from "@/components/common/Button";
 import coroaPremium from "@/assets/icons/CoroaPremium2.png";
 import { AuthContext } from "@/contexts/AuthContext";
 import { Loading } from "../Loading/Loading";
+import { useEnrollment } from "@/hooks/useEnrollment";
 
 export function Sidebar() {
   const { loggedInUser, loading } = useContext(AuthContext);
@@ -24,11 +25,13 @@ export function Sidebar() {
   const sidebarRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
+  const { enrollments, loading: enrollmentLoading } = useEnrollment();
+  const hasEnrollments = enrollments.length > 0;
 
   const menuItems = [
     { key: userName, icon: UserIcon, alt: "User Icon", route: "/profile", crown: false },
     { key: "dashboard", icon: DashIcon, alt: "Dashboard Icon", route: "/dashboard", crown: false },
-    { key: "trilhas", icon: TrilhaIcon, alt: "Trilha Icon", route: "/trails", crown: false },
+    { key: "trilhas", icon: TrilhaIcon, alt: "Trilha Icon", route: hasEnrollments ? "/your-tracks" : "/trails", crown: false },
     { key: "fórum", icon: ForumIcon, alt: "Forum Icon", route: "/forum", crown: false },
     { key: "Bate-Papo", icon: ChatIcon, alt: "Chat Icon", route: "/chat", crown: false },
     { key: "calendário", icon: CalendarIcon, alt: "Calendar Icon", route: "/calendar", crown: true },
@@ -57,7 +60,9 @@ export function Sidebar() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [activeMenu]);
 
-  if (loading) return <Loading color="#ffffff" />;
+  if (loading || enrollmentLoading) {
+    return <Loading color="#ffffff" />;
+  }
 
   return (
     <div className="relative flex">

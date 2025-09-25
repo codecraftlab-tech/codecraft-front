@@ -1,9 +1,12 @@
 import { Course } from "@/interfaces/Course";
-import { Link } from "react-router-dom";
+import { useState } from "react";
 import CubeIcon from "@/assets/icons/Cuboapagado.png";
 import StarIcon from "@/assets/icons/ESTRELA.png";
+import { CourseStartModal } from "../CourseStartModal";
 
 export function CourseCard({ id, title, img }: Course) {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
   return (
     <div className="flex flex-col items-start text-white">
       <div className="flex items-center gap-4">
@@ -19,11 +22,14 @@ export function CourseCard({ id, title, img }: Course) {
           </div>
         </div>
       </div>
+
       <div className="mt-4 w-full flex justify-center">
-        <Link to={`/leveling/${id}`} className="block transition-transform hover:scale-105">
+        <button onClick={() => setIsModalOpen(true)} className="block transition-transform hover:scale-105 cursor-pointer">
           <img src={img || CubeIcon} alt={title} className="w-50 h-50" />
-        </Link>
+        </button>
       </div>
+
+      <CourseStartModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} courseId={id} />
     </div>
   );
 }
