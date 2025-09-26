@@ -10,7 +10,6 @@ export function Calendar() {
 
   return (
     <div className="bg-white rounded-xl shadow-md p-4 w-full h-80 flex flex-col">
-      {/* Header */}
       <div className="flex justify-between items-start mb-4">
         <div>
           <h2 className="text-black text-xl font-mono font-bold">Calendário</h2>
@@ -21,7 +20,6 @@ export function Calendar() {
         </div>
       </div>
 
-      {/* Scrollable Event List */}
       <div className="flex flex-col gap-3 overflow-y-auto pr-1" style={{ maxHeight: "100%" }}>
         {events.map((event, index) => (
           <div key={index} className="flex items-center gap-3 h-17 flex-shrink-0">

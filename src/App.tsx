@@ -12,6 +12,7 @@ import { Profile } from "./pages/Profile";
 import { ForgotPassword } from "./pages/ForgotPassword";
 import { ResetPassword } from "./pages/ResetPassword";
 import { PrivateRoute } from "@/components/common/PrivateRoute";
+import { TutorSignup } from "./pages/TutorSignUp/TutorSignUp"; 
 import { Trails } from "./pages/Trails";
 import { YourTracks } from "./pages/YourTracks";
 import { NotFound } from "./pages/NotFound";
@@ -40,6 +41,9 @@ function App() {
         </Route>
         <Route path="/signup" element={<SimpleLayout />}>
           <Route index element={<Signup />} />
+        </Route>
+        <Route path="/tutorsignup" element={<SimpleLayout />}>
+          <Route index element={<TutorSignup />} />
         </Route>
         <Route path="/dashboardtutor" element={<SimpleLayout />}>
           <Route index element={<DashboardTutor />} />

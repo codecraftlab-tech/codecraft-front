@@ -168,8 +168,9 @@ export function Footer() {
           </div>
         </div>
       </section>
-      <section className="bg-[#030A14] px-6 py-8 max-w-full mx-auto flex justify-center items-center">
-        <p className="text-[#8C93A3] text-sm font-inter text-center">
+
+      <section className="bg-[#030A14] w-full flex justify-center items-center px-6 py-8">
+        <p className="text-[#8C93A3] text-sm font-inter text-center w-full max-w-screen-lg">
           © {new Date().getFullYear()} - CodeCraft. Todos os direitos reservados
         </p>
       </section>
