@@ -7,7 +7,7 @@ import userIcon from "@/assets/icons/userIcon.png";
 import { ArrowUp, ThumbsUp } from "lucide-react";
 import { Button } from "@/components/common/Button";
 import { useUser } from "@/hooks/useUser";
-import { useTopics, ForumTopic } from "@/hooks/useTopic";
+import { useTopics, ForumTopic } from "@/hooks/useTopics";
 import { useComment } from "@/hooks/useComment";
 import { useEnrolledForums, EnrolledForum } from "@/hooks/useEnrolledForums";
 
