@@ -54,7 +54,6 @@ export function Dashboard() {
               Desempenho nas Trilhas
             </h2>
 
-            {/* Sem título e botão "ver todos" */}
             <VerticalProgressBars
               courses={[
                 { courseName: "React", progress: 70 },
