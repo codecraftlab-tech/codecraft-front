@@ -1,7 +1,8 @@
 import { DropdownProps } from "@/interfaces/DropdownProps";
+import { sortItemsByOrder } from "@/utils/sortedItems";
 import { useEffect, useRef } from "react";
 
-export function Dropdown<T>({ label, items, currentIndex, isOpen, onToggle, onSelect, getItemLabel, icon: Icon, bgColor, dropdownColor, textColor, hoverColor, titleColor, onClose, withDividers = false }: DropdownProps<T>) {
+export function Dropdown<T>({ label, items, currentIndex, isOpen, onToggle, onSelect, getItemLabel, icon: Icon, bgColor, dropdownColor, textColor, hoverColor, titleColor, onClose, withDividers = false, maxHeight = "500px" }: DropdownProps<T>) {
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -17,6 +18,8 @@ export function Dropdown<T>({ label, items, currentIndex, isOpen, onToggle, onSe
     };
   }, [isOpen, onClose]);
 
+  const sortedItems = sortItemsByOrder(items as any[]);
+
   return (
     <div ref={dropdownRef} className="relative font-bold py-4 px-12 max-w-[250px] cursor-pointer select-none" style={{ backgroundColor: bgColor }} onClick={onToggle}>
       <h2 className="text-xl font-mono flex items-center justify-center w-full" style={{ color: titleColor }}>
@@ -29,8 +32,15 @@ export function Dropdown<T>({ label, items, currentIndex, isOpen, onToggle, onSe
       </h2>
 
       {isOpen && (
-        <div className="absolute top-full left-0 w-full text-center font-inter text-lg shadow z-10 py-2" style={{ backgroundColor: dropdownColor }}>
-          {items.map((item, index) => {
+        <div
+          className="absolute top-full left-0 w-full text-center font-inter text-lg shadow z-10 py-2"
+          style={{
+            backgroundColor: dropdownColor,
+            maxHeight: maxHeight,
+            overflowY: "auto",
+          }}
+        >
+          {sortedItems.map((item, index) => {
             const isSelected = index === currentIndex;
             return (
               <div

@@ -6,4 +6,5 @@ export interface LessonPanelProps {
   onQuestionSelect?: (id: string) => void;
   disablePrev: boolean;
   disableNext: boolean;
+  onCompleteLesson?: () => Promise<void>; 
 }

@@ -16,4 +16,5 @@ export interface DropdownProps<T> {
   titleColor: string;
   onClose: () => void;
   withDividers?: boolean;
+  maxHeight?: string;
 }

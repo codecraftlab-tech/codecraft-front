@@ -13,6 +13,8 @@ import { Dropdown } from "@/components/Lesson/Dropdown";
 import { Monitor, Book } from "lucide-react";
 import { Lesson } from "@/interfaces/Lesson";
 import { Button } from "@/components/common/Button";
+import { useCompleteLesson } from "@/hooks/useCompleteLesson";
+import { toast } from "react-hot-toast";
 
 enum Levels {
   BEGINNER = 1,
@@ -25,17 +27,15 @@ export function Course() {
   const { id } = useParams<{ id: string }>();
   const { course, loading } = useCourse(id!);
   const [searchParams] = useSearchParams();
-
+  const { completeLesson, isCompleting } = useCompleteLesson();
+  const [isCourseCompleted, setIsCourseCompleted] = useState(false);
   const [selectedUnitIndex, setSelectedUnitIndex] = useState(0);
   const [isUnitDropdownOpen, setIsUnitDropdownOpen] = useState(false);
   const [selectedUnitId, setSelectedUnitId] = useState<string | null>(null);
-
   const { unit } = useUnit(selectedUnitId ?? "");
-
   const [lessons, setLessons] = useState<Lesson[]>([]);
   const [selectedLessonIndex, setSelectedLessonIndex] = useState(0);
   const [isLessonDropdownOpen, setIsLessonDropdownOpen] = useState(false);
-
   const [isQuestionPanel, setIsQuestionPanel] = useState(false);
   const [currentQuestionId, setCurrentQuestionId] = useState<string | null>(null);
 
@@ -73,15 +73,49 @@ export function Course() {
 
   const currentLesson = lessons[selectedLessonIndex];
 
+  const handleNextUnit = () => {
+    const isLastUnit = selectedUnitIndex >= (course?.unitsPage?.content.length ?? 0) - 1;
+
+    if (!isLastUnit) {
+      const nextUnitIndex = selectedUnitIndex + 1;
+      const nextUnit = course!.unitsPage!.content[nextUnitIndex];
+      setSelectedUnitIndex(nextUnitIndex);
+      setSelectedUnitId(nextUnit.id);
+    } else {
+      toast.success("Parabéns, você concluiu todas as lições do curso!");
+      setIsCourseCompleted(true);
+      // Aqui você poderia navegar para uma página de conclusão, por exemplo.
+      // navigate(`/course/${id}/completed`);
+    }
+  };
+
   const handlePrevLesson = () => setSelectedLessonIndex((prev) => Math.max(prev - 1, 0));
-  const handleNextLesson = () => setSelectedLessonIndex((prev) => Math.min(prev + 1, lessons.length - 1));
+
+  const handleNextLesson = () => {
+    const isLastLessonInUnit = selectedLessonIndex >= lessons.length - 1;
+
+    if (!isLastLessonInUnit) {
+      setSelectedLessonIndex((prev) => prev + 1);
+    } else {
+      handleNextUnit();
+    }
+  };
+
+  const handleCompleteLesson = async () => {
+    if (id && currentLesson?.id) {
+      await completeLesson({
+        courseId: id,
+        lessonId: currentLesson.id,
+      });
+    }
+  };
 
   const renderLessonPanel = () => {
     if (!currentLesson) {
       return <p className="text-center text-black bg-white h-full font-mono p-4">Nenhuma lição disponível neste módulo.</p>;
     }
 
-    return <LessonPanel lessonId={currentLesson.id} onPrevLesson={handlePrevLesson} onSlideChange={setIsQuestionPanel} onNextLesson={handleNextLesson} disablePrev={selectedLessonIndex === 0} disableNext={selectedLessonIndex === lessons.length - 1} onQuestionSelect={setCurrentQuestionId} />;
+    return <LessonPanel lessonId={currentLesson.id} onPrevLesson={handlePrevLesson} onSlideChange={setIsQuestionPanel} onNextLesson={handleNextLesson} disablePrev={selectedLessonIndex === 0} disableNext={isCourseCompleted || isCompleting} onQuestionSelect={setCurrentQuestionId} onCompleteLesson={handleCompleteLesson} />;
   };
 
   if (loading) return <Loading color="#39BFA7" />;

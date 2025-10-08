@@ -1,6 +1,17 @@
+import { Alternative } from "@/interfaces/Alternative";
 import { QuestionSectionProps } from "@/interfaces/QuestionSectionProps";
+import { useEffect, useState } from "react";
 
 export function QuestionSection({ question, selectedAnswerId, onAnswer }: QuestionSectionProps) {
+  const [shuffledAlternatives, setShuffledAlternatives] = useState<Alternative[]>([]);
+
+  useEffect(() => {
+    if (question && question.alternatives) {
+      const shuffled = [...question.alternatives].sort(() => Math.random() - 0.5);
+      setShuffledAlternatives(shuffled);
+    }
+  }, [question]);
+
   const getAnswerClass = (altId: string, isCorrect: boolean) => {
     if (!selectedAnswerId) return "bg-[#A3C2F3] hover:opacity-80 cursor-pointer";
 
@@ -18,7 +29,7 @@ export function QuestionSection({ question, selectedAnswerId, onAnswer }: Questi
       <li className="relative bg-white p-6 rounded-lg">
         <p className="font-mono font-bold text-3xl mt-2 mb-6">{question.statament}</p>
         <ul className="space-y-2">
-          {question.alternatives.map((alt, index) => {
+          {shuffledAlternatives.map((alt, index) => {
             const isCorrect = alt.isCorrect;
             const altClass = getAnswerClass(alt.id, isCorrect);
             const letter = String.fromCharCode(65 + index);
