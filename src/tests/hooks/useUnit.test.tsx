@@ -40,6 +40,12 @@ describe("useUnit hook", () => {
           },
         },
       ],
+      pageNumber: 0,
+      pageSize: 10,
+      totalElements: 1,
+      totalPages: 1,
+      first: true,
+      last: true,
     },
   };
 

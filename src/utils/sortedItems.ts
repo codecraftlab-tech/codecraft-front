@@ -1,7 +1,4 @@
-interface Orderable {
-  lessonOrder?: number;
-  order?: number;
-}
+import { Orderable } from "@/interfaces/Orderable";
 
 export function sortItemsByOrder<T extends Orderable>(items: T[]): T[] {
   return [...items].sort((a, b) => {

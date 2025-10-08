@@ -7,7 +7,7 @@ import { ArrowLeft } from "lucide-react";
 import { useCourse } from "@/hooks/useCourse";
 import { useParams, useSearchParams } from "react-router-dom";
 import { Loading } from "@/components/common/Loading";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useUnit } from "@/hooks/useUnit";
 import { Dropdown } from "@/components/Lesson/Dropdown";
 import { Monitor, Book } from "lucide-react";
@@ -15,6 +15,7 @@ import { Lesson } from "@/interfaces/Lesson";
 import { Button } from "@/components/common/Button";
 import { useCompleteLesson } from "@/hooks/useCompleteLesson";
 import { CourseCompletionModal } from "@/components/Lesson/CourseCompletionModal";
+import { sortItemsByOrder } from "@/utils/sortedItems";
 
 enum Levels {
   BEGINNER = 1,
@@ -40,6 +41,11 @@ export function Course() {
   const [isQuestionPanel, setIsQuestionPanel] = useState(false);
   const [currentQuestionId, setCurrentQuestionId] = useState<string | null>(null);
 
+  const sortedUnits = useMemo(() => {
+    if (!course?.unitsPage?.content) return [];
+    return sortItemsByOrder(course.unitsPage.content);
+  }, [course]);
+
   useEffect(() => {
     if (!course?.unitsPage?.content.length) return;
 
@@ -60,11 +66,12 @@ export function Course() {
 
     setSelectedUnitId(course.unitsPage.content[0].id);
     setSelectedUnitIndex(0);
-  }, [course, searchParams]);
+  }, [course, searchParams, sortedUnits]);
 
   useEffect(() => {
     if (unit?.lessonsPage?.content) {
-      setLessons(unit.lessonsPage.content);
+      const sortedLessons = sortItemsByOrder(unit.lessonsPage.content);
+      setLessons(sortedLessons);
       setSelectedLessonIndex(0);
     } else {
       setLessons([]);

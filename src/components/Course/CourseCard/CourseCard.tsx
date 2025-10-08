@@ -1,12 +1,7 @@
-import { Course } from "@/interfaces/Course";
 import { useState } from "react";
 import { CourseStartModal } from "../CourseStartModal";
 import { CourseCompletedModal } from "../CourseCompletedModal";
-
-interface CourseCardProps extends Course {
-  img: string;
-  status: "NOT_STARTED" | "IN_PROGRESS" | "COMPLETED";
-}
+import { CourseCardProps } from "@/interfaces/CourseCardProps";
 
 export function CourseCard({ id, title, img, logoUrl, status }: CourseCardProps) {
   const [isStartModalOpen, setIsStartModalOpen] = useState(false);

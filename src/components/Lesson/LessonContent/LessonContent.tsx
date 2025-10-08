@@ -43,7 +43,15 @@ export function LessonContent({ lessonId }: { lessonId: string }) {
 
       <div className="mt-8 prose max-w-none">
         <h3 className="text-heading-5 font-bold mb-4">📖 Conteúdo</h3>
-        {markdownLoading ? <p className="mb-4">Carregando conteúdo...</p> : markdownError ? <p className="text-red-500 mb-4">{markdownError}</p> : <ReactMarkdown remarkPlugins={[remarkGfm]}>{finalContent}</ReactMarkdown>}
+        {markdownLoading ? (
+          <p className="mb-4">Carregando conteúdo...</p>
+        ) : markdownError ? (
+          <p className="text-red-500 mb-4">{markdownError}</p>
+        ) : (
+          <div className="mb-10">
+            <ReactMarkdown remarkPlugins={[remarkGfm]}>{finalContent}</ReactMarkdown>
+          </div>
+        )}
       </div>
     </div>
   );

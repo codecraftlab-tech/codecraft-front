@@ -1,5 +1,4 @@
 import { DropdownProps } from "@/interfaces/DropdownProps";
-import { sortItemsByOrder } from "@/utils/sortedItems";
 import { useEffect, useRef } from "react";
 
 export function Dropdown<T>({ label, items, currentIndex, isOpen, onToggle, onSelect, getItemLabel, icon: Icon, bgColor, dropdownColor, textColor, hoverColor, titleColor, onClose, withDividers = false, maxHeight = "500px" }: DropdownProps<T>) {
@@ -17,8 +16,6 @@ export function Dropdown<T>({ label, items, currentIndex, isOpen, onToggle, onSe
       document.removeEventListener("mousedown", handleClickOutside);
     };
   }, [isOpen, onClose]);
-
-  const sortedItems = sortItemsByOrder(items as any[]);
 
   return (
     <div ref={dropdownRef} className="relative font-bold py-4 px-12 max-w-[250px] cursor-pointer select-none" style={{ backgroundColor: bgColor }} onClick={onToggle}>
@@ -40,7 +37,7 @@ export function Dropdown<T>({ label, items, currentIndex, isOpen, onToggle, onSe
             overflowY: "auto",
           }}
         >
-          {sortedItems.map((item, index) => {
+          {items.map((item, index) => {
             const isSelected = index === currentIndex;
             return (
               <div
