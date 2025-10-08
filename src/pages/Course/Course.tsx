@@ -14,7 +14,7 @@ import { Monitor, Book } from "lucide-react";
 import { Lesson } from "@/interfaces/Lesson";
 import { Button } from "@/components/common/Button";
 import { useCompleteLesson } from "@/hooks/useCompleteLesson";
-import { toast } from "react-hot-toast";
+import { CourseCompletionModal } from "@/components/Lesson/CourseCompletionModal";
 
 enum Levels {
   BEGINNER = 1,
@@ -28,6 +28,7 @@ export function Course() {
   const { course, loading } = useCourse(id!);
   const [searchParams] = useSearchParams();
   const { completeLesson, isCompleting } = useCompleteLesson();
+  const [isCompletionModalOpen, setIsCompletionModalOpen] = useState(false);
   const [isCourseCompleted, setIsCourseCompleted] = useState(false);
   const [selectedUnitIndex, setSelectedUnitIndex] = useState(0);
   const [isUnitDropdownOpen, setIsUnitDropdownOpen] = useState(false);
@@ -82,10 +83,8 @@ export function Course() {
       setSelectedUnitIndex(nextUnitIndex);
       setSelectedUnitId(nextUnit.id);
     } else {
-      toast.success("Parabéns, você concluiu todas as lições do curso!");
       setIsCourseCompleted(true);
-      // Aqui você poderia navegar para uma página de conclusão, por exemplo.
-      // navigate(`/course/${id}/completed`);
+      setIsCompletionModalOpen(true);
     }
   };
 
@@ -203,6 +202,8 @@ export function Course() {
                 <CodeEditor disabled={!isQuestionPanel} questionId={currentQuestionId ?? undefined} />
               </div>
             </div>
+
+            <CourseCompletionModal isOpen={isCompletionModalOpen} courseName={course?.title ?? ""} />
           </div>
         </div>
       </div>

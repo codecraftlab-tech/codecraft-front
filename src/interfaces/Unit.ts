@@ -1,4 +1,5 @@
 import { Lesson } from "./Lesson";
+import { Page } from "./Page";
 
 export interface Unit {
   id: string;
@@ -10,7 +11,5 @@ export interface Unit {
   level: number;
   courseId: string;
   isActive: boolean;
-  lessonsPage: {
-    content: Lesson[];
-  };
+  lessonsPage: Page<Lesson>;
 }

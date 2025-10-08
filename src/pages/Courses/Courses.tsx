@@ -4,13 +4,22 @@ import bgImage from "@/assets/images/particles-bg.png";
 import { CoursesCard } from "@/components/Courses/CoursesCard";
 import { useCourses } from "@/hooks/useCourses";
 import CubeIcon from "@/assets/icons/Cuboapagado.png";
+import CuboEmProgresso from "@/assets/icons/cuboemprogresso.svg";
+import CuboConcluido from "@/assets/icons/cuboconcluido.svg";
 import { Loading } from "@/components/common/Loading";
 import { FiSearch } from "react-icons/fi";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useTrails } from "@/hooks/useTrails";
 import { useTrail } from "@/hooks/useTrail";
 import { Toaster } from "react-hot-toast";
 import { useEnrollment } from "@/hooks/useEnrollment";
+import { useAllCoursesProgress } from "@/hooks/useCoursesProgress";
+
+const statusImageMap = {
+  NOT_STARTED: CubeIcon,
+  IN_PROGRESS: CuboEmProgresso,
+  COMPLETED: CuboConcluido,
+};
 
 export function Courses() {
   const { courses, loading, error } = useCourses();
@@ -18,10 +27,20 @@ export function Courses() {
   const [selectedTrailId, setSelectedTrailId] = useState<string>("");
   const { trails } = useTrails();
   const { trail, loading: trailLoading, error: trailError } = useTrail(selectedTrailId);
+  const { coursesProgress, loading: progressLoading } = useAllCoursesProgress();
   const displayedCourses = selectedTrailId ? trail?.courses?.content || [] : courses;
   const filteredCourses = displayedCourses.filter((course) => course.title.toLowerCase().includes(searchTerm.toLowerCase()));
   const { enrollments, enrollInCourse, loading: enrolling } = useEnrollment();
   const [localEnrollments, setLocalEnrollments] = useState(enrollments);
+  const isPageLoading = loading || trailLoading || progressLoading;
+
+  const progressMap = useMemo(() => {
+    const map = new Map();
+    coursesProgress.forEach((progress) => {
+      map.set(progress.course.id, progress);
+    });
+    return map;
+  }, [coursesProgress]);
 
   useEffect(() => {
     setLocalEnrollments(enrollments);
@@ -80,9 +99,22 @@ export function Courses() {
               </div>
             </div>
           </div>
-          {(loading || trailLoading) && <Loading color="#39BFA7" />}
+          {isPageLoading && <Loading color="#39BFA7" />}
           {(error || trailError) && <p className="text-red-500">{error || trailError}</p>}
-          {!loading && !trailLoading && !error && !trailError && <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 justify-items-center mt-16">{filteredCourses.length > 0 ? filteredCourses.map((course, index) => <CoursesCard key={index} id={course.id} title={course.title} hours={course.workload} icon={CubeIcon} isLoading={enrolling} isEnrolled={localEnrollments.some((e) => e.courseId === course.id)} onEnroll={handleEnroll} />) : <p className="bg-white py-20 px-40 font-inter rounded-2xl text-gray-500 col-span-full">Nenhum curso encontrado.</p>}</div>}
+          {!isPageLoading && !error && !trailError && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 justify-items-center mt-16">
+              {filteredCourses.length > 0 ? (
+                filteredCourses.map((course) => {
+                  const progressInfo = progressMap.get(course.id);
+                  const status = progressInfo?.status || "NOT_STARTED";
+                  const cardIcon = statusImageMap[status as keyof typeof statusImageMap];
+                  return <CoursesCard key={course.id} id={course.id} title={course.title} hours={course.workload} icon={cardIcon} isLoading={enrolling} isEnrolled={localEnrollments.some((e) => e.courseId === course.id)} onEnroll={handleEnroll} />;
+                })
+              ) : (
+                <p className="bg-white py-20 px-40 font-inter rounded-2xl text-gray-500 col-span-full">Nenhum curso encontrado.</p>
+              )}
+            </div>
+          )}
         </section>
       </div>
     </div>
