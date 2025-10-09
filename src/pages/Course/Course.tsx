@@ -86,7 +86,12 @@ export function Course() {
 
     if (!isLastUnit) {
       const nextUnitIndex = selectedUnitIndex + 1;
-      const nextUnit = course!.unitsPage!.content[nextUnitIndex];
+
+      if (!course || !course.unitsPage || !course.unitsPage.content || !course.unitsPage.content[nextUnitIndex]) {
+        return;
+      }
+
+      const nextUnit = course.unitsPage.content[nextUnitIndex];
       setSelectedUnitIndex(nextUnitIndex);
       setSelectedUnitId(nextUnit.id);
     } else {

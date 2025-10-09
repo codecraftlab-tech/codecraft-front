@@ -25,13 +25,11 @@ const mockQuestions = [
 describe("QuestionPanel", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    const mockMath = Object.create(global.Math);
-    mockMath.random = () => 0.5;
-    global.Math = mockMath;
+    vi.spyOn(Math, "random").mockReturnValue(0.5);
   });
 
   afterEach(() => {
-    global.Math = Object.create(global.Math);
+    vi.restoreAllMocks();
   });
 
   it("exibe Loading quando estiver carregando", () => {
