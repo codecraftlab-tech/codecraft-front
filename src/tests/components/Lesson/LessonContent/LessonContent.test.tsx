@@ -1,73 +1,94 @@
 import { render, screen } from "@testing-library/react";
-import { describe, it, expect, vi, beforeEach, Mock } from "vitest";
+import { describe, it, expect, vi, Mock } from "vitest";
 import "@testing-library/jest-dom/vitest";
+import { LessonContent } from "@/components/Lesson/LessonContent";
+import { useLesson } from "@/hooks/useLesson";
+import { useMarkdownContent } from "@/hooks/useMarkdownContent";
 
-vi.mock("@/hooks/useLesson", () => ({
-  useLesson: vi.fn(),
+vi.mock("@/hooks/useLesson");
+vi.mock("@/hooks/useMarkdownContent");
+vi.mock("react-youtube", () => ({
+  default: ({ videoId }: { videoId: string }) => <div data-testid="youtube-player" data-videoid={videoId}></div>,
+}));
+vi.mock("react-markdown", () => ({
+  default: ({ children }: { children: string }) => <div data-testid="markdown-content">{children}</div>,
 }));
 
-import { useLesson } from "@/hooks/useLesson";
-import { LessonContent } from "@/components/Lesson/LessonContent";
+const mockUseLesson = useLesson as unknown as Mock;
+const mockUseMarkdownContent = useMarkdownContent as unknown as Mock;
 
 describe("LessonContent", () => {
-  const mockUseLesson = useLesson as unknown as Mock;
-
-  beforeEach(() => {
-    vi.clearAllMocks();
-  });
-
-  it("Deve exibir o componente Loading quando estiver carregando", () => {
+  it("Deve exibir Loading quando 'useLesson' estiver carregando", () => {
     mockUseLesson.mockReturnValue({ lesson: null, loading: true, error: null });
+    mockUseMarkdownContent.mockReturnValue({ content: "", loading: false, error: null });
 
     render(<LessonContent lessonId="1" />);
     expect(screen.getByLabelText("Carregando")).toBeInTheDocument();
   });
 
-  it("Deve exibir mensagem de erro quando error estiver definido", () => {
-    mockUseLesson.mockReturnValue({ lesson: null, loading: false, error: "Falha ao carregar" });
+  it("Deve exibir mensagem de erro se 'useLesson' falhar", () => {
+    mockUseLesson.mockReturnValue({ lesson: null, loading: false, error: "Falha ao carregar lição" });
+    mockUseMarkdownContent.mockReturnValue({ content: "", loading: false, error: null });
 
     render(<LessonContent lessonId="1" />);
-    expect(screen.getByText("Falha ao carregar")).toBeInTheDocument();
+    expect(screen.getByText("Falha ao carregar lição")).toBeInTheDocument();
   });
 
-  it("Deve exibir mensagem de 'Lição não encontrada' quando não houver lesson", () => {
-    mockUseLesson.mockReturnValue({ lesson: null, loading: false, error: null });
-
-    render(<LessonContent lessonId="1" />);
-    expect(screen.getByText("Lição não encontrada.")).toBeInTheDocument();
-  });
-
-  it("Deve renderizar título, vídeo e conteúdo quando lesson for válido", () => {
+  it("Deve renderizar o título e o player do YouTube", async () => {
     mockUseLesson.mockReturnValue({
       lesson: {
+        id: "1",
+        title: "Aula de Teste com YouTube",
+        urlVideo: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        content: "Conteúdo simples",
+      },
+      loading: false,
+      error: null,
+    });
+    mockUseMarkdownContent.mockReturnValue({ content: "", loading: false, error: null });
+
+    render(<LessonContent lessonId="1" />);
+
+    expect(screen.getByText("🧠 Aula de Teste com YouTube")).toBeInTheDocument();
+
+    const player = await screen.findByTestId("youtube-player");
+    expect(player).toBeInTheDocument();
+    expect(player).toHaveAttribute("data-videoid", "dQw4w9WgXcQ");
+  });
+
+  it("Deve exibir 'Carregando conteúdo...' quando o markdown estiver carregando", () => {
+    mockUseLesson.mockReturnValue({
+      lesson: {
+        id: "1",
         title: "Aula de Teste",
-        urlVideo: "http://video.com/test.mp4",
-        content: "Este é o conteúdo da lição",
+        urlVideo: null,
+        content: "http://example.com/content.md",
       },
       loading: false,
       error: null,
     });
-
-    const { container } = render(<LessonContent lessonId="1" />);
-    expect(screen.getByText("🧠 Aula de Teste")).toBeInTheDocument();
-    expect(container.querySelector("video")).toBeInTheDocument();
-    expect(screen.getByText("Este é o conteúdo da lição")).toBeInTheDocument();
-  });
-
-  it("Deve mostrar fallback quando título, vídeo e conteúdo não estiverem disponíveis", () => {
-    mockUseLesson.mockReturnValue({
-      lesson: {
-        title: "",
-        urlVideo: "",
-        content: "",
-      },
-      loading: false,
-      error: null,
-    });
+    mockUseMarkdownContent.mockReturnValue({ content: "", loading: true, error: null });
 
     render(<LessonContent lessonId="1" />);
-    expect(screen.getByText("🧠 Título indisponível")).toBeInTheDocument();
-    expect(screen.getByText("Vídeo não disponível")).toBeInTheDocument();
-    expect(screen.getByText("Conteúdo não disponível.")).toBeInTheDocument();
+    expect(screen.getByText("Carregando conteúdo...")).toBeInTheDocument();
+  });
+
+  it("Deve renderizar o conteúdo Markdown quando carregado", async () => {
+    mockUseLesson.mockReturnValue({
+      lesson: {
+        id: "1",
+        title: "Aula de Teste",
+        urlVideo: null,
+        content: "http://example.com/content.md",
+      },
+      loading: false,
+      error: null,
+    });
+    mockUseMarkdownContent.mockReturnValue({ content: "## Título do Markdown", loading: false, error: null });
+
+    render(<LessonContent lessonId="1" />);
+
+    const markdownComponent = await screen.findByTestId("markdown-content");
+    expect(markdownComponent).toHaveTextContent("## Título do Markdown");
   });
 });

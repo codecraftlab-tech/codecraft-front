@@ -1,16 +1,24 @@
-import { Course } from "@/interfaces/Course";
 import { useState } from "react";
-import CubeIcon from "@/assets/icons/Cuboapagado.png";
-import StarIcon from "@/assets/icons/ESTRELA.png";
 import { CourseStartModal } from "../CourseStartModal";
+import { CourseCompletedModal } from "../CourseCompletedModal";
+import { CourseCardProps } from "@/interfaces/CourseCardProps";
 
-export function CourseCard({ id, title, img }: Course) {
-  const [isModalOpen, setIsModalOpen] = useState(false);
+export function CourseCard({ id, title, img, logoUrl, status }: CourseCardProps) {
+  const [isStartModalOpen, setIsStartModalOpen] = useState(false);
+  const [isCompletedModalOpen, setIsCompletedModalOpen] = useState(false);
+
+  const handleCardClick = () => {
+    if (status === "COMPLETED") {
+      setIsCompletedModalOpen(true);
+    } else {
+      setIsStartModalOpen(true);
+    }
+  };
 
   return (
     <div className="flex flex-col items-start text-white">
       <div className="flex items-center gap-4">
-        <img src={StarIcon} alt="Ícone" className="w-10 h-10" />
+        <img src={logoUrl} alt="Ícone" className="w-10 h-10" />
         <div
           className="rounded-[15px] p-[3px] w-[250px]"
           style={{
@@ -24,12 +32,13 @@ export function CourseCard({ id, title, img }: Course) {
       </div>
 
       <div className="mt-4 w-full flex justify-center">
-        <button onClick={() => setIsModalOpen(true)} className="block transition-transform hover:scale-105 cursor-pointer">
-          <img src={img || CubeIcon} alt={title} className="w-50 h-50" />
+        <button onClick={handleCardClick} className="block transition-transform hover:scale-105 cursor-pointer">
+          <img src={img} alt={title} className="w-50 h-50" />
         </button>
       </div>
 
-      <CourseStartModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} courseId={id} />
+      <CourseStartModal isOpen={isStartModalOpen} onClose={() => setIsStartModalOpen(false)} courseId={id} />
+      <CourseCompletedModal isOpen={isCompletedModalOpen} onClose={() => setIsCompletedModalOpen(false)} courseId={id} courseName={title} />
     </div>
   );
 }

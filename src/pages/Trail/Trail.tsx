@@ -2,16 +2,35 @@ import { SearchBar } from "@/components/common/SearchBar";
 import { Sidebar } from "@/components/common/Sidebar/Sidebar";
 import bgImage from "@/assets/images/particles-bg.png";
 import CubeIcon from "@/assets/icons/Cuboapagado.png";
+import CuboEmProgresso from "@/assets/icons/cuboprogresso.svg";
+import CuboConcluido from "@/assets/icons/cuboconcluido.svg";
 import { CourseCard } from "@/components/Course/CourseCard";
 import { Loading } from "@/components/common/Loading/Loading";
 import { useTrail } from "@/hooks/useTrail";
 import { useParams } from "react-router-dom";
+import { useAllCoursesProgress } from "@/hooks/useCoursesProgress";
+import { useMemo } from "react";
+
+const statusImageMap = {
+  NOT_STARTED: CubeIcon,
+  IN_PROGRESS: CuboEmProgresso,
+  COMPLETED: CuboConcluido,
+};
 
 export function Trail() {
   const { id } = useParams<{ id: string }>();
-  const { trail, loading, error } = useTrail(id!);
+  const { trail, loading: trailLoading, error } = useTrail(id!);
+  const { coursesProgress, loading: progressLoading } = useAllCoursesProgress();
 
-  if (loading) return <Loading color="#39BFA7" />;
+  const progressMap = useMemo(() => {
+    const map = new Map();
+    coursesProgress.forEach((progress) => {
+      map.set(progress.course.id, progress);
+    });
+    return map;
+  }, [coursesProgress]);
+
+  if (trailLoading || progressLoading) return <Loading color="#39BFA7" />;
   if (error) return <p className="text-red-500 text-center">{error}</p>;
   if (!trail) return <p className="text-center text-white">Trilha não encontrada</p>;
 
@@ -32,13 +51,13 @@ export function Trail() {
           <h1 className="text-[48px] font-semibold">{trail.name}</h1>
         </div>
 
-        {loading && <Loading color="#39BFA7" />}
-        {error && <p className="text-red-500 text-center">{error}</p>}
-
         <div className="flex flex-wrap items-start gap-12 mt-50">
-          {trail.courses?.content?.map((course) => (
-            <CourseCard key={course.id} {...course} img={CubeIcon} />
-          ))}
+          {trail.courses?.content?.map((course) => {
+            const progressInfo = progressMap.get(course.id);
+            const status = progressInfo?.status || "NOT_STARTED";
+            const cardImage = statusImageMap[status as keyof typeof statusImageMap];
+            return <CourseCard key={course.id} {...course} img={cardImage} status={status} />;
+          })}
         </div>
       </div>
     </div>

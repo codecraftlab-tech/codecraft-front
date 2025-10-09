@@ -19,11 +19,8 @@ export function Leveling() {
   const [testFinished, setTestFinished] = useState(false);
   const [selectedAnswerId, setSelectedAnswerId] = useState<string | null>(null);
   const [showExitModal, setShowExitModal] = useState(false);
-
   const { id } = useParams<{ id: string }>();
-  const mockCourseId = "7853dda4-2ec8-4aa6-adcb-dd8f77c3476f";
-
-  const { question, loading, error, fetchQuestion } = useLevelingQuestions(mockCourseId, level);
+  const { question, loading, error, fetchQuestion } = useLevelingQuestions(id!, level);
 
   const TOTAL_LEVELS = 4;
   const REQUIRED_CORRECT_PER_LEVEL = 3;

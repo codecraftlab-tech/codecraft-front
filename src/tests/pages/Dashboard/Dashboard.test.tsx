@@ -65,8 +65,8 @@ describe("Dashboard", () => {
     expect(inputs.length).toBeGreaterThan(0);
   });
 
-  it("Deve mostrar título 'Desempenho nas Trilhas'", () => {
-    expect(screen.getByText("Desempenho nas Trilhas")).toBeInTheDocument();
+  it("Deve mostrar título 'Desempenho nos Cursos'", () => {
+    expect(screen.getByText("Desempenho nos Cursos")).toBeInTheDocument();
   });
 
   it("Deve mostrar título 'Missão diária'", () => {

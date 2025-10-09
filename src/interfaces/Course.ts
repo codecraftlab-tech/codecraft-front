@@ -7,6 +7,7 @@ export interface Course {
   category: string;
   workload: number;
   img?: string;
+  logoUrl?: string;
   isActive: boolean;
   unitsPage: {
     content: Unit[];

@@ -10,7 +10,7 @@ import { LessonPanelProps } from "@/interfaces/LessonPanelProps";
 
 type Slide = { type: "lesson"; data: { id: string } } | { type: "questions"; data: { questionIds: string[] } };
 
-export function LessonPanel({ lessonId, onPrevLesson, onNextLesson, onSlideChange, disablePrev, disableNext, onQuestionSelect }: LessonPanelProps) {
+export function LessonPanel({ lessonId, onPrevLesson, onNextLesson, onSlideChange, disablePrev, disableNext, onQuestionSelect, onCompleteLesson }: LessonPanelProps) {
   const { lesson, loading, error } = useLesson(lessonId);
   const [slides, setSlides] = useState<Slide[]>([]);
   const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
@@ -47,9 +47,17 @@ export function LessonPanel({ lessonId, onPrevLesson, onNextLesson, onSlideChang
     else onPrevLesson();
   };
 
-  const handleNext = () => {
-    if (currentSlideIndex < slides.length - 1) setCurrentSlideIndex(currentSlideIndex + 1);
-    else onNextLesson();
+  const handleNext = async () => {
+    const isLastSlide = currentSlideIndex === slides.length - 1;
+
+    if (isLastSlide) {
+      if (onCompleteLesson) {
+        await onCompleteLesson();
+      }
+      onNextLesson();
+    } else {
+      setCurrentSlideIndex(currentSlideIndex + 1);
+    }
   };
 
   const renderSlide = () => {

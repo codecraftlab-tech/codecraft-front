@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { useQuestions } from "@/hooks/useQuestions";
 import { Question } from "@/interfaces/Question";
@@ -7,7 +7,21 @@ import { QuestionPanelProps } from "@/interfaces/QuestionPanelProps";
 
 export function QuestionPanel({ questionIds, onQuestionSelect }: QuestionPanelProps) {
   const { questions, loading } = useQuestions(questionIds);
+  const [shuffledQuestions, setShuffledQuestions] = useState<Question[]>([]);
   const [selectedAnswers, setSelectedAnswers] = useState<{ [questionId: string]: string }>({});
+
+  useEffect(() => {
+    if (questions && questions.length > 0) {
+      const newShuffledQuestions = questions.map((question) => ({
+        ...question,
+        answersPage: {
+          ...question.answersPage,
+          content: [...question.answersPage.content].sort(() => Math.random() - 0.5),
+        },
+      }));
+      setShuffledQuestions(newShuffledQuestions);
+    }
+  }, [questions]);
 
   const handleSelect = (question: Question, answerId: string) => {
     if (selectedAnswers[question.id]) return;
@@ -32,7 +46,7 @@ export function QuestionPanel({ questionIds, onQuestionSelect }: QuestionPanelPr
 
   if (loading) return <Loading color="#39BFA7" />;
 
-  if (!questions || questions.length === 0) {
+  if (!shuffledQuestions || shuffledQuestions.length === 0) {
     return (
       <div className="mt-6">
         <p className="text-gray-500 mt-2 italic">Nenhuma questão disponível.</p>
@@ -43,12 +57,12 @@ export function QuestionPanel({ questionIds, onQuestionSelect }: QuestionPanelPr
   return (
     <div className="mt-6">
       <ul className="space-y-6">
-        {questions.map((q, idx) => {
+        {shuffledQuestions.map((q, idx) => {
           const selected = selectedAnswers[q.id];
           return (
             <li key={q.id} className="relative bg-white p-6 rounded-lg">
               <span className="absolute top-2 right-2 text-xl text-[#F27B13] font-inter">
-                {idx + 1}/{questions.length}
+                {idx + 1}/{shuffledQuestions.length}
               </span>
               <p className="font-mono font-bold text-3xl mt-14 mb-8">{q.statement}</p>
               <ul className="space-y-2">

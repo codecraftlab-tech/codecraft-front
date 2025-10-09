@@ -1,7 +1,7 @@
 import { useCourse } from "@/hooks/useCourse";
 import { useTrail } from "@/hooks/useTrail";
 import { Loading } from "@/components/common/Loading";
-import livrosCamaleao from "@/assets/icons/livros-camaleao-SVG.svg";
+import CubeIcon from "@/assets/icons/Cuboapagado.png";
 import { useNavigate } from "react-router-dom";
 import { useEnrollment } from "@/hooks/useEnrollment";
 import { Toaster } from "react-hot-toast";
@@ -42,13 +42,13 @@ export function YourTracksCard({ courseId, trailId, showButton = true, children 
   };
 
   const title = course?.title || trail?.name;
-  const img = course?.img || trail?.img || livrosCamaleao;
+  const img = course?.logoUrl || trail?.img || CubeIcon;
   const workload = course?.workload;
 
   return (
-    <div className="bg-white rounded-xl flex items-center py-4 px-8 gap-4">
+    <div className="bg-white rounded-xl flex items-center py-6 px-8 gap-4">
       <Toaster />
-      {img && <img src={img} alt={title} className="w-24 h-24 object-contain" />}
+      {img && <img src={img} alt={title} className="w-22 h-22 object-contain" />}
       <div className="flex flex-col justify-center flex-1">
         <h4 className="text-xl font-bold font-mono text-gray-800">{title}</h4>
         {workload && <span className="text-sm text-gray-600">{workload}h</span>}

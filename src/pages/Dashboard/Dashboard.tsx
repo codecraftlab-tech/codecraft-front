@@ -50,50 +50,30 @@ export function Dashboard() {
           </div>
 
           <div className="flex flex-col gap-4 mt-3">
-            <h2 className="text-xl font-mono font-bold text-white">
-              Desempenho nas Trilhas
-            </h2>
+            <h2 className="text-xl font-mono font-bold text-white">Desempenho nos Cursos</h2>
 
-            {/* Sem título e botão "ver todos" */}
-            <VerticalProgressBars
-              courses={[
-                { courseName: "React", progress: 70 },
-                { courseName: "Node.js", progress: 55 },
-                { courseName: "Python", progress: 80 },
-              ]}
-            />
+            <VerticalProgressBars />
 
             <div className="flex gap-3 mt-4">
               <h2 className="text-xl font-mono font-bold text-white">Tutores</h2>
               <div className="flex items-center">
-                <img
-                  src={coroaPremium}
-                  alt="ícone de coroa"
-                  className="w-fit h-fit"
-                />
+                <img src={coroaPremium} alt="ícone de coroa" className="w-fit h-fit" />
               </div>
             </div>
             <div className="flex flex-col gap-6">
-              <TutorCard
-                name="Marcus Tavares"
-                trails="Python - JavaScript - UI/UX"
-              />
+              <TutorCard name="Marcus Tavares" trails="Python - JavaScript - UI/UX" />
               <TutorCard name="Zé Carlos" trails="Jogos - Algoritmos" />
             </div>
           </div>
 
           <div className="mt-3">
-            <h2 className="text-xl font-mono font-bold mb-2 text-white">
-              Missão diária
-            </h2>
+            <h2 className="text-xl font-mono font-bold mb-2 text-white">Missão diária</h2>
             <DailyMissions />
           </div>
 
           <div className="flex flex-col gap-4 mt-16">
             <DailyLogin />
-            <h2 className="text-xl font-mono font-bold mt-4 text-white">
-              Próximos Eventos
-            </h2>
+            <h2 className="text-xl font-mono font-bold mt-4 text-white">Próximos Eventos</h2>
 
             {eventsLoading && <p className="text-white">Carregando eventos...</p>}
             {eventsError && <p className="text-red-500">{eventsError}</p>}
@@ -101,17 +81,7 @@ export function Dashboard() {
             {!eventsLoading && !eventsError && (
               <div className="flex flex-col gap-6">
                 {events.slice(0, 2).map((event) => (
-                  <FutureEvent
-                    key={event.id}
-                    id={event.id}
-                    title={event.title}
-                    location={event.location}
-                    eventDate={event.eventDate}
-                    description={event.description}
-                    image={event.image}
-                    createdAt={event.createdAt}
-                    link={event.link}
-                  />
+                  <FutureEvent key={event.id} id={event.id} title={event.title} location={event.location} eventDate={event.eventDate} description={event.description} image={event.image} createdAt={event.createdAt} link={event.link} />
                 ))}
               </div>
             )}

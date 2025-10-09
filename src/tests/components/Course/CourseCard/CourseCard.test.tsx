@@ -1,65 +1,90 @@
 import { render, screen, fireEvent } from "@testing-library/react";
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { MemoryRouter } from "react-router-dom";
-import CubeIcon from "@/assets/icons/Cuboapagado.png";
-import StarIcon from "@/assets/icons/ESTRELA.png";
 import { CourseCard } from "@/components/Course/CourseCard";
+import { CourseCardProps } from "@/interfaces/CourseCardProps";
+
+vi.mock("@/components/Course/CourseStartModal", () => ({
+  CourseStartModal: ({ isOpen }: { isOpen: boolean }) => (isOpen ? <div data-testid="start-modal">Modal de Início</div> : null),
+}));
+
+vi.mock("@/components/Course/CourseCompletedModal", () => ({
+  CourseCompletedModal: ({ isOpen }: { isOpen: boolean }) => (isOpen ? <div data-testid="completed-modal">Modal de Concluído</div> : null),
+}));
 
 describe("CourseCard", () => {
-  const course = {
+  const baseProps: CourseCardProps = {
     id: "1",
     title: "Curso de Teste",
     img: "https://example.com/image.png",
+    logoUrl: "https://example.com/logo.png",
     description: "Descrição do curso de teste",
     category: "Categoria de Teste",
     workload: 40,
     isActive: true,
+    status: "NOT_STARTED",
     unitsPage: {
       content: [],
     },
   };
 
-  beforeEach(() => {
+  it("Deve renderizar o título e as imagens corretamente", () => {
     render(
       <MemoryRouter>
-        <CourseCard {...course} />
-      </MemoryRouter>
-    );
-  });
-
-  it("Deve renderizar o título do curso", () => {
-    expect(screen.getByText(course.title)).toBeInTheDocument();
-  });
-
-  it("Deve renderizar o ícone StarIcon", () => {
-    const icon = screen.getByAltText("Ícone");
-    expect(icon).toBeInTheDocument();
-    expect(icon).toHaveAttribute("src", StarIcon);
-  });
-
-  it("Deve renderizar a imagem do curso quando fornecida", () => {
-    const img = screen.getByAltText(course.title);
-    expect(img).toBeInTheDocument();
-    expect(img).toHaveAttribute("src", course.img);
-  });
-
-  it("Deve renderizar a imagem fallback quando não fornecida", () => {
-    render(
-      <MemoryRouter>
-        <CourseCard id="2" title="Outro Curso" img={undefined} description="Descrição do outro curso" category="Categoria Teste" workload={20} isActive={true} unitsPage={{ content: [] }} />
+        <CourseCard {...baseProps} />
       </MemoryRouter>
     );
 
-    const img = screen.getByAltText("Outro Curso");
-    expect(img).toBeInTheDocument();
-    expect(img).toHaveAttribute("src", CubeIcon);
+    expect(screen.getByText(baseProps.title)).toBeInTheDocument();
+
+    const logo = screen.getByAltText("Ícone");
+    expect(logo).toBeInTheDocument();
+    expect(logo).toHaveAttribute("src", baseProps.logoUrl);
+
+    const mainImage = screen.getByAltText(baseProps.title);
+    expect(mainImage).toBeInTheDocument();
+    expect(mainImage).toHaveAttribute("src", baseProps.img);
   });
 
-  it("Deve abrir o modal ao clicar na imagem do curso", () => {
-    const button = screen.getByRole("button");
+  it('Deve abrir o CourseStartModal quando o status for "NOT_STARTED"', () => {
+    render(
+      <MemoryRouter>
+        <CourseCard {...baseProps} status="NOT_STARTED" />
+      </MemoryRouter>
+    );
+
+    const button = screen.getByRole("button", { name: baseProps.title });
     fireEvent.click(button);
 
-    const modal = screen.getByText(/começar/i);
-    expect(modal).toBeInTheDocument();
+    expect(screen.getByTestId("start-modal")).toBeInTheDocument();
+    expect(screen.queryByTestId("completed-modal")).not.toBeInTheDocument();
+  });
+
+  it('Deve abrir o CourseStartModal quando o status for "IN_PROGRESS"', () => {
+    render(
+      <MemoryRouter>
+        <CourseCard {...baseProps} status="IN_PROGRESS" />
+      </MemoryRouter>
+    );
+
+    const button = screen.getByRole("button", { name: baseProps.title });
+    fireEvent.click(button);
+
+    expect(screen.getByTestId("start-modal")).toBeInTheDocument();
+    expect(screen.queryByTestId("completed-modal")).not.toBeInTheDocument();
+  });
+
+  it('Deve abrir o CourseCompletedModal quando o status for "COMPLETED"', () => {
+    render(
+      <MemoryRouter>
+        <CourseCard {...baseProps} status="COMPLETED" />
+      </MemoryRouter>
+    );
+
+    const button = screen.getByRole("button", { name: baseProps.title });
+    fireEvent.click(button);
+
+    expect(screen.getByTestId("completed-modal")).toBeInTheDocument();
+    expect(screen.queryByTestId("start-modal")).not.toBeInTheDocument();
   });
 });

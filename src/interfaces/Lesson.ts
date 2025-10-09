@@ -1,4 +1,6 @@
-export interface Lesson {
+import { Orderable } from "./Orderable";
+
+export interface Lesson extends Orderable {
   id: string;
   title: string;
   content: string;

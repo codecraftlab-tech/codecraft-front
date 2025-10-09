@@ -233,7 +233,7 @@ export function DashboardAdmin() {
                 <button className="text-[#1F64BF] underline font-bold text-sm">ver todos</button>
               </div>
               <div className="mt-8">
-                <VerticalProgressBars courses={cursosMaisAcessados} />
+                <VerticalProgressBars />
               </div>
               <ListCourse title="Taxa de Conclusão" items={cursosMaisAcessados.slice(0, 3)} />
               <h2 className="text-3xl font-bold font-mono text-black mt-15">Painel de Controle</h2>

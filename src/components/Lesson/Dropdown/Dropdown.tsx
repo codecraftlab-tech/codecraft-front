@@ -1,7 +1,7 @@
 import { DropdownProps } from "@/interfaces/DropdownProps";
 import { useEffect, useRef } from "react";
 
-export function Dropdown<T>({ label, items, currentIndex, isOpen, onToggle, onSelect, getItemLabel, icon: Icon, bgColor, dropdownColor, textColor, hoverColor, titleColor, onClose, withDividers = false }: DropdownProps<T>) {
+export function Dropdown<T>({ label, items, currentIndex, isOpen, onToggle, onSelect, getItemLabel, icon: Icon, bgColor, dropdownColor, textColor, hoverColor, titleColor, onClose, withDividers = false, maxHeight = "500px" }: DropdownProps<T>) {
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -29,7 +29,14 @@ export function Dropdown<T>({ label, items, currentIndex, isOpen, onToggle, onSe
       </h2>
 
       {isOpen && (
-        <div className="absolute top-full left-0 w-full text-center font-inter text-lg shadow z-10 py-2" style={{ backgroundColor: dropdownColor }}>
+        <div
+          className="absolute top-full left-0 w-full text-center font-inter text-lg shadow z-10 py-2"
+          style={{
+            backgroundColor: dropdownColor,
+            maxHeight: maxHeight,
+            overflowY: "auto",
+          }}
+        >
           {items.map((item, index) => {
             const isSelected = index === currentIndex;
             return (

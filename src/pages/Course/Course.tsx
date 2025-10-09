@@ -7,12 +7,15 @@ import { ArrowLeft } from "lucide-react";
 import { useCourse } from "@/hooks/useCourse";
 import { useParams, useSearchParams } from "react-router-dom";
 import { Loading } from "@/components/common/Loading";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useUnit } from "@/hooks/useUnit";
 import { Dropdown } from "@/components/Lesson/Dropdown";
 import { Monitor, Book } from "lucide-react";
 import { Lesson } from "@/interfaces/Lesson";
 import { Button } from "@/components/common/Button";
+import { useCompleteLesson } from "@/hooks/useCompleteLesson";
+import { CourseCompletionModal } from "@/components/Lesson/CourseCompletionModal";
+import { sortItemsByOrder } from "@/utils/sortedItems";
 
 enum Levels {
   BEGINNER = 1,
@@ -25,19 +28,23 @@ export function Course() {
   const { id } = useParams<{ id: string }>();
   const { course, loading } = useCourse(id!);
   const [searchParams] = useSearchParams();
-
+  const { completeLesson, isCompleting } = useCompleteLesson();
+  const [isCompletionModalOpen, setIsCompletionModalOpen] = useState(false);
+  const [isCourseCompleted, setIsCourseCompleted] = useState(false);
   const [selectedUnitIndex, setSelectedUnitIndex] = useState(0);
   const [isUnitDropdownOpen, setIsUnitDropdownOpen] = useState(false);
   const [selectedUnitId, setSelectedUnitId] = useState<string | null>(null);
-
   const { unit } = useUnit(selectedUnitId ?? "");
-
   const [lessons, setLessons] = useState<Lesson[]>([]);
   const [selectedLessonIndex, setSelectedLessonIndex] = useState(0);
   const [isLessonDropdownOpen, setIsLessonDropdownOpen] = useState(false);
-
   const [isQuestionPanel, setIsQuestionPanel] = useState(false);
   const [currentQuestionId, setCurrentQuestionId] = useState<string | null>(null);
+
+  const sortedUnits = useMemo(() => {
+    if (!course?.unitsPage?.content) return [];
+    return sortItemsByOrder(course.unitsPage.content);
+  }, [course]);
 
   useEffect(() => {
     if (!course?.unitsPage?.content.length) return;
@@ -59,11 +66,12 @@ export function Course() {
 
     setSelectedUnitId(course.unitsPage.content[0].id);
     setSelectedUnitIndex(0);
-  }, [course, searchParams]);
+  }, [course, searchParams, sortedUnits]);
 
   useEffect(() => {
     if (unit?.lessonsPage?.content) {
-      setLessons(unit.lessonsPage.content);
+      const sortedLessons = sortItemsByOrder(unit.lessonsPage.content);
+      setLessons(sortedLessons);
       setSelectedLessonIndex(0);
     } else {
       setLessons([]);
@@ -73,15 +81,52 @@ export function Course() {
 
   const currentLesson = lessons[selectedLessonIndex];
 
+  const handleNextUnit = () => {
+    const isLastUnit = selectedUnitIndex >= (course?.unitsPage?.content.length ?? 0) - 1;
+
+    if (!isLastUnit) {
+      const nextUnitIndex = selectedUnitIndex + 1;
+
+      if (!course || !course.unitsPage || !course.unitsPage.content || !course.unitsPage.content[nextUnitIndex]) {
+        return;
+      }
+
+      const nextUnit = course.unitsPage.content[nextUnitIndex];
+      setSelectedUnitIndex(nextUnitIndex);
+      setSelectedUnitId(nextUnit.id);
+    } else {
+      setIsCourseCompleted(true);
+      setIsCompletionModalOpen(true);
+    }
+  };
+
   const handlePrevLesson = () => setSelectedLessonIndex((prev) => Math.max(prev - 1, 0));
-  const handleNextLesson = () => setSelectedLessonIndex((prev) => Math.min(prev + 1, lessons.length - 1));
+
+  const handleNextLesson = () => {
+    const isLastLessonInUnit = selectedLessonIndex >= lessons.length - 1;
+
+    if (!isLastLessonInUnit) {
+      setSelectedLessonIndex((prev) => prev + 1);
+    } else {
+      handleNextUnit();
+    }
+  };
+
+  const handleCompleteLesson = async () => {
+    if (id && currentLesson?.id) {
+      await completeLesson({
+        courseId: id,
+        lessonId: currentLesson.id,
+      });
+    }
+  };
 
   const renderLessonPanel = () => {
     if (!currentLesson) {
       return <p className="text-center text-black bg-white h-full font-mono p-4">Nenhuma lição disponível neste módulo.</p>;
     }
 
-    return <LessonPanel lessonId={currentLesson.id} onPrevLesson={handlePrevLesson} onSlideChange={setIsQuestionPanel} onNextLesson={handleNextLesson} disablePrev={selectedLessonIndex === 0} disableNext={selectedLessonIndex === lessons.length - 1} onQuestionSelect={setCurrentQuestionId} />;
+    return <LessonPanel lessonId={currentLesson.id} onPrevLesson={handlePrevLesson} onSlideChange={setIsQuestionPanel} onNextLesson={handleNextLesson} disablePrev={selectedLessonIndex === 0} disableNext={isCourseCompleted || isCompleting} onQuestionSelect={setCurrentQuestionId} onCompleteLesson={handleCompleteLesson} />;
   };
 
   if (loading) return <Loading color="#39BFA7" />;
@@ -169,6 +214,8 @@ export function Course() {
                 <CodeEditor disabled={!isQuestionPanel} questionId={currentQuestionId ?? undefined} />
               </div>
             </div>
+
+            <CourseCompletionModal isOpen={isCompletionModalOpen} courseName={course?.title ?? ""} />
           </div>
         </div>
       </div>
