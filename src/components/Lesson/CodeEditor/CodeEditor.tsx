@@ -7,7 +7,7 @@ import { useRunCode } from "@/hooks/useRunCode";
 import { CodeTerminal } from "../CodeTerminal";
 import { CodeEditorProps } from "@/interfaces/CodeEditorProps";
 
-export function CodeEditor({ disabled = false, questionId }: CodeEditorProps) {
+export function CodeEditor({ questionId }: CodeEditorProps) {
   const [code, setCode] = useState("");
   const [language, setLanguage] = useState("javascript");
   const { runCode, result, loading } = useRunCode();
@@ -22,7 +22,7 @@ export function CodeEditor({ disabled = false, questionId }: CodeEditorProps) {
   ];
 
   const handleRunCode = async () => {
-    if (disabled || !questionId) return;
+    if (!questionId) return;
     const data = await runCode(questionId, "Exemplo de questão", code);
 
     if (data) {
@@ -31,23 +31,17 @@ export function CodeEditor({ disabled = false, questionId }: CodeEditorProps) {
   };
 
   useEffect(() => {
-    if (disabled || !questionId) {
+    if (!questionId) {
       setShowTerminal(false);
       setCode("");
     }
-  }, [disabled, questionId]);
+  }, [questionId]);
 
   return (
-    <div className={`h-full flex flex-col bg-white text-white rounded-lg shadow ${disabled ? "opacity-50" : ""}`}>
+    <div className="h-full flex flex-col bg-white text-white rounded-lg shadow">
       <Toaster />
       <div className="p-2 bg-gray-200">
-        <select
-          disabled={disabled}
-          className={`bg-[#F7963D] font-bold p-2 rounded
-            ${disabled ? "cursor-not-allowed" : "cursor-pointer"}`}
-          value={language}
-          onChange={(e) => setLanguage(e.target.value)}
-        >
+        <select className="bg-[#F7963D] font-bold p-2 rounded cursor-pointer" value={language} onChange={(e) => setLanguage(e.target.value)}>
           {languages.map(({ value, label }) => (
             <option key={value} value={value}>
               {label}
@@ -64,7 +58,6 @@ export function CodeEditor({ disabled = false, questionId }: CodeEditorProps) {
           options={{
             fontSize: 18,
             fontFamily: "JetBrains Mono, monospace",
-            readOnly: disabled,
           }}
           onChange={(value) => setCode(value || "")}
         />
@@ -78,17 +71,17 @@ export function CodeEditor({ disabled = false, questionId }: CodeEditorProps) {
       <div className="my-6 flex justify-end gap-4 mr-10">
         <button
           type="button"
-          disabled={disabled || loading}
+          disabled={loading}
           onClick={handleRunCode}
           className={`relative p-[2px] rounded-full bg-gradient-to-r from-orange-500 via-green-400 to-blue-600
-            ${disabled || loading ? "cursor-not-allowed opacity-50" : "cursor-pointer"}`}
+            ${loading ? "cursor-not-allowed opacity-50" : "cursor-pointer"}`}
         >
           <span className="rounded-full bg-white px-4 py-2 font-mono text-lg text-black flex items-center gap-2 font-bold">
             {loading ? "Running..." : "Run Code"}
             <img src={arrowRight} alt="arrow icon" className="w-4 h-4" />
           </span>
         </button>
-        <Button btn="btn" btnType="btn-gradient" font="font-mono" text="text-large" type="submit" style={{ padding: "10px 30px" }} onClick={handleRunCode} disabled={disabled || loading} className={`${disabled || loading ? "cursor-not-allowed opacity-50" : "cursor-pointer"}`}>
+        <Button btn="btn" btnType="btn-gradient" font="font-mono" text="text-large" type="submit" style={{ padding: "10px 30px" }} onClick={handleRunCode} disabled={loading} className={`${loading ? "cursor-not-allowed opacity-50" : "cursor-pointer"}`}>
           Submit
         </Button>
       </div>

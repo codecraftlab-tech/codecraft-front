@@ -88,24 +88,4 @@ describe("CodeEditor", () => {
 
     expect(screen.getByText(/Running.../i)).toBeInTheDocument();
   });
-
-  it("deve resetar terminal e código quando disabled for true", () => {
-    const { rerender } = render(
-      <BrowserRouter>
-        <CodeEditor questionId="q1" />
-      </BrowserRouter>
-    );
-
-    const editor = screen.getByTestId("mock-editor");
-    fireEvent.change(editor, { target: { value: "console.log('test');" } });
-    expect(editor).toHaveValue("console.log('test');");
-
-    rerender(
-      <BrowserRouter>
-        <CodeEditor questionId="q1" disabled />
-      </BrowserRouter>
-    );
-
-    expect(screen.getByTestId("mock-editor")).toHaveValue("");
-  });
 });

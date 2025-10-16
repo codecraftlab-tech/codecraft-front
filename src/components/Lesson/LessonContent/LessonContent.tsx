@@ -6,6 +6,10 @@ import { useMarkdownContent } from "@/hooks/useMarkdownContent";
 import YouTube from "react-youtube";
 import { getYouTubeVideoId } from "@/utils/getYouTubeVideoId";
 
+const PreWithWrap = ({ children }: { children?: React.ReactNode }) => {
+  return <pre className="whitespace-pre-wrap break-all">{children}</pre>;
+};
+
 export function LessonContent({ lessonId }: { lessonId: string }) {
   const { lesson, loading, error } = useLesson(lessonId);
   const contentUrl = lesson?.content && lesson.content.startsWith("http") ? lesson.content : null;
@@ -48,8 +52,17 @@ export function LessonContent({ lessonId }: { lessonId: string }) {
         ) : markdownError ? (
           <p className="text-red-500 mb-4">{markdownError}</p>
         ) : (
-          <div className="mb-10">
-            <ReactMarkdown remarkPlugins={[remarkGfm]}>{finalContent}</ReactMarkdown>
+          <div className="overflow-x-auto">
+            <div className="mb-10">
+              <ReactMarkdown
+                remarkPlugins={[remarkGfm]}
+                components={{
+                  pre: PreWithWrap,
+                }}
+              >
+                {finalContent}
+              </ReactMarkdown>
+            </div>
           </div>
         )}
       </div>

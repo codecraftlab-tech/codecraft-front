@@ -10,7 +10,7 @@ export function DailyLogin() {
   if (error) return <p className="text-red-500">{error}</p>;
 
   return (
-    <div className="bg-white rounded-md p-2 flex items-center justify-around max-w-md w-full">
+    <div className="bg-white rounded-md p-2 flex items-center justify-center w-full gap-6">
       <div>
         <h2 className="text-xl font-mono font-extrabold mb-2 pl-2">Login diário</h2>
         <div className="flex space-x-2">
