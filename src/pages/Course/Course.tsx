@@ -38,7 +38,6 @@ export function Course() {
   const [lessons, setLessons] = useState<Lesson[]>([]);
   const [selectedLessonIndex, setSelectedLessonIndex] = useState(0);
   const [isLessonDropdownOpen, setIsLessonDropdownOpen] = useState(false);
-  const [isQuestionPanel, setIsQuestionPanel] = useState(false);
   const [currentQuestionId, setCurrentQuestionId] = useState<string | null>(null);
 
   const sortedUnits = useMemo(() => {
@@ -126,7 +125,7 @@ export function Course() {
       return <p className="text-center text-black bg-white h-full font-mono p-4">Nenhuma lição disponível neste módulo.</p>;
     }
 
-    return <LessonPanel lessonId={currentLesson.id} onPrevLesson={handlePrevLesson} onSlideChange={setIsQuestionPanel} onNextLesson={handleNextLesson} disablePrev={selectedLessonIndex === 0} disableNext={isCourseCompleted || isCompleting} onQuestionSelect={setCurrentQuestionId} onCompleteLesson={handleCompleteLesson} />;
+    return <LessonPanel lessonId={currentLesson.id} onPrevLesson={handlePrevLesson} onNextLesson={handleNextLesson} disablePrev={selectedLessonIndex === 0} disableNext={isCourseCompleted || isCompleting} onQuestionSelect={setCurrentQuestionId} onCompleteLesson={handleCompleteLesson} />;
   };
 
   if (loading) return <Loading color="#39BFA7" />;
@@ -211,7 +210,7 @@ export function Course() {
 
             <div className="w-2/5 flex flex-col min-h-0">
               <div className="flex-1 min-h-0">
-                <CodeEditor disabled={!isQuestionPanel} questionId={currentQuestionId ?? undefined} />
+                <CodeEditor questionId={currentQuestionId ?? undefined} />
               </div>
             </div>
 
