@@ -29,7 +29,7 @@ export function BecomeTutor() {
         </div>
 
         <div>
-          <Link to="/profile">
+          <Link to="/tutorsignup">
             <Button btn="btn" btnType="btn-gradient" font="font-mono" text="text-large">
               Seja um Tutor
             </Button>

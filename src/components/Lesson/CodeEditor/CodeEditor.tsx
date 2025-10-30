@@ -7,8 +7,11 @@ import { useRunCode } from "@/hooks/useRunCode";
 import { CodeTerminal } from "../CodeTerminal";
 import { CodeEditorProps } from "@/interfaces/CodeEditorProps";
 
-export function CodeEditor({ questionId }: CodeEditorProps) {
-  const [code, setCode] = useState("");
+const INITIAL_CODE_COMMENT = `// use o editor para testar seus conhecimentos e responder as questões das atividade`;
+
+
+export function CodeEditor({ questionId, initialCode }: CodeEditorProps & { initialCode?: string }) {
+  const [code, setCode] = useState(initialCode || INITIAL_CODE_COMMENT);
   const [language, setLanguage] = useState("javascript");
   const { runCode, result, loading } = useRunCode();
   const [showTerminal, setShowTerminal] = useState(false);
@@ -33,9 +36,9 @@ export function CodeEditor({ questionId }: CodeEditorProps) {
   useEffect(() => {
     if (!questionId) {
       setShowTerminal(false);
-      setCode("");
+      setCode(initialCode || INITIAL_CODE_COMMENT);
     }
-  }, [questionId]);
+  }, [questionId, initialCode]);
 
   return (
     <div className="h-full flex flex-col bg-white text-white rounded-lg shadow">

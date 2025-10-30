@@ -41,8 +41,10 @@ export function Course() {
   const [currentQuestionId, setCurrentQuestionId] = useState<string | null>(null);
 
   const sortedUnits = useMemo(() => {
-    if (!course?.unitsPage?.content) return [];
-    return sortItemsByOrder(course.unitsPage.content);
+    if (course?.unitsPage?.content) {
+      return sortItemsByOrder(course.unitsPage.content);
+    }
+    return [];
   }, [course]);
 
   useEffect(() => {
@@ -54,7 +56,7 @@ export function Course() {
       const stringLevel = Object.keys(Levels).find((key) => Levels[key as keyof typeof Levels] === numericLevel);
 
       if (stringLevel) {
-        const targetIndex = course.unitsPage.content.findIndex((u) => (u.level as unknown as string).toUpperCase() === stringLevel);
+        const targetIndex = course.unitsPage.content.findIndex((u) => (u.level as unknown as string).toUpperCase() === stringLevel.toUpperCase());
         if (targetIndex !== -1) {
           setSelectedUnitId(course.unitsPage.content[targetIndex].id);
           setSelectedUnitIndex(targetIndex);
@@ -142,15 +144,23 @@ export function Course() {
             <SearchBar />
           </div>
         </header>
-
-        <div className="flex flex-1 flex-col min-h-0 bg-white">
-          <div className="flex gap-4 p-4 flex-shrink-0">
+        
+        <div className="flex flex-1 flex-col min-h-0 bg-white" style={{ borderTopLeftRadius: "25px" }}>
+          
+          <div className="flex gap-4 p-4 flex-shrink-0 border-b border-gray-200">
             <button className="cursor-pointer" onClick={() => window.history.back()} aria-label="Go back">
               <ArrowLeft size={32} />
             </button>
             <h2 className="font-extrabold font-mono text-heading-3">{course?.title.toUpperCase()}</h2>
             <div className="ml-auto">
-              <Button btn="btn" btnType="btn-gradient" font="font-mono" text="text-large" style={{ padding: "10px 30px" }} url={`/forum/${course?.id}`}>
+              <Button 
+                btn="btn" 
+                btnType="btn-gradient" 
+                font="font-mono" 
+                text="text-large" 
+                style={{ padding: "10px 30px" }} 
+                url="/forum"
+              >
                 Fórum do Curso
               </Button>
             </div>

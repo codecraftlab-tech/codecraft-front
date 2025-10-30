@@ -37,6 +37,7 @@ export function Leveling() {
       state: {
         finalLevel: finalLevel,
         correctCount: finalCorrectCount,
+        courseId: id, 
       }
     });
   };

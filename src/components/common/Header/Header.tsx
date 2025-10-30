@@ -30,7 +30,7 @@ export function Header() {
                   <span className="absolute left-1/2 bottom-0 w-0 h-0.5 bg-[var(--color-blue-light)] transition-all duration-500 group-hover:left-0 group-hover:w-full"></span>
                 </li>
               </Link>
-              <Link to="#">
+              <Link to="tutorsignup">
                 <li className="relative group">
                   <span>Seja um Tutor</span>
                   <span className="absolute left-1/2 bottom-0 w-0 h-0.5 bg-[var(--color-blue-light)] transition-all duration-500 group-hover:left-0 group-hover:w-full"></span>

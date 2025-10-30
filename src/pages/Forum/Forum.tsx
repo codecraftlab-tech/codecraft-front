@@ -321,10 +321,10 @@ export function Forum() {
                   <div className="rounded-[50px] p-[3px] transition-all duration-300 hover:opacity-90"
                     style={{ background: "linear-gradient(90deg, #F27B13, #39BFA7, #1F64BF)", width: "120px", height: "40px" }}>
                     <div className="rounded-[50px] w-full h-full flex items-center justify-center cursor-pointer"
-                      style={{ backgroundColor: "#FFFFFF" }} onClick={() => setCurrentView("participar")}><p className="text-black text-sm font-mono">cancelar</p></div>
+                      style={{ backgroundColor: "#FFFFFF" }} onClick={() => setCurrentView("participar")}><p className="text-black text-sm font-mono">Cancelar</p></div>
                   </div>
                   <Button btn="btn" btnType="btn-gradient" font="font-mono" text="text-small" style={{ width: "120px", height: "40px" }} type="button" onClick={handleCreateTopic} disabled={isSubmitting}>
-                    {isSubmitting ? "Criando..." : "criar"}
+                    {isSubmitting ? "Criando..." : "Criar"}
                   </Button>
                 </div>
               </div>

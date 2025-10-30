@@ -101,6 +101,7 @@ function App() {
           <Route path="/leveling-result" element={<SimpleLayout />}>
             <Route index element={<LevelingResult />} />
           </Route>
+        </Route>  {/* <-- Tag de fechamento adicionada aqui! */}
       </Routes>
     </>
   );
