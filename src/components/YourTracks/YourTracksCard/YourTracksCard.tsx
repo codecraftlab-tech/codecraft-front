@@ -48,7 +48,7 @@ export function YourTracksCard({ courseId, trailId, showButton = true, children 
   return (
     <div className="bg-white rounded-xl flex items-center py-6 px-8 gap-4">
       <Toaster />
-      {img && <img src={img} alt={title} className="w-22 h-22 object-contain" />}
+      {img && <img src={img} alt={title} className="w-24 h-24 object-contain" />}
       <div className="flex flex-col justify-center flex-1">
         <h4 className="text-xl font-bold font-mono text-gray-800">{title}</h4>
         {workload && <span className="text-sm text-gray-600">{workload}h</span>}
