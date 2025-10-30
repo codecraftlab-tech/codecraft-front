@@ -1,13 +1,26 @@
+import { useLocation } from "react-router-dom";
 import { SearchBar } from "@/components/common/SearchBar";
 import { Sidebar } from "@/components/common/Sidebar/Sidebar";
 import bgImage from "@/assets/images/particles-bg.png";
 import livrosCamaleao from "@/assets/icons/livros-camaleao-SVG.svg";
-import CabeçaCamaleão from "@/assets/icons/CabeçaCamaleão.png";
+import CabeçaCamaleão from "@/assets/images/cabeca-camaleao.png";
 import Seta from "@/assets/icons/Sharktooth.svg"
 
+const LEVEL_NAMES: { [key: number]: string } = {
+    1: "Iniciante",
+    2: "Básico",
+    3: "Intermediário",
+    4: "Avançado",
+    5: "Especialista", // Use o máximo que seu sistema permitir
+};
 
 export function LevelingResult() {
 
+    const location = useLocation();
+    const finalLevel = location.state?.finalLevel || 1;
+    const correctCount = location.state?.correctCount || 0;
+
+    const levelName = LEVEL_NAMES[finalLevel] || "Desconhecido";
 
     return (
         <div
@@ -16,7 +29,7 @@ export function LevelingResult() {
         >
             {/* SIDEBAR */}
             <div className="shadow-md fixed h-full z-10">
-                <Sidebar/>
+                <Sidebar />
             </div>
 
             {/* CONTEÚDO PRINCIPAL */}
@@ -43,7 +56,8 @@ export function LevelingResult() {
                         style={{ background: "linear-gradient(45deg, #F27B13, #39BFA7, #1F64BF)" }}>
                         <div className="flex flex-col items-center justify-center w-full h-full bg-[#F2F2F2] rounded-[14px] py-8 px-4">
                             <img src={livrosCamaleao} alt="Nível" className="w-80 h-80 object-contain" />
-                            <p className="text-2xl font-bold font-mono text-[32px] text-[#39BFA7] mt-6">Avançado</p>
+                            {/* NÍVEL DINÂMICO AQUI */}
+                            <p className="text-2xl font-bold font-mono text-[32px] text-[#39BFA7] mt-6">{levelName}</p>
                         </div>
                     </div>
 
@@ -59,7 +73,8 @@ export function LevelingResult() {
                         <div className="relative w-[848px] h-[164px] bg-[#F2F2F2] rounded-[15px] p-6 shadow-md flex items-center justify-center">
                             <p className="text-center font-mono text-[20px] font-bold leading-normal">
                                 <span className="text-[#1F64BF] font-bold">
-                                    Você desbloqueou o nível avançado!
+                                    {/* TEXTO DINÂMICO AQUI */}
+                                    Você desbloqueou o nível {levelName}!
                                 </span>{" "}
                                 Preparamos uma trilha personalizada com conteúdos e desafios feitos
                                 sob medida para o seu momento de aprendizado.

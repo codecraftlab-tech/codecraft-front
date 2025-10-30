@@ -4,9 +4,8 @@ import { Sidebar } from "@/components/common/Sidebar/Sidebar";
 import bgImage from "@/assets/images/particles-bg.png";
 import { ArrowUp } from "lucide-react";
 import { useLevelingQuestions } from "@/hooks/useLevelingQuestions";
-import { useParams } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import { ProgressStatus } from "@/components/Leveling/ProgressStatus";
-import { TestFinishedModal } from "@/components/Leveling/TestFinishedModal";
 import { QuestionSection } from "@/components/Leveling/QuestionSection";
 import { Loading } from "@/components/common/Loading";
 import { ExitConfirmModal } from "@/components/Leveling/ExitConfirmModal";
@@ -21,6 +20,7 @@ export function Leveling() {
   const [showExitModal, setShowExitModal] = useState(false);
   const { id } = useParams<{ id: string }>();
   const { question, loading, error, fetchQuestion } = useLevelingQuestions(id!, level);
+  const navigate = useNavigate();
 
   const TOTAL_LEVELS = 4;
   const REQUIRED_CORRECT_PER_LEVEL = 3;
@@ -29,7 +29,17 @@ export function Leveling() {
   useEffect(() => {
     setLevelCorrectCount(0);
     setSelectedAnswerId(null);
+    
   }, [level]);
+
+  const handleFinishTest = (finalLevel: number, finalCorrectCount: number) => {
+    navigate("/leveling-result", {
+      state: {
+        finalLevel: finalLevel,
+        correctCount: finalCorrectCount,
+      }
+    });
+  };
 
   const handleAnswer = (altId: string, isCorrect: boolean) => {
     if (testFinished || !question || selectedAnswerId) return;
@@ -42,7 +52,10 @@ export function Leveling() {
     } else {
       setLives((prev) => {
         const updatedLives = prev - 1;
-        if (updatedLives <= 0) setTestFinished(true);
+        if (updatedLives <= 0){
+          handleFinishTest(level, correctCount);
+          setTestFinished(true);
+        } 
         return updatedLives;
       });
     }
@@ -54,6 +67,7 @@ export function Leveling() {
         if (level < TOTAL_LEVELS) {
           setLevel((prev) => prev + 1);
         } else {
+          handleFinishTest(level + 1, correctCount + (isCorrect ? 1 : 0));
           setTestFinished(true);
         }
       } else {
@@ -88,8 +102,6 @@ export function Leveling() {
           {loading && <Loading color="#39BFA7" />}
           {error && <p className="text-center mt-6 text-red-500">{error}</p>}
           <div className="px-4">{!testFinished && question && !loading && <QuestionSection question={question} selectedAnswerId={selectedAnswerId} onAnswer={(altId, isCorrect) => handleAnswer(altId, isCorrect)} />}</div>
-
-          <TestFinishedModal isOpen={testFinished} courseId={id!} finalLevel={level} />
 
           <ExitConfirmModal isOpen={showExitModal} onClose={() => setShowExitModal(false)} />
         </div>

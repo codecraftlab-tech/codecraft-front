@@ -12,7 +12,7 @@ import { Profile } from "./pages/Profile";
 import { ForgotPassword } from "./pages/ForgotPassword";
 import { ResetPassword } from "./pages/ResetPassword";
 import { PrivateRoute } from "@/components/common/PrivateRoute";
-import { TutorSignup } from "./pages/TutorSignUp/TutorSignUp"; 
+import { TutorSignup } from "./pages/TutorSignUp/TutorSignUp";
 import { Trails } from "./pages/Trails";
 import { YourTracks } from "./pages/YourTracks";
 import { NotFound } from "./pages/NotFound";
@@ -20,6 +20,7 @@ import { Trail } from "./pages/Trail";
 import { Forum } from "./pages/Forum/Forum";
 import { Course } from "./pages/Course";
 import { Leveling } from "./pages/Leveling";
+import { LevelingResult } from "./pages/LevelingResult/LevelingResult";
 import { Courses } from "./pages/Courses";
 import { Materials } from "./pages/Materials";
 
@@ -96,7 +97,10 @@ function App() {
           <Route path="/leveling/:id" element={<SimpleLayout />}>
             <Route index element={<Leveling />} />
           </Route>
-        </Route>
+
+          <Route path="/leveling-result" element={<SimpleLayout />}>
+            <Route index element={<LevelingResult />} />
+          </Route>
       </Routes>
     </>
   );
