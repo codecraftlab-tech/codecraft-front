@@ -79,7 +79,7 @@ export function Leveling() {
         <div className="relative flex-1 w-full flex flex-col overflow-y-auto bg-white rounded-tl-[25px]">
           <div className="sticky top-0 left-0 w-full mt-4 flex items-center px-6 space-x-3 z-10 rounded-tl-[25px]">
             <ArrowUp className="text-black w-8 h-8 cursor-pointer rotate-[-90deg]" onClick={() => setShowExitModal(true)} />
-            <h1 className="text-[40px] font-mono font-extrabold text-black uppercase">Teste de Nivelamento</h1>
+            <h1 className="text-[40px] font-mono font-extrabold text-black ">Teste de Nivelamento</h1>
           </div>
           <div className="mt-4 h-[6%] bg-[#D9D9D94D]"></div>
 

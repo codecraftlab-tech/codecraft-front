@@ -1,7 +1,8 @@
 import { SearchBar } from "@/components/common/SearchBar";
 import { Sidebar } from "@/components/common/Sidebar";
 import bgImage from "@/assets/images/particles-bg.png";
-import { FiSearch, FiArrowLeft } from "react-icons/fi";
+import { FiSearch } from "react-icons/fi";
+import { ArrowUp } from "lucide-react";
 import { useState } from "react";
 import { useCourses } from "@/hooks/useCourses";
 import { useEnrollment } from "@/hooks/useEnrollment";
@@ -44,12 +45,19 @@ export function Materials() {
           </div>
         </header>
         <section className="py-8">
-          <div className="bg-white py-6 px-10 flex justify-between border-b-60 border-[#D9D9D9]">
-            <div className="flex items-center gap-4">
-              <button onClick={() => window.history.back()} className="p-2 rounded-full hover:bg-gray-100 transition cursor-pointer">
-                <FiArrowLeft className="h-6 w-6 text-gray-700" />
+          <div className="bg-white py-6 px-8 flex justify-between border-b-60 border-[#D9D9D94D]" style={{ borderTopLeftRadius: "25px" }}>
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => window.history.back()} 
+                title="Voltar"
+                className="p-2 rounded-full transition cursor-pointer"
+              >
+                <ArrowUp
+                  className="text-gray-700 w-8 h-8 transition-transform hover:scale-110"
+                  style={{ transform: "rotate(-90deg)" }} 
+                />
               </button>
-              <h2 className="text-heading-2 font-extrabold mb-2 font-mono uppercase">Materiais</h2>
+              <h2 className="text-heading-3 font-bold mb-2 font-mono">Materiais</h2>
             </div>
             <div className="flex gap-6 items-center">
               <div className="relative">

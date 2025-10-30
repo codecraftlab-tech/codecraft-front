@@ -84,7 +84,7 @@ export function Courses() {
           {isPageLoading && <Loading color="#39BFA7" />}
           {(error || trailError) && <p className="text-red-500">{error || trailError}</p>}
           {!isPageLoading && !error && !trailError && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 justify-items-center mt-16">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-0 gap-y-12 justify-items-center mt-16">
               {filteredCourses.length > 0 ? (
                 filteredCourses.map((course) => {
                   return <CoursesCard key={course.id} id={course.id} title={course.title} hours={course.workload} icon={course.logoUrl ? course.logoUrl : CubeIcon} isLoading={enrolling} isEnrolled={localEnrollments.some((e) => e.courseId === course.id)} onEnroll={handleEnroll} />;

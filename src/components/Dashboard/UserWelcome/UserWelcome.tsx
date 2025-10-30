@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { User } from "@/interfaces/User";
 import { Button } from "../../common/Button";
 import dashCamaleao from "@/assets/images/camaleao-dash.png";
@@ -14,9 +15,17 @@ export function UserWelcome({ user }: UserWelcomeProps) {
           <h1 className="text-heading-2 font-extrabold font-mono">Olá, {user?.name ? user.name.split(" ")[0] : "Aluno"}!</h1>
           <p className="text-2xl font-inter">Você tem 3 novas tarefas, tem muito trabalho para hoje! Então vamos começar!</p>
           <div className="w-50">
-            <Button btn="btn" btnType="btn-gradient" font="font-mono" text="text-large" style={{ width: "100%" }} type="submit">
-              Revisar
-            </Button>
+            <Link to="/your-tracks" style={{ width: "100%" }}>
+              <Button
+                btn="btn"
+                btnType="btn-gradient"
+                font="font-mono"
+                text="text-large"
+              // Não precisamos mais do type="submit"
+              >
+                Revisar
+              </Button>
+            </Link>
           </div>
         </div>
         <div className="w-1/3 flex items-center justify-center -mt-20 -ml-10">

@@ -132,10 +132,21 @@ export function YourTracks() {
               ) : (
                 <>
                   {coursesToRender.map((enrollment) => (
-                    <YourTracksCard key={enrollment.id} courseId={enrollment.courseId} showButton={false} />
+                    // Wrapper para o CARD ----------------------------------------
+                    <div
+                      key={enrollment.id}
+                      className="transition duration-300 ease-in-out hover:scale-[1.04] cursor-pointer"
+                    >
+                      <YourTracksCard courseId={enrollment.courseId} showButton={false} />
+                    </div>
                   ))}
                   {[...Array(emptySlots)].map((_, i) => (
-                    <div key={`empty-${i}`} className="bg-white rounded-xl h-32 shadow-md flex items-center px-4 gap-4 justify-center text-gray-600 font-mono text-sm">
+                    // PLACEHOLDER VAZIO -----------------------------------------
+                    <div
+                      key={`empty-${i}`}
+                      className="bg-white rounded-xl h-32 shadow-md flex items-center px-4 gap-4 justify-center text-gray-600 font-mono text-sm 
+                     transition duration-300 ease-in-out hover:scale-[1.02] cursor-pointer"
+                    >
                       Inscreva-se em mais cursos
                     </div>
                   ))}
