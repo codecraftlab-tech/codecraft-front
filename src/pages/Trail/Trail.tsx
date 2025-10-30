@@ -2,7 +2,7 @@ import { SearchBar } from "@/components/common/SearchBar";
 import { Sidebar } from "@/components/common/Sidebar/Sidebar";
 import bgImage from "@/assets/images/particles-bg.png";
 import CubeIcon from "@/assets/icons/Cuboapagado.png";
-import CuboEmProgresso from "@/assets/icons/cuboprogresso.svg";
+import CuboEmProgresso from "@/assets/icons/cubo_progresso.png";
 import CuboConcluido from "@/assets/icons/cuboconcluido.svg";
 import { CourseCard } from "@/components/Course/CourseCard";
 import { Loading } from "@/components/common/Loading/Loading";
