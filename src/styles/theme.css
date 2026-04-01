@@ -1,0 +1,52 @@
+:root {
+  /* Font Families */
+  --font-mono: "JetBrains Mono", monospace;
+  --font-inter: "Inter", sans-serif;
+
+  /* Colors */
+  --color-blue: #1f64bf;
+  --color-blue-light: #8fccff;
+  --color-green: #39bfa7;
+  --color-green-light: #a6f659;
+  --color-orange: #f27b13;
+  --color-orange-light: #f6a420;
+  --color-black: #121212;
+  --color-white: #ffffff;
+  --color-gray-dark: #505050;
+  --color-gray-light: rgba(255, 255, 255, 0.5);
+  --color-gradient: linear-gradient(90deg, var(--color-blue), var(--color-green));
+  --color-gradient-reverse: linear-gradient(90deg, var(--color-green), var(--color-blue));
+
+  --color-gradient-2: linear-gradient(90deg, var(--color-green), var(--color-orange));
+  --color-gradient-2-reverse: linear-gradient(90deg, var(--color-orange), var(--color-green));
+
+  /* Font Sizes */
+  --font-size-heading-1: 56px;
+  --font-size-heading-2: 48px;
+  --font-size-heading-3: 40px;
+  --font-size-heading-4: 32px;
+  --font-size-heading-5: 24px;
+  --font-size-heading-6: 22px;
+  --font-size-large: 20px;
+  --font-size-medium: 18px;
+  --font-size-normal: 16px;
+  --font-size-small: 14px;
+
+  /* Line Heights */
+  --line-height-heading-1: 61.8px;
+  --line-height-heading-2: 52.8px;
+  --line-height-heading-3: 44px;
+  --line-height-heading-4: 36.2px;
+  --line-height-heading-5: 28.4px;
+  --line-height-heading-6: 22px;
+  --line-height-large: 28px;
+  --line-height-medium: 25.2px;
+  --line-height-normal: 22.4px;
+  --line-height-small: 19.6px;
+
+  /* Buttons */
+  --btn-padding: 14px 73px;
+  --btn-border-radius: 9999px;
+  --btn-font-weight: 800;
+  --btn-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+}

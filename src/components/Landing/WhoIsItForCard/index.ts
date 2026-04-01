@@ -1,0 +1,1 @@
+export { WhoIsItForCard } from "./WhoIsItForCard";

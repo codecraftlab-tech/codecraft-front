@@ -1,0 +1,29 @@
+import { cpf } from "cpf-cnpj-validator";
+import { emailValidationYup as yup } from "@/utils/emailValidationYup";
+import { isValidBirthDate } from "@/utils/isValidBirthDate";
+
+export const editUserSchema = yup.object().shape({
+  name: yup
+    .string()
+    .required("Nome é obrigatório")
+    .min(2, "Nome deve ter pelo menos 2 caracteres")
+    .test("nome-composto", "Por favor, insira seu nome completo (nome e sobrenome)", (value) => {
+      if (!value) return false;
+      const words = value.trim().split(/\s+/);
+      return words.length >= 2;
+    }),
+  email: yup.string().required("Email é obrigatório").email("Email inválido").emailValid(),
+  birthDate: yup.string().required("Data de nascimento é obrigatória").test("valida-data", "Data inválida", isValidBirthDate),
+  cpf: yup
+    .string()
+    .required("CPF é obrigatório")
+    .matches(/^\d{3}\.\d{3}\.\d{3}\-\d{2}$/, "CPF deve estar no formato 999.999.999-99")
+    .test("cpf-valido", "CPF inválido", (value) => {
+      if (!value) return false;
+      return cpf.isValid(value);
+    }),
+  phoneNumber: yup
+    .string()
+    .required("Telefone é obrigatório")
+    .matches(/^\(?\d{2}\)?[\s-]?\d{4,5}[\s-]?\d{4}$/, "Telefone inválido"),
+});
