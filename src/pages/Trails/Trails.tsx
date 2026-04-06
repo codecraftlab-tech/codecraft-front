@@ -12,6 +12,18 @@ import { useKeenSlider } from "keen-slider/react";
 import "keen-slider/keen-slider.min.css";
 import { useEnrollment } from "@/hooks/useEnrollment";
 
+import trilhaFront from "@/assets/images/front.png";
+import trilhaBack from "@/assets/images/back.png";
+import trilhaCloud from "@/assets/images/Cloud3.png";
+import trilhaScience from "@/assets/images/data_science.png";
+
+const trailImages = [
+  trilhaBack,
+  trilhaFront,
+  trilhaScience,
+  trilhaCloud,
+];
+
 export function Trails() {
   const { trails, loading } = useTrails();
   const { enrollInTrail } = useEnrollment();
@@ -90,13 +102,26 @@ export function Trails() {
             >
               <ArrowUp className="w-5 h-5 transform rotate-[270deg]" />
             </button>
+
             <div ref={sliderRef} className="keen-slider flex flex-row">
               {trails.map((trail, index) => (
                 <div key={trail.id} className="keen-slider__slide relative flex justify-center">
-                  <TrailCard trail={trail} isSelected={selectedTrailId === trail.id} onClick={() => handleSelect(trail.id)} onHover={() => setHoveredIndex(index)} onLeave={() => setHoveredIndex(null)} />
+                  <TrailCard
+                    trail={{
+                      ...trail,
+                      // 2. PASSAR A IMAGEM CORRETA PARA O CARD
+                      // Se houver mais de 4 trilhas, ele repetirá a imagem da primeira
+                      img: trailImages[index % trailImages.length]
+                    }}
+                    isSelected={selectedTrailId === trail.id}
+                    onClick={() => handleSelect(trail.id)}
+                    onHover={() => setHoveredIndex(index)}
+                    onLeave={() => setHoveredIndex(null)}
+                  />
                 </div>
               ))}
             </div>
+
             <button
               onClick={() => slider.current?.next()}
               disabled={isLast}
