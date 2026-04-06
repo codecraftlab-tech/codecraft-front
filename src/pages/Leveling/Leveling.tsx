@@ -6,9 +6,11 @@ import { ArrowUp } from "lucide-react";
 import { useLevelingQuestions } from "@/hooks/useLevelingQuestions";
 import { useParams, useNavigate } from "react-router-dom";
 import { ProgressStatus } from "@/components/Leveling/ProgressStatus";
+//import { TestFinishedModal } from "@/components/Leveling/TestFinishedModal";
 import { QuestionSection } from "@/components/Leveling/QuestionSection";
 import { Loading } from "@/components/common/Loading";
 import { ExitConfirmModal } from "@/components/Leveling/ExitConfirmModal";
+
 
 export function Leveling() {
   const [correctCount, setCorrectCount] = useState(0);
