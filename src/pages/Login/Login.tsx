@@ -23,6 +23,7 @@ const TypedParticlesBackground = ParticlesBackground as React.ComponentType<{
 export function Login() {
   const [showPassword, setShowPassword] = useState(false);
   const { login, isLoading } = useLogin();
+  const API_URL = import.meta.env.VITE_API_URL;
 
   const {
     register,
@@ -80,10 +81,27 @@ export function Login() {
               </Link>
             </p>
             <div className="flex justify-center gap-6 mt-10">
-              <Button btn="btn" btnType="btn-gradient-border p-0.5 bg-gradient-to-r from-orange-500 via-green-400 to-blue-600 rounded-full h-14 w-40" font="font-mono" text="text-large" src={googleIcon} gradientBorder url="/">
+              <Button
+                btn="btn"
+                btnType="btn-gradient-border p-0.5 bg-gradient-to-r from-orange-500 via-green-400 to-blue-600 rounded-full h-14 w-40"
+                font="font-mono"
+                text="text-large"
+                src={googleIcon}
+                gradientBorder
+                onClick={() => window.location.href = `${API_URL}/oauth2/authorization/google`}
+              >
                 Google
               </Button>
-              <Button btn="btn" btnType="btn-gradient-border p-0.5 bg-gradient-to-r from-blue-600 via-green-400 to-orange-500 rounded-full h-14 w-40" font="font-mono" text="text-large" src={gitHubIcon} gradientBorder url="/">
+
+              <Button
+                btn="btn"
+                btnType="btn-gradient-border p-0.5 bg-gradient-to-r from-blue-600 via-green-400 to-orange-500 rounded-full h-14 w-40"
+                font="font-mono"
+                text="text-large"
+                src={gitHubIcon}
+                gradientBorder
+                onClick={() => window.location.href = `${API_URL}/oauth2/authorization/github`}
+              >
                 GitHub
               </Button>
             </div>

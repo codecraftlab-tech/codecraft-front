@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { SearchBar } from "@/components/common/SearchBar";
 import { Sidebar } from "@/components/common/Sidebar/Sidebar";
 import bgImage from "@/assets/images/particles-bg.png";
-import userIcon from "@/assets/icons/userIcon.png";
+import userIcon from "@/assets/icons/UserIcon.png";
 import { ArrowUp, ThumbsUp } from "lucide-react";
 import { Button } from "@/components/common/Button";
 import { useUser } from "@/hooks/useUser";

@@ -1,4 +1,4 @@
-import LOGO_PNG from "@/assets/Icons/LOGO_PNG.png";
+import LOGO_PNG from "@/assets/icons/LOGO_PNG.png";
 import STATUS_ICON from "@/assets/icons/STATUS_ ICON.png";
 import { SearchBarTutor } from "@/components/common/SearchBarTutor/SearchBarTutor";
 

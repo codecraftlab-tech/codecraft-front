@@ -22,7 +22,7 @@ import { Course } from "./pages/Course";
 import { Leveling } from "./pages/Leveling";
 import { Courses } from "./pages/Courses";
 import { Materials } from "./pages/Materials";
-
+import { OAuthSuccess } from "./pages/OAuthSuccess";
 
 function App() {
   return (
@@ -59,6 +59,9 @@ function App() {
         </Route>
         <Route path="/reset-password" element={<SimpleLayout />}>
           <Route index element={<ResetPassword />} />
+        </Route>
+        <Route path="/oauth-success" element={<SimpleLayout />}>
+          <Route index element={<OAuthSuccess />} />
         </Route>
 
         {/* Rotas privadas com SimpleLayout */}

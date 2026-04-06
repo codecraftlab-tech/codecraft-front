@@ -1,5 +1,5 @@
-import instructor2 from "../../../assets/images/instructor2.png";
-import instructor3 from "../../../assets/images/instructor3.png";
+import instructor2 from "@/assets/images/Instructor2.png";
+import instructor3 from "@/assets/images/Instructor3.png";
 import { Button } from "@/components/common/Button";
 import { Link } from 'react-router-dom';
 

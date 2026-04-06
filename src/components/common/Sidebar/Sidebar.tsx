@@ -7,7 +7,7 @@ import ForumIcon from "@/assets/icons/ForumIcon.png";
 import ChatIcon from "@/assets/icons/ChatIcon.png";
 import CalendarIcon from "@/assets/icons/CalendarIcon.png";
 import MaterialsIcon from "@/assets/icons/MaterialsIcon.png";
-import LogoPNG from "@/assets/Icons/Logo_PNG.png";
+import LogoPNG from "@/assets/icons/LOGO_PNG.png";
 import LogoutIcon from "@/assets/icons/LogoutIcon.png";
 import { Button } from "@/components/common/Button";
 import coroaPremium from "@/assets/icons/CoroaPremium2.png";

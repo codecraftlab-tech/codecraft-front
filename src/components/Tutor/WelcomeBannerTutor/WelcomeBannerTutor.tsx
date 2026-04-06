@@ -1,6 +1,6 @@
 import { Button } from "@/components/common/Button";
 import mascote from "../../../assets/images/MASCOTE.png";
-import instructor from "../../../assets/images/instructor.png";
+import instructor from "@/assets/images/Instructor.png";
 import { Link } from 'react-router-dom';
 
 
